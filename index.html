@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrainUp, tests d'entraînement aux certifications IT</title>
+    <meta name="description" content="Tests en anglais corrigés et expliqués, fiches de révision et vocabulaire pour préparer ISO 27001, Security+, CISSP, CCNA, AWS, Azure, Linux, TOEIC et plus." />
+    <meta property="og:title" content="TrainUp" />
+    <meta property="og:description" content="Préparez votre certification avec des tests en anglais, corrigés et expliqués." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem("trainup.v1") || "{}");
+        var dark = s.theme === "dark" || (s.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

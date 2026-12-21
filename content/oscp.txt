@@ -1,0 +1,159 @@
+## 0
+* Enumerate every port and service before exploiting anything. A full TCP scan plus top UDP ports is the baseline.
+* Keep notes and screenshots from the start: command, output, conclusion.
+* Work with time limits: if a lead stalls, return to enumeration.
+? In an authorised lab, a quick default Nmap scan finds only port 80. What is the best next step?
++ Scan all 65,535 TCP ports, then top UDP ports
+- Immediately launch a kernel exploit
+- Conclude that the web server is the only target
+- Brute force the SSH service
+= Default Nmap checks only the 1,000 most common TCP ports, so services on unusual ports are missed.
+? Which Nmap option combination runs default scripts and identifies service versions?
++ `-sC -sV`
+- `-sn -Pn`
+- `-sU -O`
+- `-T0 -f`
+= `-sC` runs the default NSE scripts and `-sV` probes versions. `-sn` disables port scanning.
+? Why use `-Pn` with Nmap?
++ To skip host discovery when the target ignores ping
+- To scan only privileged ports
+- To print results in numeric form
+- To run the scan without network traffic
+= Nmap treats the host as online, which is useful when ICMP is filtered.
+? An SMB share allows anonymous read access. Which tool lists shares and permissions from Linux?
++ `smbclient -L //host -N`
+- `netstat -an`
+- `dig axfr host`
+- `ssh-keyscan host`
+= `-L` lists the shares and `-N` avoids the password prompt. The others query sockets, DNS and SSH keys.
+## 1
+* Look for hidden content, parameters, virtual hosts, default credentials, source comments and version numbers.
+* File inclusion: local files, logs or wrappers may lead to code execution. File upload checks must be server side.
+* Read a public exploit before running it: check version, paths, payload and side effects.
+? Which tool is designed for discovering hidden directories on a web server you are authorised to test?
++ gobuster
+- hashcat
+- responder
+- tcpdump
+= gobuster requests names from a wordlist. hashcat cracks hashes and tcpdump captures packets.
+? A page includes files through `?page=about.php`. Requesting `?page=/etc/passwd` displays the system file. What is the vulnerability?
++ Local file inclusion
+- Remote code execution
+- Stored XSS
+- Insecure deserialization
+= The application includes a local path controlled by the user. It may lead to code execution, but that is a further step.
+? You find a public exploit that matches the service version. What should you do before running it?
++ Read the code and adapt addresses, paths and payload
+- Run it unmodified several times
+- Compile it on the target as administrator
+- Disable the firewall of the client
+= Unread exploits may be broken, destructive or malicious. Understanding them is part of professional practice.
+? What is the main advantage of a reverse shell over a bind shell?
++ The target connects out, which often passes inbound filtering
+- It never requires a listener
+- It is always encrypted
+- It gives administrator rights automatically
+= Outbound traffic is usually less restricted. A listener is still needed on the tester's machine.
+## 2
+* Linux checks: `sudo -l`, SUID binaries, cron jobs, writable files, capabilities, credentials in files, kernel version.
+* PATH hijacking works when a privileged script calls a command without its absolute path.
+? Which command lists what the current Linux user may run with elevated rights?
++ `sudo -l`
+- `id -u`
+- `cat /etc/shadow`
+- `ps aux`
+= `sudo -l` shows allowed commands, which may include a program that can spawn a shell.
+? What does the command below search for?
+| find / -perm -4000 -type f 2>/dev/null
++ SUID files
+- World-writable directories
+- Files modified today
+- Hidden configuration files
+= Mode 4000 is the SUID bit: the program runs with its owner's rights. A vulnerable root-owned one is an escalation path.
+? A root cron job runs `/opt/backup.sh`, and your user can write to that file. What is the risk?
++ Your commands would be executed as root
+- The job will stop because of the permissions
+- Only the log file can be changed
+- The script will run with your user's rights
+= cron runs the script as root, so whoever edits it controls root's actions. The fix is to restrict write permission.
+? A root script calls `tar` without a full path, and you control a directory at the start of its PATH. Which technique applies?
++ PATH hijacking
+- Buffer overflow
+- Kerberoasting
+- DLL sideloading
+= The shell would find the malicious `tar` first. Absolute paths and a safe PATH prevent it.
+## 3
+* Windows checks: privileges (`whoami /priv`), services with weak permissions, unquoted service paths, stored credentials, scheduled tasks.
+* SeImpersonatePrivilege on a service account often leads to SYSTEM.
+? Which command shows the privileges of the current Windows token?
++ `whoami /priv`
+- `net view`
+- `ipconfig /all`
+- `tasklist /svc`
+= It lists rights such as SeImpersonatePrivilege or SeBackupPrivilege, which may permit escalation.
+? A service path is `C:\Program Files\Acme App\svc.exe` without quotes. Why might it be exploitable?
++ Windows may first try to run `C:\Program.exe`
+- The service always runs without a user
+- The file can be read by any user
+- Spaces disable digital signatures
+= Unquoted paths with spaces are ambiguous. Exploitation also requires write access to one of the candidate folders.
+? Where does Windows store local account password hashes?
++ In the SAM registry hive
+- In `C:\Windows\hosts`
+- In the event log
+- In the user's Documents folder
+= The SAM hive is protected with keys from the SYSTEM hive, so both are needed offline.
+## 4
+* The exam's Active Directory set starts from provided credentials (assumed compromise).
+* Kerberoasting targets accounts with an SPN; AS-REP roasting targets accounts without pre-authentication.
+* Lateral movement: WinRM, SMB, RDP, pass-the-hash. BloodHound maps attack paths.
+* Defences: long managed passwords (gMSA), tiered administration, LAPS, disabling unused delegation.
+? What makes an account a target for Kerberoasting?
++ It has a service principal name and a weak password
+- It is disabled in the domain
+- It belongs to no group
+- It has smart card logon enforced
+= Any domain user can request a service ticket encrypted with the service account's key, then try to crack it offline.
+? Which account setting makes AS-REP roasting possible?
++ Kerberos pre-authentication not required
+- Password never expires
+- Account trusted for delegation
+- User cannot change password
+= Without pre-authentication, the KDC returns material encrypted with the user's key to anyone who asks.
+? What is BloodHound used for in an authorised Active Directory assessment?
++ Mapping relationships that lead to privileged accounts
+- Cracking password hashes on a GPU
+- Capturing wireless handshakes
+- Encrypting command and control traffic
+= It graphs group memberships, sessions and permissions to reveal attack paths; defenders use it for the same purpose.
+? You reach a dual-homed host and need to access its second network. What is this step called?
++ Pivoting
+- Fuzzing
+- Sniffing
+- Salting
+= Pivoting uses the compromised host as a relay, for instance through SSH dynamic forwarding or a tunnel tool.
+## 5
+* The report must allow a competent reader to reproduce every step. Missing proof can cost points.
+* Include: executive summary, methodology, findings with evidence, impact, remediation.
+? Which element is essential for each finding in a professional penetration test report?
++ Reproducible evidence and a remediation recommendation
+- The tester's opinion of the administrators
+- The full output of every tool executed
+- A guarantee that no other flaw exists
+= The client must be able to confirm and fix the problem. Raw tool output belongs in an annex, if anywhere.
+? After a test, web shells and test accounts remain on the client's servers. What should have been done?
++ Remove them and list them in the report
+- Leave them for the next test
+- Mention them only if asked
+- Hide them from the monitoring team
+= Clean-up is part of the engagement; any artefact left behind is a security risk and must be disclosed.
+~ foothold :: point d'entrée initial
+~ to leverage :: tirer parti de
+~ lateral movement :: déplacement latéral
+~ world-writable :: modifiable par tous
+~ wordlist :: liste de mots
+~ to spawn a shell :: ouvrir un shell
+~ listener :: programme en écoute
+~ unquoted service path :: chemin de service sans guillemets
+~ remediation :: correction
+~ proof of concept :: preuve de concept

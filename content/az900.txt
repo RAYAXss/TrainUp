@@ -1,0 +1,176 @@
+## 0
+* CapEx is upfront investment; OpEx is ongoing, consumption-based spending.
+* Models: public, private, hybrid. Services: IaaS (most control), PaaS (application focus), SaaS (ready to use).
+* Benefits: high availability, scalability (vertical and horizontal), elasticity, reliability, predictability, governance, manageability.
+* Shared responsibility: the customer always owns data, devices, and accounts and identities.
+? A company pays each month only for the virtual machine hours it uses. Which spending model is this?
++ Operational expenditure
+- Capital expenditure
+- Fixed-cost licensing
+- Depreciation
+= Consumption-based pricing is OpEx. Buying servers in advance would be CapEx.
+? Which cloud service type lets developers deploy code without managing the operating system?
++ Platform as a service
+- Infrastructure as a service
+- Colocation
+- On-premises hosting
+= With PaaS, the provider manages the OS, runtime and patches. With IaaS the customer manages the OS.
+? In which model does the customer have the most management responsibility?
++ IaaS
+- PaaS
+- SaaS
+- Serverless functions
+= In IaaS the customer manages the operating system, applications and data. In SaaS almost everything is managed by the provider.
+? A retailer automatically adds servers during sales and removes them afterwards. Which benefit is illustrated?
++ Elasticity
+- Fault tolerance
+- Geo-distribution
+- Governance
+= Elasticity automatically adjusts resources up and down with demand.
+? A company keeps sensitive systems in its own data centre and connects them to Azure. Which model is this?
++ Hybrid cloud
+- Public cloud
+- Community cloud
+- Multi-tenant SaaS
+= Hybrid cloud combines private infrastructure with public cloud services.
+? Which responsibility always belongs to the customer, whatever the service type?
++ Data and identities
+- Physical hosts
+- Physical network
+- Data centre access
+= Microsoft always manages the physical layer. Customers remain responsible for their data and accounts.
+? Adding more CPU and memory to an existing virtual machine is an example of:
++ vertical scaling
+- horizontal scaling
+- load balancing
+- geo-replication
+= Scaling up changes the size of a resource. Scaling out adds more instances.
+## 1
+* Hierarchy: management groups, subscriptions, resource groups, resources.
+* Region pairs help disaster recovery; availability zones are physically separate data centres in one region.
+* Compute: virtual machines, scale sets, App Service, Container Instances, AKS, Functions.
+* Storage redundancy: LRS, ZRS, GRS, GZRS. Tiers: hot, cool, cold, archive.
+* Identity: Microsoft Entra ID, MFA, Conditional Access, RBAC, Zero Trust, defence in depth.
+? What is a resource group?
++ A logical container for related resources
+- A physical group of servers
+- A billing account
+- A pair of Azure regions
+= Every resource belongs to one resource group; deleting the group deletes its contents. Billing is attached to subscriptions.
+? What protects an application against the failure of one data centre inside a region?
++ Availability zones
+- Resource locks
+- Resource tags
+- Management groups
+= Zones have independent power, cooling and networking. Tags and locks are governance tools.
+? Which redundancy option keeps copies in a second region as well as across zones in the primary region?
++ GZRS
+- LRS
+- ZRS
+- GRS
+= Geo-zone-redundant storage combines ZRS in the primary region with a copy in the secondary one. GRS uses LRS in the primary.
+? Which service runs small pieces of code in response to events, without managing servers?
++ Azure Functions
+- Azure Virtual Machines
+- Azure Files
+- Azure ExpressRoute
+= Functions is the serverless compute option and is billed on execution in the consumption plan.
+? A company needs a private, dedicated connection to Azure that does not use the public Internet. What should it choose?
++ ExpressRoute
+- VPN Gateway
+- Azure DNS
+- VNet peering
+= VPN Gateway encrypts traffic over the public Internet. Peering connects Azure virtual networks to each other.
+? Which storage tier has the lowest storage cost and requires rehydration before reading?
++ Archive
+- Hot
+- Cool
+- Cold
+= Archive data is offline. Rehydration may take several hours.
+? What does Conditional Access in Microsoft Entra ID do?
++ Applies access decisions based on signals such as location or device
+- Encrypts virtual machine disks
+- Creates virtual networks automatically
+- Balances traffic between regions
+= For instance, it can require MFA when sign-in comes from an unknown location.
+? What does Azure role-based access control manage?
++ Who can do what on which resources
+- Which IP addresses can reach a VM
+- How much a subscription may spend
+- Where data is replicated
+= RBAC assigns roles at a scope and permissions are inherited. Network traffic is filtered by NSGs.
+? Which service lets you host a web application without configuring the underlying servers?
++ Azure App Service
+- Azure Virtual Machine Scale Sets
+- Azure Dedicated Host
+- Azure Disk Storage
+= App Service is a PaaS offering for web apps and APIs.
+? Large amounts of images and videos must be stored cheaply and read over HTTP. Which service is best?
++ Azure Blob Storage
+- Azure Queue Storage
+- Azure Table Storage
+- Azure SQL Database
+= Blob storage is optimised for unstructured data. Queues hold messages.
+## 2
+* Cost factors: resource type, consumption, region, network traffic, subscription. Tools: Pricing Calculator, Cost Management.
+* Governance: Azure Policy (rules), resource locks (protection), tags (metadata), Microsoft Purview (data governance).
+* Deployment: portal, Cloud Shell, CLI, PowerShell, Azure Arc, ARM templates and Bicep (infrastructure as code).
+* Monitoring: Azure Advisor, Service Health, Azure Monitor with Log Analytics, alerts and Application Insights.
+? Which tool enforces that resources may only be created in approved regions?
++ Azure Policy
+- Azure Advisor
+- Azure Monitor
+- Resource tags
+= Policy evaluates and can deny non-compliant resources. Advisor only gives recommendations.
+? How can an administrator prevent accidental deletion of a production database?
++ Apply a CanNotDelete lock
+- Add a tag named "production"
+- Create an Azure alert
+- Move it to another subscription
+= A lock applies even to owners until it is removed. Tags are only labels.
+? Where can you see whether an Azure outage is affecting your own resources?
++ Azure Service Health
+- Azure Pricing Calculator
+- Azure Policy
+- Microsoft Purview
+= Service Health gives a personalised view of incidents, maintenance and advisories.
+? Which tool estimates the monthly price of a solution before it is deployed?
++ Pricing Calculator
+- Cost analysis in Cost Management
+- Azure Advisor
+- Service Trust Portal
+= The calculator estimates future configurations. Cost Management analyses actual spending.
+? What is the main advantage of deploying with Bicep or ARM templates?
++ Repeatable and consistent deployments
+- Lower prices for every resource
+- No need for a subscription
+- Automatic correction of application bugs
+= Infrastructure as code is declarative, versioned and repeatable.
+? Which service extends Azure management to servers located on-premises or in other clouds?
++ Azure Arc
+- Azure Migrate
+- Azure Bastion
+- Azure Batch
+= Arc projects external resources into Azure so that policy, tags and monitoring can apply.
+? Which service gives personalised recommendations on cost, security, reliability and performance?
++ Azure Advisor
+- Azure Status page
+- Azure Key Vault
+- Azure Repos
+= Advisor analyses your configuration and usage and proposes improvements.
+? How can costs be broken down by department when all share one subscription?
++ Apply tags and filter cost analysis by tag
+- Create one virtual network per department
+- Enable availability zones
+- Apply read-only locks
+= Tags are name/value pairs that can be used to group costs.
+~ pay-as-you-go :: paiement à l'usage
+~ upfront cost :: coût initial
+~ to scale out / up :: ajouter des instances / augmenter la taille
+~ resource group :: groupe de ressources
+~ redundancy :: redondance
+~ compliance :: conformité
+~ availability zone :: zone de disponibilité
+~ lock :: verrou
+~ outage :: panne de service
+~ to enforce :: imposer, faire respecter

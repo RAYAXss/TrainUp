@@ -1,0 +1,171 @@
+## 0
+* IAM: policies attach to users, groups and roles; an explicit deny always wins. Prefer roles to long-term keys.
+* Security groups are stateful and allow-only; network ACLs are stateless, evaluated in order, and support deny.
+* KMS manages keys, Secrets Manager rotates secrets, WAF filters HTTP, Shield mitigates DDoS, GuardDuty detects threats, Macie finds sensitive data in S3.
+* Organizations with service control policies set maximum permissions for accounts.
+? An application on EC2 must read objects from an S3 bucket. What is the most secure way to grant access?
++ Attach an IAM role to the instance
+- Store access keys in the application code
+- Make the bucket public
+- Put access keys in the user data script
+= A role gives temporary, automatically rotated credentials. Stored keys can leak.
+? A security team must block a single malicious IP address from reaching a subnet. What should be used?
++ A deny rule in the network ACL
+- A deny rule in the security group
+- An IAM policy
+- A route table entry to a NAT gateway
+= Security groups support only allow rules. Network ACLs can explicitly deny an address.
+? Instances in a private subnet must download patches but must not be reachable from the Internet. What is required?
++ A NAT gateway in a public subnet
+- An Internet gateway attached to the private subnet
+- An Elastic IP on each instance
+- A VPC peering connection
+= The NAT gateway allows outbound connections started by the instances only. The private route table points to it.
+? A database password must be rotated automatically every 30 days. Which service is designed for this?
++ AWS Secrets Manager
+- Amazon Inspector
+- AWS Certificate Manager
+- AWS Artifact
+= Secrets Manager has built-in rotation, including integration with RDS. ACM manages TLS certificates.
+? Traffic from a VPC to S3 must not cross the public Internet, at no additional charge. What should be created?
++ A gateway VPC endpoint
+- A NAT gateway
+- A Site-to-Site VPN
+- An Internet gateway
+= Gateway endpoints for S3 and DynamoDB are free and use route table entries. NAT gateways are charged.
+? A company wants to prevent every account in an organisational unit from using certain Regions. What is the best tool?
++ A service control policy
+- An IAM user policy in each account
+- A security group
+- AWS Trusted Advisor
+= SCPs set the maximum permissions for all identities in member accounts, including their administrators.
+? How should an S3 bucket serve private content only through CloudFront?
++ Use origin access control and restrict the bucket policy
+- Enable public read on the bucket
+- Enable S3 Transfer Acceleration
+- Use a bucket name that is hard to guess
+= Origin access control lets only the distribution read objects. Obscurity is not a control.
+## 1
+* Multi-AZ gives high availability; read replicas give read scaling. Multi-Region gives disaster recovery and lower global latency.
+* Decouple with SQS (queue), SNS (publish/subscribe), EventBridge (event routing), Step Functions (workflow).
+* DR strategies by increasing cost and speed: backup and restore, pilot light, warm standby, active-active.
+? A production RDS database must fail over automatically if an Availability Zone fails. What should be enabled?
++ Multi-AZ deployment
+- A read replica in the same AZ
+- Manual snapshots every hour
+- A larger instance class
+= Multi-AZ maintains a synchronous standby and switches the endpoint automatically. Read replicas are mainly for read scaling.
+? Orders are lost when the processing servers are overloaded. Which change best solves the problem?
++ Place an SQS queue between the front end and the workers
+- Send orders by email
+- Add an Elastic IP to the workers
+- Store orders in instance store
+= The queue keeps messages until workers process them, and Auto Scaling can follow queue length.
+? One event must be delivered to several independent subscribers at the same time. Which service fits best?
++ Amazon SNS
+- Amazon SQS standard queue with one consumer
+- AWS Batch
+- Amazon EBS
+= SNS pushes a message to many subscribers. It is often combined with one SQS queue per subscriber (fan-out).
+? Which disaster recovery strategy runs a scaled-down but functional copy of the full environment in another Region?
++ Warm standby
+- Pilot light
+- Backup and restore
+- Multi-site active-active
+= In pilot light only core elements such as the database are running. Warm standby can serve traffic immediately at reduced capacity.
+? A web tier must keep running if one Availability Zone is lost. What is the right design?
++ An Auto Scaling group across several AZs behind a load balancer
+- One large instance with an Elastic IP
+- Two instances in the same subnet
+- A placement group of type cluster
+= A subnet exists in only one AZ. Distribution across AZs with health checks removes the single point of failure.
+? How can objects deleted by mistake from S3 be recovered easily?
++ Enable versioning
+- Enable server access logging
+- Use the One Zone-IA class
+- Enable static website hosting
+= With versioning, deletion adds a delete marker and earlier versions remain available.
+## 2
+* Storage: S3 object, EBS block for one AZ, EFS shared NFS, FSx for Windows or Lustre. EBS io2 for demanding IOPS.
+* Databases: RDS and Aurora relational, DynamoDB key-value, ElastiCache in-memory, Redshift analytics.
+* Global performance: CloudFront for caching, Global Accelerator for static anycast IPs with TCP/UDP.
+? Linux instances in several Availability Zones need to share the same file system. Which service should be used?
++ Amazon EFS
+- Amazon EBS gp3
+- Instance store
+- Amazon S3 Glacier
+= EFS is a managed NFS file system accessible from several AZs. An EBS volume belongs to one AZ.
+? A game needs single-digit millisecond access to player profiles by ID, at any scale, without servers to manage. What fits best?
++ Amazon DynamoDB
+- Amazon Redshift
+- Amazon RDS for Oracle
+- Amazon Athena
+= DynamoDB is a serverless key-value database. Redshift and Athena are analytical services.
+? A database is slowed down by repeated identical read queries. What is the most effective improvement?
++ Add an ElastiCache layer
+- Move the database to S3
+- Increase the backup retention
+- Enable VPC Flow Logs
+= An in-memory cache answers repeated reads in microseconds to milliseconds and offloads the database.
+? A global UDP application needs static IP addresses and fast regional failover. Which service is suitable?
++ AWS Global Accelerator
+- Amazon CloudFront
+- Amazon Route 53 weighted routing only
+- AWS Direct Connect
+= CloudFront targets HTTP content. Global Accelerator provides anycast IPs for TCP and UDP over the AWS network.
+? Analysts want to run occasional SQL queries directly on files stored in S3, without provisioning servers. Which service is best?
++ Amazon Athena
+- Amazon RDS
+- Amazon ElastiCache
+- AWS Glue DataBrew
+= Athena is serverless and charges by data scanned. Columnar formats such as Parquet reduce the cost.
+? Which routing policy sends users to the Region giving them the lowest network delay?
++ Route 53 latency-based routing
+- Route 53 simple routing
+- Route 53 failover routing
+- Route 53 weighted routing
+= Weighted distributes by percentage and failover depends on health checks.
+## 3
+* Compute pricing: On-Demand, Savings Plans or Reserved (commitment), Spot (up to 90% cheaper, interruptible).
+* S3 classes: Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant, Flexible, Deep Archive. Automate with lifecycle rules.
+* Tools: Cost Explorer (analyse), Budgets (alert), Compute Optimizer (right-size), Trusted Advisor (recommendations).
+? A batch job can be interrupted and restarted at any time. Which purchasing option is cheapest?
++ Spot Instances
+- On-Demand Instances
+- Dedicated Hosts
+- Reserved Instances for three years
+= Spot uses spare capacity at a steep discount and can be reclaimed with a two-minute warning.
+? A steady workload will run 24/7 for three years, and the company may change instance families. What is the best option?
++ Compute Savings Plan
+- Spot Instances
+- On-Demand Instances
+- EC2 Instance Savings Plan for one family
+= Compute Savings Plans apply across families, Regions, Fargate and Lambda in return for an hourly commitment.
+? Logs must be kept for seven years for compliance and are almost never read; retrieval within 12 hours is acceptable. Which storage class is cheapest?
++ S3 Glacier Deep Archive
+- S3 Standard
+- S3 Standard-IA
+- S3 Intelligent-Tiering
+= Deep Archive has the lowest storage price, with standard retrieval within 12 hours.
+? Access patterns for objects in S3 are unknown and change over time. Which class avoids manual analysis?
++ S3 Intelligent-Tiering
+- S3 One Zone-IA
+- S3 Glacier Flexible Retrieval
+- S3 Express One Zone
+= It moves objects automatically between access tiers for a small monitoring fee.
+? A function runs for 200 ms a few times per hour. Which option usually costs the least?
++ AWS Lambda
+- An EC2 instance running continuously
+- An ECS cluster on EC2
+- A Dedicated Host
+= Lambda charges per request and duration, with no cost while idle.
+~ highly available :: hautement disponible
+~ to decouple :: découpler
+~ cost-effective :: économique, rentable
+~ workload :: charge de travail
+~ least operational overhead :: moins d'effort d'exploitation possible
+~ failover :: basculement
+~ throughput :: débit
+~ to provision :: provisionner, allouer
+~ spare capacity :: capacité inutilisée
+~ stateless :: sans état

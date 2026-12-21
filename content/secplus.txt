@@ -1,0 +1,213 @@
+## 0
+* CIA triad: confidentiality, integrity, availability. AAA: authentication, authorization, accounting.
+* Control categories: technical, managerial, operational, physical. Control types: preventive, deterrent, detective, corrective, compensating, directive.
+* Zero Trust separates the control plane (policy engine, policy administrator) from the data plane (policy enforcement point).
+* Symmetric encryption (AES) is fast and used for bulk data; asymmetric (RSA, ECC) solves key exchange and signatures.
+* Hashing gives integrity, salting defeats rainbow tables, a digital signature is a hash encrypted with the sender's private key.
+? A company posts "Premises under video surveillance" signs around its building, but the cameras are not yet installed. Which control type do the signs represent?
++ Deterrent
+- Detective
+- Corrective
+- Compensating
+= A sign discourages an attacker without stopping or recording anything. Cameras would be detective once they are recording.
+? Alice wants Bob to be able to verify that a message really came from her and was not altered. Which key does she use to sign it?
++ Her own private key
+- Her own public key
+- Bob's public key
+- Bob's private key
+= Signing uses the sender's private key, so anyone holding the matching public key can verify origin and integrity. Bob's public key would be used to encrypt for confidentiality.
+? In a Zero Trust architecture, which component actually allows or blocks the connection between a subject and a resource?
++ Policy enforcement point
+- Policy engine
+- Policy administrator
+- Identity provider
+= The policy engine decides, the policy administrator communicates the decision, and the enforcement point applies it on the data plane.
+? Why is a unique salt added to each password before hashing?
++ To make precomputed hash tables useless and hide identical passwords
+- To allow the original password to be recovered by an administrator
+- To make the hash calculation faster on the authentication server
+- To encrypt the password database while it is stored on disk
+= A unique salt makes each hash different even for identical passwords, so rainbow tables no longer work. Hashes remain one-way.
+? A legacy medical device cannot be patched. The team places it on an isolated VLAN with strict firewall rules. What kind of control is this?
++ Compensating
+- Directive
+- Deterrent
+- Corrective
+= A compensating control provides alternative protection when the primary control (patching) is not feasible.
+? Which technology lets a client check the revocation status of a single certificate in near real time, without downloading a full list?
++ OCSP
+- CRL
+- CSR
+- PKCS #12
+= OCSP queries a responder about one certificate. A CRL is the full list; a CSR is a request for a new certificate.
+## 1
+* Threat actors differ by resources, sophistication and motivation: nation-state, organized crime, hacktivist, insider, unskilled attacker, shadow IT.
+* Social engineering: phishing, vishing, smishing, pretexting, business email compromise, watering hole, typosquatting.
+* Application attacks: SQL injection, XSS, buffer overflow, directory traversal, privilege escalation, race condition (TOCTOU).
+* Password attacks: spraying tries few passwords on many accounts; brute force tries many passwords on one account.
+* Mitigations: segmentation, least privilege, patching, allow lists, hardening, encryption, monitoring.
+? Logs show one failed login attempt for each of 4,000 accounts, all using the same password. What is happening?
++ Password spraying
+- Credential stuffing
+- Rainbow table attack
+- Brute force on one account
+= Spraying tries one common password across many accounts to stay under lockout thresholds. Credential stuffing uses known username/password pairs from a breach.
+? Employees of an energy company are infected after visiting a legitimate industry forum that had been compromised. Which attack is this?
++ Watering hole
+- Typosquatting
+- Whaling
+- Pretexting
+= A watering hole attack compromises a site the targets already trust and visit. Typosquatting relies on a misspelled look-alike domain.
+? A web server log contains the request below. Which attack is being attempted?
+| GET /view?file=../../../../etc/passwd HTTP/1.1
++ Directory traversal
+- Cross-site scripting
+- SQL injection
+- Buffer overflow
+= The `../` sequences try to climb out of the web root to read an operating system file.
+? A finance clerk receives an email from the "CEO" asking for an urgent wire transfer. The message comes from the CEO's real, compromised mailbox. What is the best description?
++ Business email compromise
+- Smishing
+- Watering hole attack
+- Domain hijacking
+= BEC abuses a real or convincingly impersonated business mailbox to obtain payments or data.
+? Malware hides by modifying the operating system kernel so that its processes no longer appear in system tools. What type of malware is it?
++ Rootkit
+- Worm
+- Logic bomb
+- Spyware
+= A rootkit operates with high privileges and conceals its presence. A logic bomb waits for a trigger; a worm self-replicates.
+? A vulnerability is being exploited before the vendor knows about it or has released a fix. What is this called?
++ Zero-day
+- Legacy vulnerability
+- Misconfiguration
+- Supply chain attack
+= The vendor has had "zero days" to fix it, so patching is not yet possible and other mitigations are needed.
+? Which mitigation best limits lateral movement after a workstation has been compromised?
++ Network segmentation
+- Full disk encryption
+- Longer log retention
+- Data masking
+= Segmentation restricts which systems the attacker can reach. Disk encryption protects lost devices, not live networks.
+## 2
+* Cloud responsibility matrix: the provider secures the cloud, the customer always keeps responsibility for its data and access.
+* Architecture models: on-premises, IaaS, PaaS, SaaS, serverless, microservices, containers, ICS/SCADA, IoT.
+* Data states: at rest, in transit, in use. Protection: encryption, tokenization, masking, geographic restrictions.
+* Resilience: load balancing vs clustering; hot, warm and cold sites; backups, snapshots, replication, UPS and generators.
+? A company needs a recovery site that can take over within minutes, with live data already replicated. Which one should it choose?
++ Hot site
+- Warm site
+- Cold site
+- Mobile site
+= A hot site is fully equipped with current data. A warm site needs data restoration; a cold site offers little more than space and power.
+? A payment application replaces card numbers with random values that map back to the originals in a secure vault. What is this technique?
++ Tokenization
+- Hashing
+- Steganography
+- Obfuscation
+= Tokens have no mathematical relationship with the original data; only the vault can map them back.
+? In an SaaS model, which responsibility always stays with the customer?
++ Managing its data and user access
+- Patching the application servers
+- Securing the physical data centre
+- Updating the hypervisor
+= Whatever the service model, the customer decides who has access and what data is stored.
+? Where should a web server that must be reachable from the Internet be placed?
++ In a screened subnet
+- On the internal server VLAN
+- On the management network
+- On an air-gapped network
+= A screened subnet (DMZ) isolates public services so that a compromise does not give direct access to the internal network.
+? Which device can inspect HTTP requests and block SQL injection attempts against a web application?
++ Web application firewall
+- Stateless packet filter
+- Layer 2 switch
+- Jump server
+= A WAF works at layer 7 and understands HTTP content. A stateless filter only looks at addresses and ports.
+## 3
+* Vulnerability management: identify, analyse (CVSS, exposure), remediate, validate, report. Beware of false positives.
+* Incident response: preparation, detection, analysis, containment, eradication, recovery, lessons learned.
+* Identity: MFA factors (know, have, are, somewhere you are), SSO, SAML, OAuth, OpenID Connect, least privilege, just-in-time access.
+* Email security: SPF lists allowed senders, DKIM signs messages, DMARC says what to do when checks fail.
+* Forensics: legal hold, chain of custody, order of volatility.
+? During an incident, an infected host has just been disconnected from the network. Which phase is this?
++ Containment
+- Eradication
+- Recovery
+- Preparation
+= Containment stops the spread. Eradication then removes the cause, and recovery restores service.
+? Which combination is true multifactor authentication?
++ A password and a fingerprint
+- A password and a PIN
+- A smart card and a hardware token
+- A fingerprint and a face scan
+= Factors must come from different categories: something you know and something you are. The other pairs use the same category twice.
+? Which DNS-published policy tells receiving servers to quarantine or reject mail that fails SPF and DKIM alignment?
++ DMARC
+- DNSSEC
+- S/MIME
+- DHCP snooping
+= DMARC builds on SPF and DKIM and defines the action to take, plus reporting. DNSSEC protects DNS records themselves.
+? An investigator must collect evidence from a running compromised server. What should be captured first?
++ Contents of memory
+- Files on the hard disk
+- Archived backup tapes
+- Printed configuration documents
+= Follow the order of volatility: RAM is lost at power-off, whereas disks and archives persist.
+? A vulnerability scanner reports a missing patch, but the administrator proves it is installed. What is this result?
++ False positive
+- False negative
+- True positive
+- True negative
+= The tool reported a problem that does not exist. A false negative would be a real problem that was missed.
+? Which tool centralises logs from many sources and correlates them to raise alerts?
++ SIEM
+- DLP
+- NAC
+- TPM
+= A SIEM aggregates and correlates events. DLP prevents data leakage, NAC controls network admission, and a TPM stores keys in hardware.
+? An administrator receives elevated rights for two hours, only for the duration of an approved ticket. Which concept is this?
++ Just-in-time access
+- Separation of duties
+- Discretionary access control
+- Federation
+= Just-in-time access removes standing privileges and reduces the exposure window.
+## 4
+* Governance documents: policy (what and why), standard (mandatory detail), procedure (step by step), guideline (recommendation).
+* Risk maths: SLE = asset value × exposure factor; ALE = SLE × ARO.
+* Risk responses: avoid, accept, transfer, mitigate. Key terms: risk appetite, risk tolerance, risk register.
+* Agreements: SLA (service level), MOU (intent), NDA (confidentiality), BPA (partnership), MSA and SOW (contract terms and work).
+? A server worth $20,000 would lose 50% of its value in a flood expected once every 10 years. What is the annualised loss expectancy?
++ $1,000
+- $10,000
+- $2,000
+- $100,000
+= SLE = 20,000 × 0.5 = 10,000. ARO = 0.1. ALE = 10,000 × 0.1 = 1,000.
+? Which document defines the uptime a provider commits to and the penalties if it is not met?
++ SLA
+- NDA
+- MOU
+- AUP
+= A service-level agreement sets measurable service targets. An MOU expresses intent, and an AUP governs user behaviour.
+? Under GDPR, which role determines the purposes and means of processing personal data?
++ Data controller
+- Data processor
+- Data custodian
+- Data subject
+= The controller decides why and how; the processor acts on the controller's behalf.
+? Which metric defines the maximum amount of data, measured in time, that an organisation accepts to lose?
++ RPO
+- RTO
+- MTTR
+- MTBF
+= The recovery point objective drives backup frequency. RTO is about how quickly service must be restored.
+~ breach :: violation / fuite de données
+~ tailgating :: talonnage (entrer derrière quelqu'un)
+~ hardening :: durcissement
+~ threat actor :: acteur malveillant
+~ least privilege :: moindre privilège
+~ chain of custody :: chaîne de possession des preuves
+~ screened subnet :: zone démilitarisée (DMZ)
+~ asset :: actif
+~ mitigation :: mesure d'atténuation
+~ lockout :: verrouillage de compte

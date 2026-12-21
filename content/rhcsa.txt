@@ -1,0 +1,194 @@
+## 0
+* The real exam is entirely hands-on: configurations must survive a reboot. Use `man`, `/usr/share/doc` and `--help`.
+* Search and archive: `grep` with regular expressions, `find -exec`, `tar` with gzip, bzip2 or xz.
+* Permissions: `chmod`, `chown`, `umask`; hard and symbolic links.
+? Which command creates a gzip-compressed archive of `/etc`?
++ `tar -czf etc.tar.gz /etc`
+- `tar -xzf etc.tar.gz /etc`
+- `tar -tzf etc.tar.gz /etc`
+- `tar -cjf etc.tar.gz /etc`
+= `c` creates, `z` uses gzip and `f` names the file. `x` extracts, `t` lists and `j` uses bzip2.
+? Which command copies every file owned by `lisa` under `/home` to `/root/found`?
++ `find /home -user lisa -type f -exec cp {} /root/found \;`
+- `find /home -name lisa -exec cp {} /root/found \;`
+- `grep -r lisa /home > /root/found`
+- `locate lisa | cp /root/found`
+= `-user` filters by owner. `-name lisa` would look for files called lisa.
+? Which regular expression matches lines beginning with "root"?
++ `^root`
+- `root$`
+- `*root`
+- `[root]`
+= The caret anchors to the start of the line and the dollar sign to the end.
+## 1
+* Repositories: files in `/etc/yum.repos.d/` with `baseurl`, `enabled`, `gpgcheck`. Tools: `dnf install`, `dnf provides`, `dnf history`.
+* RHEL 10 objectives also cover Flatpak: `flatpak remote-add`, `flatpak install`.
+? Which setting in a `.repo` file gives the location of the packages?
++ `baseurl`
+- `gpgcheck`
+- `enabled`
+- `name`
+= `baseurl` can be an http, ftp or file URL. `gpgcheck` controls signature verification.
+? Which command finds the package that supplies the `semanage` command?
++ `dnf provides '*/semanage'`
+- `dnf list semanage`
+- `rpm -e semanage`
+- `dnf remove semanage`
+= On RHEL the answer is `policycoreutils-python-utils`, a package worth remembering.
+? Which command adds the Flathub remote on a RHEL 10 system?
++ `flatpak remote-add flathub <url>`
+- `flatpak install flathub <url>`
+- `dnf remote flathub <url>`
+- `systemctl enable flathub`
+= The remote must be registered before applications can be installed from it.
+## 2
+* Scripts: shebang, arguments `$1`, conditions with `[ ]` or `[[ ]]`, loops, command substitution `$(...)`, exit codes.
+? What does this script test?
+| #!/bin/bash
+| if [ -f "$1" ]; then echo ok; else exit 2; fi
++ Whether the first argument is an existing regular file
+- Whether the first argument is a directory
+- Whether the script received two arguments
+- Whether the file is empty
+= `-f` checks for a regular file, `-d` for a directory and `-s` for a non-empty file.
+? Which syntax stores the output of `hostname` in a variable?
++ `H=$(hostname)`
+- `H = $(hostname)`
+- `$H=hostname`
+- `H=[hostname]`
+= Spaces around the equals sign are not allowed in shell assignments.
+## 3
+* Boot: interrupt GRUB, add `rd.break` or `init=/bin/bash` to recover root access; relabel SELinux with `touch /.autorelabel`.
+* Services: `systemctl enable --now`, `mask`, `status`. Logs: `journalctl`; persistent journal needs `/var/log/journal`.
+* Tuning: `tuned-adm list`, `profile`, `recommend`. Processes: `ps`, `top`, `kill`, `nice`, `renice`.
+? Which command starts a service immediately and at every boot?
++ `systemctl enable --now httpd`
+- `systemctl start httpd`
+- `systemctl enable httpd`
+- `systemctl reload httpd`
+= `start` acts now only and `enable` at boot only. Forgetting `enable` is a classic exam mistake.
+? How can systemd journal logs be kept across reboots?
++ Create `/var/log/journal` and restart journald
+- Delete `/run/log/journal`
+- Run `journalctl -f` at boot
+- Mount `/var` read-only
+= With `Storage=auto`, journald writes to disk only if this directory exists.
+? Which command applies the tuning profile recommended for the machine, once you know its name?
++ `tuned-adm profile <name>`
+- `tuned-adm recommend`
+- `tuned-adm active`
+- `sysctl -a`
+= `recommend` only prints the name and `active` shows the current profile.
+? You reset the root password from `rd.break`. What must you do before rebooting, if SELinux is enforcing?
++ Create `/.autorelabel`
+- Delete `/etc/shadow`
+- Disable the firewall
+- Reinstall GRUB
+= The modified shadow file would have a wrong context and block logins. Relabelling restores it.
+## 4
+* LVM order: `pvcreate`, `vgcreate`, `lvcreate`, `mkfs`, mount. Extend with `lvextend -r`.
+* XFS can grow but not shrink. Use UUIDs in `/etc/fstab` and test with `mount -a`.
+* Swap: `mkswap`, `swapon`, fstab entry of type `swap`.
+? Which command extends a logical volume by 500 MiB and resizes its file system at the same time?
++ `lvextend -r -L +500M /dev/vg0/data`
+- `lvextend -L 500M /dev/vg0/data`
+- `lvcreate -L +500M vg0`
+- `vgextend vg0 500M`
+= `-r` resizes the file system. The plus sign means "add", without it the value is the final size.
+? In which order is a new LVM volume created?
++ Physical volume, volume group, logical volume, file system
+- Volume group, physical volume, file system, logical volume
+- File system, logical volume, volume group, physical volume
+- Logical volume, volume group, physical volume, file system
+= `pvcreate`, `vgcreate`, `lvcreate`, then `mkfs`.
+? Why run `mount -a` after editing `/etc/fstab`?
++ To detect errors before the next boot
+- To format the new file system
+- To unmount all devices
+- To create the mount points
+= An invalid entry may leave the machine in emergency mode at boot, which could cost the whole exam.
+? An XFS file system is too large. What can be done?
++ Back up, recreate it smaller and restore
+- Run `xfs_growfs` with a negative size
+- Run `resize2fs`
+- Run `lvreduce -r` directly
+= XFS cannot be shrunk. `resize2fs` is for ext file systems.
+## 5
+* Schedule: `crontab -e`, `at`, systemd timer units (`OnCalendar=`). Time: `chronyd`, `/etc/chrony.conf`.
+* Network: `nmcli con add`, `con mod`, `con up`; `ipv4.method manual`; `hostnamectl set-hostname`.
+? Which command gives connection `eth0` a static IPv4 address that persists?
++ `nmcli con mod eth0 ipv4.addresses 10.0.0.5/24 ipv4.method manual`
+- `ip addr add 10.0.0.5/24 dev eth0`
+- `nmcli dev show eth0`
+- `hostnamectl set-hostname 10.0.0.5`
+= `ip addr` changes are lost at reboot. Remember to run `nmcli con up eth0` afterwards.
+? Which line in a systemd timer runs a job every day at 03:00?
++ `OnCalendar=*-*-* 03:00:00`
+- `OnBootSec=3h`
+- `ExecStart=03:00`
+- `WantedBy=03:00`
+= `OnCalendar` uses calendar time; `OnBootSec` counts from boot. The timer itself must be enabled.
+? Which file is edited to change the NTP servers used by chronyd?
++ `/etc/chrony.conf`
+- `/etc/ntp/time`
+- `/etc/localtime`
+- `/etc/sysconfig/clock`
+= Restart `chronyd` after the change and check with `chronyc sources`.
+## 6
+* Users: `useradd -u -G -s`, `usermod -aG`, `chage -M -E`, defaults in `/etc/login.defs`. Privileges: `/etc/sudoers.d/`.
+* Collaborative directory: group ownership plus SGID (`chmod 2770`).
+? A shared directory must give its group to every file created inside it. Which command does this?
++ `chmod g+s /shared`
+- `chmod o+t /shared`
+- `chmod u+s /shared`
+- `umask 000 /shared`
+= SGID on a directory makes new files inherit its group. The sticky bit restricts deletion.
+? Which command forces user `bob` to change his password every 60 days?
++ `chage -M 60 bob`
+- `chage -m 60 bob`
+- `chage -E 60 bob`
+- `passwd -l bob`
+= `-M` is the maximum age, `-m` the minimum age and `-E` the account expiry date.
+? How should `anna` be given full sudo rights without editing the main sudoers file?
++ Add a file in `/etc/sudoers.d/`
+- Change her UID to 0
+- Add her to `/etc/shadow`
+- Set SUID on her shell
+= Files there are included automatically; check them with `visudo -cf`. Adding her to `wheel` also works.
+## 7
+* Firewall: `firewall-cmd --permanent --add-service=http`, then `--reload`.
+* SELinux: `getenforce`, `setenforce`, `/etc/selinux/config`, `semanage fcontext`, `restorecon`, `setsebool -P`, `semanage port`.
+? A rule added with `firewall-cmd --add-service=http` disappears after reboot. What was forgotten?
++ `--permanent`
+- `--zone=public`
+- `--list-all`
+- `--panic-on`
+= Without it, only the runtime configuration changes. With it, `--reload` is needed to activate the rule now.
+? Web content in `/data/web` returns 403 because of SELinux. What is the correct persistent solution?
++ `semanage fcontext -a -t httpd_sys_content_t '/data/web(/.*)?'` then `restorecon -Rv /data/web`
+- `setenforce 0`
+- `chmod -R 777 /data/web`
+- `chcon -t httpd_sys_content_t /data/web` only
+= `semanage` records the rule and `restorecon` applies it. `chcon` is lost at the next relabel, and disabling SELinux is not a solution.
+? Apache must listen on port 8282, but SELinux blocks it. Which command allows it?
++ `semanage port -a -t http_port_t -p tcp 8282`
+- `firewall-cmd --add-port=8282/udp`
+- `setsebool -P httpd 8282`
+- `restorecon /etc/httpd`
+= The port must carry a type the httpd domain may bind to. The firewall must also allow 8282/tcp.
+? Which option makes an SELinux boolean change persistent?
++ `setsebool -P`
+- `setsebool -t`
+- `getsebool -a`
+- `setenforce 1`
+= Without `-P` the value returns to its default at reboot.
+~ hands-on :: pratique, en conditions réelles
+~ to persist across reboots :: persister après redémarrage
+~ to relabel :: réétiqueter (contexte SELinux)
+~ enforcing / permissive :: appliquant / permissif
+~ volume group :: groupe de volumes
+~ to extend :: étendre
+~ collaborative directory :: répertoire partagé d'équipe
+~ rescue mode :: mode de secours
+~ timer unit :: unité de minuterie systemd
+~ expiry :: expiration

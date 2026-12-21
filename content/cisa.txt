@@ -1,0 +1,173 @@
+## 0
+* Audit charter: approved by the board or audit committee; gives authority, scope and responsibility.
+* Audit risk = inherent risk × control risk × detection risk. Auditors influence detection risk only.
+* Evidence quality: independent, objective, competent source, timely. Observation and reperformance beat inquiry.
+* Compliance testing checks that controls operate; substantive testing checks the data itself.
+? Which document gives the internal audit function its authority?
++ The audit charter
+- The audit programme
+- The engagement letter of a supplier
+- The IT strategic plan
+= The charter defines purpose, authority and responsibility and is approved at the highest level.
+? An IS auditor tests whether new user accounts were approved according to procedure. What type of test is this?
++ Compliance test
+- Substantive test
+- Stress test
+- Regression test
+= It verifies that a control operated. A substantive test would verify the accuracy of transactions or balances.
+? Which component of audit risk can the auditor directly reduce by doing more testing?
++ Detection risk
+- Inherent risk
+- Control risk
+- Business risk
+= Inherent and control risk belong to the organisation. More or better testing lowers the chance of missing an error.
+? Which evidence is the most reliable?
++ A confirmation obtained directly from an independent third party
+- An oral statement from the process owner
+- A screenshot supplied by the auditee
+- A procedure written last year
+= Independence of the source and direct receipt by the auditor increase reliability.
+? Management disagrees with a finding during the closing meeting. What should the auditor do?
++ Re-examine the evidence and keep the finding if it is supported
+- Delete the finding to maintain good relations
+- Report the disagreement to the press
+- Lower the rating as a compromise
+= Findings rest on evidence. Management's response can be included in the report.
+## 1
+* IT governance: strategic alignment, value delivery, risk and resource management, performance measurement.
+* The board is accountable; the IT steering committee oversees; management executes.
+* Segregation of duties: development, operations, security administration and database administration should be separated.
+* Outsourcing transfers the work, not the accountability.
+? What is the best evidence that IT strategy is aligned with the business?
++ IT plans derived from and reviewed against business objectives
+- A larger IT budget than last year
+- Adoption of the latest technologies
+- A low number of IT staff
+= Alignment is shown by traceability between business goals and IT initiatives.
+? In a small company, one person develops code and moves it to production. Which compensating control is most appropriate?
++ Independent review of change logs
+- A longer password for the developer
+- More disk space for source code
+- An annual training course
+= When segregation is not feasible, independent monitoring helps detect unauthorised changes.
+? A process is outsourced to a cloud provider. Who remains accountable for protecting the data?
++ The organisation that outsourced the process
+- The cloud provider
+- The Internet service provider
+- The external auditor
+= Responsibility for tasks can be delegated by contract, but accountability cannot.
+? What should an auditor review first when evaluating an outsourced service?
++ The contract and service-level agreement
+- The provider's advertising
+- The provider's office layout
+- The list of the provider's customers
+= The contract defines obligations, audit rights and measurable service levels.
+## 2
+* Feasibility study and business case come before acquisition or development.
+* Testing order: unit, integration, system, user acceptance. Users sign off on UAT.
+* Changeover: parallel (safest, expensive), phased, pilot, abrupt (riskiest).
+* Post-implementation review checks whether expected benefits were achieved.
+? Which changeover method is generally the least risky for a critical payroll system?
++ Parallel changeover
+- Abrupt changeover
+- Direct cutover on a Friday
+- Big-bang deployment
+= Running old and new systems together allows results to be compared and a fallback to be kept.
+? Who should approve the results of user acceptance testing?
++ The business users or process owner
+- The development team
+- The network administrator
+- The IS auditor
+= Users confirm the system meets their needs. Approval by the auditor would impair independence.
+? What is the main purpose of a post-implementation review?
++ To determine whether objectives and benefits were achieved
+- To write the source code documentation
+- To choose the programming language
+- To train the support team
+= It compares outcome with the business case and draws lessons for later projects.
+? Requirements keep being added to a project without formal approval. What is this risk called?
++ Scope creep
+- Critical path
+- Function point
+- Regression
+= Uncontrolled additions threaten schedule and budget. Formal change control is the countermeasure.
+## 3
+* Job scheduling, capacity planning, incident, problem, change and patch management keep operations reliable.
+* An incident is an interruption; a problem is its underlying cause.
+* RTO = time to restore; RPO = tolerable data loss. Lower values cost more.
+* Backups must be tested by restoring them and stored away from the primary site.
+? What is the best way to verify that backups are usable?
++ Perform periodic restoration tests
+- Review the backup schedule
+- Check that backup jobs end without error
+- Count the number of tapes
+= Only a restore proves the data can be recovered within the required time.
+? The same server crashes every week and is restarted each time. Which process should find the root cause?
++ Problem management
+- Incident management
+- Release management
+- Capacity management
+= Incident management restores service. Problem management looks for and removes the underlying cause.
+? A business can tolerate losing at most 15 minutes of transactions. What does this value define?
++ The recovery point objective
+- The recovery time objective
+- The maximum tolerable downtime
+- The mean time between failures
+= RPO concerns data loss and determines the replication or backup frequency.
+? An auditor finds that an emergency change was made without prior approval. What matters most?
++ That it was documented and approved afterwards
+- That the change was made at night
+- That the developer was experienced
+- That the system did not restart
+= Emergency procedures allow quick action, but retrospective documentation, review and approval are required.
+? Which recovery site option has power and space but no equipment installed?
++ Cold site
+- Warm site
+- Hot site
+- Mirrored site
+= A cold site is the cheapest and slowest to activate.
+## 4
+* Data classification drives access and protection. The data owner decides on access rights.
+* Encryption: public key of the recipient for confidentiality, private key of the sender for signature.
+* Physical and environmental controls: mantrap, badge, CCTV, UPS, clean agent suppression.
+* Logs must be protected from alteration and reviewed.
+? Who should decide which employees may access a set of financial data?
++ The data owner
+- The help desk
+- The database administrator
+- The IS auditor
+= The owner is accountable for the data. Administrators implement the decision.
+? Which finding about system logs should concern an auditor the most?
++ Administrators can modify logs of their own actions
+- Logs are kept in a compressed format
+- Logs are reviewed weekly rather than daily
+- Logs are stored on a separate server
+= If privileged users can alter the logs, accountability is lost. A separate server is in fact good practice.
+? Which control best prevents an unauthorised person from following an employee into the data centre?
++ A mantrap
+- A visitor logbook
+- A CCTV camera
+- A fire door
+= A mantrap lets one person through at a time. CCTV is detective; a logbook relies on honesty.
+? To send a confidential message to Bob with public key cryptography, which key does Alice use?
++ Bob's public key
+- Bob's private key
+- Alice's private key
+- Alice's public key
+= Only Bob's private key can decrypt it. Signing would use Alice's private key.
+? What is the most effective control when an employee is dismissed?
++ Immediate revocation of all access rights
+- A reminder of the confidentiality policy
+- An interview one month later
+- A change of the employee's job title
+= Prompt removal of logical and physical access prevents misuse by a departing employee.
+~ auditee :: audité
+~ finding :: constat
+~ audit charter :: charte d'audit
+~ segregation of duties :: séparation des tâches
+~ sampling :: échantillonnage
+~ walkthrough :: test de cheminement
+~ scope creep :: dérive du périmètre
+~ sign-off :: validation formelle
+~ changeover :: bascule vers le nouveau système
+~ reperformance :: ré-exécution du contrôle

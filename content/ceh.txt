@@ -1,0 +1,186 @@
+## 0
+* Phases: reconnaissance, scanning, gaining access, maintaining access, clearing tracks.
+* Ethical hacking requires written permission, a defined scope and a report.
+* Hacker classes: white hat (authorised), black hat (malicious), grey hat (without permission but not necessarily malicious).
+? What distinguishes an ethical hacker from a malicious one, when both use the same tools?
++ Prior written authorisation and an agreed scope
+- The use of open-source software only
+- A promise not to store any results
+- Working only outside business hours
+= Authorisation is the legal and ethical foundation. The techniques themselves may be identical.
+? An attacker studies employees' public profiles without ever contacting the target's systems. Which phase and mode is this?
++ Passive reconnaissance
+- Active scanning
+- Gaining access
+- Maintaining access
+= Passive reconnaissance leaves no trace on the target, since only third-party sources are used.
+? A tester receives no information at all about the target before the engagement. What kind of test is it?
++ Black-box testing
+- White-box testing
+- Grey-box testing
+- Regression testing
+= Black-box simulates an external attacker. White-box gives full knowledge and grey-box partial knowledge.
+## 1
+* Footprinting sources: WHOIS, DNS records, search engine operators, certificate transparency, social networks.
+* Nmap: -sS SYN scan, -sT connect scan, -sU UDP, -sV versions, -O operating system, -sn host discovery only, -p- all ports.
+* TCP replies: open port gives SYN/ACK, closed port gives RST, no reply suggests filtering.
+* Enumeration ports: 53 DNS, 88 Kerberos, 135 RPC, 137–139 NetBIOS, 161 SNMP, 389 LDAP, 445 SMB.
+? During an authorised test, which Nmap option performs a half-open TCP scan?
++ `-sS`
+- `-sT`
+- `-sU`
+- `-sn`
+= A SYN scan never completes the handshake. `-sT` completes it, `-sU` scans UDP and `-sn` only discovers hosts.
+? During a SYN scan, the target answers with a RST packet. What does it mean?
++ The port is closed
+- The port is open
+- The port is filtered by a firewall
+- The host is offline
+= Open ports answer SYN/ACK. A missing answer or an ICMP unreachable message suggests filtering.
+? Which search engine query looks for PDF files on a specific organisation's website?
++ `site:example.com filetype:pdf`
+- `inurl:example.com type=pdf`
+- `cache:example.com pdf`
+- `link:example.com pdf`
+= `site:` restricts results to a domain and `filetype:` restricts the document format.
+? A misconfigured name server returns every record of a domain to any requester. Which DNS weakness is this?
++ Unrestricted zone transfer
+- DNS cache poisoning
+- DNS tunnelling
+- Recursive query amplification
+= AXFR transfers should be limited to authorised secondary servers, because they reveal the internal map of hosts.
+? Which SNMP weakness makes versions 1 and 2c easy to enumerate?
++ Community strings sent in clear text
+- Mandatory use of TCP port 22
+- Certificates that never expire
+- Lack of any read operation
+= Community strings act as passwords in clear text, often left at `public` or `private`. SNMPv3 adds authentication and encryption.
+## 2
+* Password attacks: dictionary, brute force, rule-based, rainbow tables, pass-the-hash.
+* Privilege escalation is vertical (more rights) or horizontal (another user at the same level).
+* Malware: virus needs a host file, worm self-propagates, trojan disguises itself, ransomware encrypts, fileless lives in memory.
+* Analysis: static (without running) and dynamic (in a sandbox).
+? A standard user exploits a flaw to obtain SYSTEM rights. What is this called?
++ Vertical privilege escalation
+- Horizontal privilege escalation
+- Session hijacking
+- Pivoting
+= Vertical means moving to a higher privilege level. Horizontal means accessing another account of the same level.
+? Which attack authenticates to a Windows service using a stolen NTLM hash without cracking it?
++ Pass-the-hash
+- Rainbow table lookup
+- Keylogging
+- Kerberoasting
+= NTLM accepts the hash as proof, so the clear-text password is not needed. Kerberoasting involves offline cracking of service tickets.
+? Malware spreads across the network on its own, without user action or a host file. What is it?
++ A worm
+- A virus
+- A trojan
+- Adware
+= Worms self-replicate through vulnerabilities or shares. A virus attaches to a file that must be executed.
+? An analyst runs a suspicious file in an isolated sandbox and records its network calls. What type of analysis is this?
++ Dynamic analysis
+- Static analysis
+- Signature matching
+- Source code review
+= Dynamic analysis observes behaviour during execution. Static analysis examines the file without running it.
+## 3
+* Sniffing on a switched network usually requires an active technique: ARP poisoning, MAC flooding, rogue DHCP.
+* Countermeasures: dynamic ARP inspection, DHCP snooping, port security, encryption.
+* DoS types: volumetric, protocol (SYN flood), application layer (Slowloris).
+* Session hijacking counters: random tokens, HTTPS, Secure and HttpOnly cookies, regeneration at login.
+? A switch starts behaving like a hub after its address table is saturated with fake entries. Which attack was used?
++ MAC flooding
+- DHCP starvation
+- ARP poisoning
+- DNS spoofing
+= When the CAM table is full, frames are flooded to all ports and can be sniffed. Port security limits this.
+? Which attack leaves many half-open connections to exhaust the server's connection table?
++ SYN flood
+- Ping of death
+- Slowloris
+- DNS amplification
+= The final ACK never arrives. SYN cookies are a common countermeasure. Slowloris works at the HTTP layer with partial requests.
+? Which cookie attribute prevents client-side scripts from reading a session cookie?
++ HttpOnly
+- Secure
+- Path
+- Max-Age
+= HttpOnly blocks access through JavaScript, which limits session theft by XSS. Secure restricts the cookie to HTTPS.
+? A system is deliberately deployed to attract attackers and study their behaviour. What is it called?
++ A honeypot
+- A bastion host
+- A proxy server
+- A jump server
+= A honeypot has no production value, so any interaction with it is suspicious.
+## 4
+* OWASP focus: broken access control, injection, misconfiguration, vulnerable components, authentication failures.
+* XSS types: stored, reflected, DOM-based. CSRF abuses the victim's authenticated session.
+* SQL injection types: in-band (error, union), blind (boolean, time-based), out-of-band.
+* Defences: parameterised queries, output encoding, anti-CSRF tokens, least privilege database accounts.
+? A script posted in a forum comment runs in the browser of every visitor. What type of attack is it?
++ Stored XSS
+- Reflected XSS
+- CSRF
+- Server-side request forgery
+= The payload is saved on the server and served to all visitors. Reflected XSS requires each victim to open a crafted link.
+? A tester observes that a page takes five seconds longer to load only when an injected condition is true. What is this technique?
++ Time-based blind SQL injection
+- Union-based SQL injection
+- Error-based SQL injection
+- Command injection
+= No data is displayed, so information is inferred from response delays.
+? Changing `/invoice?id=1041` to `/invoice?id=1042` displays another customer's invoice. Which weakness is this?
++ Insecure direct object reference
+- Cross-site scripting
+- Clickjacking
+- Open redirect
+= The server fails to check authorisation on the object requested. It is a form of broken access control.
+## 5
+* Wireless: WEP is broken, WPA2 uses AES-CCMP, WPA3 uses SAE, which resists offline dictionary attacks.
+* Evil twin: a rogue access point imitating a legitimate SSID.
+* Mobile: sideloading, jailbreaking and rooting weaken platform protections. MDM enforces policy.
+* Cloud: exposed storage, leaked keys and excessive permissions are common causes of incidents.
+? An attacker sets up an access point with the same name as the company's Wi-Fi to capture credentials. What is it?
++ Evil twin
+- Bluejacking
+- Wardriving
+- Jamming
+= The evil twin imitates a trusted SSID. Wardriving is searching for networks while moving around.
+? What does WPA3-Personal use to resist offline dictionary attacks against the passphrase?
++ Simultaneous Authentication of Equals
+- Temporal Key Integrity Protocol
+- Wired Equivalent Privacy
+- Pre-shared key over RC4
+= SAE replaces the PSK four-way handshake exchange that WPA2 exposes to offline guessing.
+? A public code repository contains a cloud access key. What should the owner do first?
++ Revoke and rotate the key
+- Delete the line in a new commit
+- Make the repository private and wait
+- Rename the cloud account
+= The key remains in the history and may already be copied. Only revocation makes it unusable.
+## 6
+* Symmetric: AES, 3DES (legacy). Asymmetric: RSA, ECC, Diffie-Hellman (key agreement). Hash: SHA-256; MD5 and SHA-1 are weak.
+* PKI: CA issues certificates, RA verifies identity, CRL and OCSP handle revocation.
+? Which algorithm is designed to agree on a shared secret over an insecure channel?
++ Diffie-Hellman
+- SHA-256
+- AES
+- MD5
+= Diffie-Hellman derives a common key without transmitting it. Without authentication it is exposed to on-path attacks.
+? Two different files produce the same MD5 value. What is this called?
++ A collision
+- A birthday
+- A salt
+- A key clustering
+= Practical collisions exist for MD5, which is why it must not be used for signatures.
+~ footprinting :: prise d'empreinte
+~ eavesdropping :: écoute clandestine
+~ payload :: charge utile
+~ to spoof :: usurper / falsifier
+~ rogue access point :: point d'accès pirate
+~ privilege escalation :: élévation de privilèges
+~ to tamper with :: altérer, falsifier
+~ countermeasure :: contre-mesure
+~ covering tracks :: effacement des traces
+~ rules of engagement :: règles d'engagement

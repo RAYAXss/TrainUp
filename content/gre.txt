@@ -1,0 +1,187 @@
+## 0
+* Percent change = (new − old) / old. Successive changes multiply: +20% then −20% gives ×0.96.
+* Remainders: n = dq + r with 0 ≤ r < d. Prime factorisation solves most divisibility questions.
+* Exponents: a^m × a^n = a^(m+n); (a^m)^n = a^(mn); a^0 = 1 for a ≠ 0.
+? A price rises by 20% and then falls by 20%. What is the net change?
++ A 4% decrease
+- No change
+- A 4% increase
+- A 2% decrease
+= 1.20 × 0.80 = 0.96, which is a decrease of 4%.
+? What is the remainder when 7^4 is divided by 5?
++ 1
+- 2
+- 3
+- 4
+= 7 leaves remainder 2, and 2^4 = 16 leaves remainder 1.
+? Quantity A is the number of positive divisors of 36. Quantity B is 8. Which statement is correct?
++ Quantity A is greater
+- Quantity B is greater
+- The two quantities are equal
+- The relationship cannot be determined
+= 36 = 2² × 3², so it has (2+1)(2+1) = 9 divisors.
+? The ratio of cats to dogs in a shelter is 3 to 5. If there are 40 animals, all cats or dogs, how many are dogs?
++ 25
+- 15
+- 24
+- 20
+= There are 8 parts of 5 animals each; dogs account for 5 parts, or 25.
+? If n is an odd integer, which of the following must be even?
++ n² + n
+- n² + 2
+- 3n
+- n² − 2
+= n² + n = n(n+1), the product of two consecutive integers, which is always even. The others are odd.
+? What is 2^10 + 2^10 equal to?
++ 2^11
+- 2^20
+- 4^10
+- 4^20
+= Adding two equal terms doubles the value: 2 × 2^10 = 2^11.
+## 1
+* Factor before you expand: a² − b² = (a − b)(a + b).
+* Inequalities flip when multiplied or divided by a negative number.
+* In quantitative comparison, test positive, negative, zero and fractional values.
+? If 3x − 7 = 11, what is the value of 2x + 1?
++ 13
+- 12
+- 6
+- 19
+= 3x = 18, so x = 6 and 2x + 1 = 13.
+? If x² − y² = 48 and x − y = 6, what is x + y?
++ 8
+- 42
+- 6
+- 54
+= (x − y)(x + y) = 48, so x + y = 48 / 6 = 8.
+? If −2x > 10, which statement is true?
++ x < −5
+- x > −5
+- x < 5
+- x > 5
+= Dividing by a negative number reverses the inequality.
+? x is a non-zero real number. Quantity A is x². Quantity B is x³. Which statement is correct?
++ The relationship cannot be determined
+- Quantity A is greater
+- Quantity B is greater
+- The two quantities are equal
+= For x = 2, B is greater; for x = −1, A is greater; for x = 1, they are equal.
+? Two trains start 300 km apart and travel towards each other at 70 km/h and 80 km/h. After how long do they meet?
++ 2 hours
+- 1.5 hours
+- 2.5 hours
+- 3 hours
+= The closing speed is 150 km/h, and 300 / 150 = 2.
+? What are the solutions of x² − 5x + 6 = 0?
++ 2 and 3
+- −2 and −3
+- 1 and 6
+- −1 and 6
+= The two numbers have a sum of 5 and a product of 6.
+? A line passes through (1, 2) and (3, 8). What is its slope?
++ 3
+- 2
+- 1/3
+- 6
+= Slope = (8 − 2) / (3 − 1) = 3.
+## 2
+* Triangles: angles total 180°, area = base × height / 2. Special: 45-45-90 (1 : 1 : √2), 30-60-90 (1 : √3 : 2).
+* Circle: circumference 2πr, area πr². Polygon interior angles: (n − 2) × 180°.
+* Figures are not necessarily drawn to scale.
+? A right triangle has legs of length 5 and 12. What is the length of the hypotenuse?
++ 13
+- 17
+- 15
+- 11
+= 25 + 144 = 169 = 13². This is a common Pythagorean triple.
+? The radius of a circle is doubled. By what factor does its area increase?
++ 4
+- 2
+- 8
+- π
+= Area depends on the square of the radius: 2² = 4.
+? What is the sum of the interior angles of a hexagon?
++ 720°
+- 540°
+- 360°
+- 900°
+= (6 − 2) × 180° = 720°.
+? A square has a diagonal of length 10. What is its area?
++ 50
+- 100
+- 25
+- 40
+= Area = d² / 2 = 100 / 2 = 50.
+? A rectangular box measures 2 by 3 by 6. What is the length of its longest diagonal?
++ 7
+- 11
+- 6
+- 9
+= √(4 + 9 + 36) = √49 = 7.
+? Two sides of a triangle measure 4 and 9. Which could be the third side?
++ 8
+- 5
+- 13
+- 4
+= The third side must be greater than 5 and less than 13.
+## 3
+* Mean = sum / count. The median is the middle value; outliers move the mean more than the median.
+* Permutations: n! / (n − k)!. Combinations: n! / (k!(n − k)!).
+* P(A or B) = P(A) + P(B) − P(A and B). For independent events, P(A and B) = P(A) × P(B).
+* Normal distribution: about 68% within 1 standard deviation, 95% within 2.
+? The average of five numbers is 12. When a sixth number is added, the average becomes 14. What is the sixth number?
++ 24
+- 14
+- 16
+- 26
+= The sum goes from 60 to 84, so the sixth number is 24.
+? In how many ways can a committee of 3 be chosen from 8 people?
++ 56
+- 336
+- 24
+- 512
+= 8! / (3! × 5!) = 336 / 6 = 56. The order does not matter.
+? Two fair dice are rolled. What is the probability that the sum is 7?
++ 1/6
+- 1/12
+- 7/36
+- 1/9
+= There are 6 favourable pairs out of 36.
+? What is the median of 3, 9, 4, 15, 4, 10?
++ 6.5
+- 4
+- 7.5
+- 9
+= Sorted: 3, 4, 4, 9, 10, 15. The median is the average of 4 and 9. The mean is 7.5.
+? Scores are normally distributed with a mean of 70 and a standard deviation of 5. About what percentage lies between 65 and 75?
++ 68%
+- 50%
+- 95%
+- 34%
+= The interval is one standard deviation on each side of the mean.
+? The table shows sales. What was the percentage increase from March to April?
+| Month      Units sold
+| February       150
+| March          200
+| April          260
++ 30%
+- 60%
+- 23%
+- 40%
+= The increase is 60 on a base of 200, or 30%.
+? A bag holds 4 red and 6 blue balls. Two are drawn without replacement. What is the probability that both are red?
++ 2/15
+- 4/25
+- 2/5
+- 1/5
+= 4/10 × 3/9 = 12/90 = 2/15.
+~ remainder :: reste (d'une division)
+~ integer :: entier
+~ odd / even :: impair / pair
+~ slope :: pente
+~ at least / at most :: au moins / au plus
+~ right triangle :: triangle rectangle
+~ to round to the nearest :: arrondir au plus proche
+~ standard deviation :: écart type
+~ prime number :: nombre premier
+~ without replacement :: sans remise

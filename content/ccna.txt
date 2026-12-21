@@ -1,0 +1,199 @@
+## 0
+* Host formula: usable hosts = 2^(host bits) − 2. /26 = 64 addresses, /27 = 32, /28 = 16, /29 = 8, /30 = 4.
+* TCP is connection-oriented (sequence, acknowledgement, windowing); UDP is lighter, without delivery guarantee.
+* IPv6: link-local FE80::/10, global unicast 2000::/3, unique local FC00::/7, multicast FF00::/8.
+* Private IPv4: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.
+? How many usable host addresses are available in a /27 IPv4 subnet?
++ 30
+- 32
+- 14
+- 62
+= A /27 leaves 5 host bits: 2^5 = 32 addresses, minus the network and broadcast addresses.
+? What is the broadcast address of the subnet containing host 192.168.10.77/28?
++ 192.168.10.79
+- 192.168.10.95
+- 192.168.10.80
+- 192.168.10.63
+= A /28 has blocks of 16. 77 falls in 64–79, so the network is .64 and the broadcast is .79.
+? Which IPv6 address is a link-local address?
++ FE80::1
+- 2001:DB8::1
+- FD00::1
+- FF02::1
+= Link-local addresses belong to FE80::/10. 2001:DB8::/32 is for documentation, FD00::/8 is unique local, and FF02::1 is multicast.
+? Which wildcard mask matches exactly the network 10.1.4.0/22?
++ 0.0.3.255
+- 0.0.4.255
+- 0.0.7.255
+- 255.255.252.0
+= The wildcard is the inverse of the mask 255.255.252.0, that is 0.0.3.255.
+? A switch interface shows many late collisions. What is the most likely cause?
++ A duplex mismatch
+- A wrong default gateway
+- An IP address conflict
+- A missing VLAN name
+= When one side is full duplex and the other half duplex, late collisions appear on the half-duplex side.
+## 1
+* Access ports carry one VLAN; trunks carry many using 802.1Q tags. The native VLAN is untagged.
+* STP elects the root bridge with the lowest bridge ID (priority, then MAC address).
+* EtherChannel: LACP modes are active and passive; PAgP modes are desirable and auto.
+* Lightweight access points use CAPWAP to reach a wireless LAN controller.
+? Which switch becomes the spanning tree root bridge?
++ The one with the lowest bridge ID
+- The one with the highest MAC address
+- The one with the most active ports
+- The one with the highest priority value
+= The bridge ID combines priority and MAC address, and the lowest wins. Lowering the priority forces the election.
+? Two switches must form an EtherChannel using LACP. Which mode combination works?
++ Active – passive
+- Passive – passive
+- Desirable – auto
+- On – active
+= At least one side must actively send LACP packets. Desirable and auto are PAgP modes, and "on" does not negotiate.
+? A PC in VLAN 10 cannot reach a PC in VLAN 20 on the same switch. What is required?
++ A layer 3 device to route between VLANs
+- A longer Ethernet cable
+- The same native VLAN on both ports
+- Spanning tree to be disabled
+= VLANs are separate broadcast domains; traffic between them must be routed by a router or a layer 3 switch.
+? Which command puts an interface into trunk mode permanently?
++ `switchport mode trunk`
+- `switchport access vlan all`
+- `switchport trunk native vlan 1`
+- `vlan trunk enable`
+= The native VLAN command only changes which VLAN is untagged; it does not set the mode.
+? Which feature moves an access port directly to the forwarding state when a PC is connected?
++ PortFast
+- Root guard
+- Loop guard
+- UplinkFast
+= PortFast skips listening and learning. Combine it with BPDU guard on edge ports.
+## 2
+* The router first chooses the longest prefix match, then the lowest administrative distance, then the lowest metric.
+* Administrative distance: connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120.
+* OSPF cost = reference bandwidth / interface bandwidth. Neighbours must share area, timers, subnet and authentication.
+* First hop redundancy: HSRP, VRRP and GLBP provide a virtual gateway.
+? A router has these routes. Which one is used for a packet to 10.1.1.130?
+| O    10.1.0.0/16    via 10.0.0.1
+| S    10.1.1.0/24    via 10.0.0.2
+| D    10.1.1.128/25  via 10.0.0.3
+| S*   0.0.0.0/0      via 10.0.0.4
++ 10.1.1.128/25 via 10.0.0.3
+- 10.1.1.0/24 via 10.0.0.2
+- 10.1.0.0/16 via 10.0.0.1
+- 0.0.0.0/0 via 10.0.0.4
+= The longest matching prefix always wins, before administrative distance is considered. .130 is inside .128–.255.
+? The same prefix is learned through OSPF and EIGRP. Which route is installed?
++ The EIGRP route, because its administrative distance is lower
+- The OSPF route, because it uses cost
+- Both, because load balancing is automatic
+- Neither, until a static route is added
+= Internal EIGRP has a distance of 90 and OSPF 110. The lowest is preferred.
+? Two OSPF routers stay in the 2-WAY state on an Ethernet segment with four routers. What does it mean?
++ It is normal between two DROTHER routers
+- Their area IDs do not match
+- Their hello timers do not match
+- Their MTU values do not match
+= On a broadcast network, DROTHERs become fully adjacent only with the DR and BDR. An MTU mismatch usually blocks at EXSTART.
+? Which command creates a floating static default route used only if OSPF loses its own?
++ `ip route 0.0.0.0 0.0.0.0 10.0.0.1 120`
+- `ip route 0.0.0.0 0.0.0.0 10.0.0.1`
+- `ip route 0.0.0.0 0.0.0.0 10.0.0.1 90`
+- `ip default-gateway 10.0.0.1`
+= The distance must be greater than OSPF's 110 to remain a backup. Without a value it is 1 and always wins.
+? What is the main purpose of HSRP?
++ To give hosts a redundant default gateway
+- To encrypt routing updates
+- To assign addresses to clients
+- To aggregate several links
+= Routers share a virtual IP and MAC address; the standby router takes over if the active one fails.
+? How is the OSPF router ID chosen when none is configured manually?
++ The highest loopback IP address, otherwise the highest active interface IP
+- The lowest IP address on any interface
+- The MAC address of the first interface
+- A random value generated at boot
+= The order is manual `router-id`, then highest loopback, then highest active physical interface address.
+## 3
+* DHCP: Discover, Offer, Request, Acknowledge. `ip helper-address` relays broadcasts to a remote server.
+* PAT (NAT overload) lets many hosts share one public address using ports.
+* NTP synchronises clocks; Syslog severities go from 0 (emergency) to 7 (debugging); SNMPv3 is secure.
+? Clients are on a different subnet from the DHCP server. What must be configured on the router interface facing the clients?
++ `ip helper-address`
+- `ip dhcp excluded-address`
+- `ip nat inside`
+- `ip name-server`
+= The router converts the client's broadcast into a unicast sent to the server.
+? Which NAT form lets a whole office share one public IP address?
++ PAT (overload)
+- Static NAT
+- Dynamic NAT with a pool
+- NAT64
+= PAT distinguishes sessions with source port numbers. Static NAT is one-to-one.
+? A device is set to `logging trap warnings`. Which messages are sent to the syslog server?
++ Severity 0 to 4
+- Severity 4 only
+- Severity 4 to 7
+- Severity 0 to 7
+= The configured level and all more severe (numerically lower) levels are sent. Warning is level 4.
+## 4
+* Standard ACLs (1–99) filter on source only: place near the destination. Extended ACLs (100–199): place near the source.
+* Every ACL ends with an implicit deny.
+* Layer 2 protections: port security, DHCP snooping, dynamic ARP inspection, BPDU guard.
+? What happens to traffic that matches no line in an access list?
++ It is dropped by the implicit deny
+- It is permitted by default
+- It is sent to the default gateway
+- It is logged and forwarded
+= An invisible `deny any` ends every ACL, so at least one permit is needed.
+? Where should an extended ACL generally be placed?
++ As close as possible to the source
+- As close as possible to the destination
+- On the native VLAN
+- On the console line
+= It can match source, destination and port precisely, so unwanted traffic is dropped before crossing the network.
+? Which feature builds a binding table that dynamic ARP inspection uses to validate ARP packets?
++ DHCP snooping
+- Port security
+- Storm control
+- BPDU guard
+= DHCP snooping records MAC, IP, VLAN and port for each lease. DAI compares ARP messages with it.
+? Which command enables remote access through SSH only on the VTY lines?
++ `transport input ssh`
+- `login local ssh`
+- `ip ssh enable all`
+- `service password-encryption`
+= `transport input ssh` refuses Telnet. A domain name, RSA keys and local users are also needed.
+## 5
+* Control plane decides, data plane forwards, management plane administers. SDN centralises the control plane.
+* Northbound APIs connect applications to the controller; southbound APIs (NETCONF, OpenFlow) reach devices.
+* REST verbs: GET read, POST create, PUT/PATCH update, DELETE remove. JSON uses key/value pairs.
+* Ansible is agentless and uses YAML playbooks; Terraform is declarative and widely used for provisioning.
+? Which HTTP verb retrieves data through a REST API without modifying it?
++ GET
+- POST
+- PATCH
+- DELETE
+= GET corresponds to Read in CRUD. A successful request usually returns status code 200.
+? In controller-based networking, what does a southbound interface connect?
++ The controller and the network devices
+- The controller and business applications
+- Two controllers in a cluster
+- The administrator and the web portal
+= Northbound interfaces expose the controller to applications; southbound ones program the devices.
+? What is the JSON data type of the value below?
+| { "vlans": [10, 20, 30] }
++ Array
+- Object
+- String
+- Boolean
+= Square brackets delimit an array. Curly braces delimit an object, which here contains the key `vlans`.
+~ longest prefix match :: correspondance du préfixe le plus long
+~ default gateway :: passerelle par défaut
+~ to flood :: diffuser sur tous les ports
+~ trunk :: liaison multi-VLAN
+~ neighbor / adjacency :: voisin / adjacence
+~ to drop a packet :: rejeter un paquet
+~ lease :: bail (DHCP)
+~ failover :: basculement
+~ throughput :: débit réel
+~ mismatch :: incohérence de configuration

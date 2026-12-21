@@ -1,0 +1,175 @@
+## 0
+* Au B2, on comprend l'essentiel d'interventions longues : interviews, reportages, exposés.
+* Lire les questions avant l'écoute et repérer les mots interrogatifs.
+* Distinguer le fait, l'opinion et la nuance (« certes… mais », « il semblerait que »).
+? Quelle est l'opinion de l'intervenante sur le télétravail ?
+@ Le télétravail a des avantages évidents : moins de transport, plus d'autonomie. Cela dit, je reste convaincue que l'entreprise doit demeurer un lieu de rencontre. Deux jours à la maison, d'accord, mais pas davantage.
++ Elle y est favorable à condition qu'il soit limité
+- Elle le refuse complètement
+- Elle souhaite le généraliser toute la semaine
+- Elle n'a pas d'avis sur la question
+= « Deux jours […] d'accord, mais pas davantage » exprime une approbation avec réserve.
+? Pourquoi la ligne est-elle interrompue ?
+@ Mesdames et messieurs, en raison de travaux de modernisation, la circulation des tramways est interrompue sur la ligne B jusqu'à dimanche soir. Des bus de remplacement circulent toutes les dix minutes entre la gare et l'université.
++ À cause de travaux
+- À cause d'une grève
+- À cause d'un accident
+- À cause du mauvais temps
+= « En raison de » introduit la cause : ici, des travaux de modernisation.
+? Que reproche le journaliste au projet ?
+@ Le projet de nouvelle médiathèque est séduisant sur le papier. Pourtant, les habitants n'ont jamais été consultés, et c'est bien là que le bât blesse.
++ L'absence de consultation des habitants
+- Son coût trop élevé
+- Son architecture peu réussie
+- Le retard des travaux
+= « C'est là que le bât blesse » désigne le point faible, ici le manque de consultation.
+? Quel est le ton de cette personne ?
+@ Ah, bravo, vraiment ! Trois heures de retard et pas un mot d'explication. On peut dire que le service client est exemplaire !
++ Ironique
+- Enthousiaste
+- Reconnaissant
+- Indifférent
+= Les félicitations sont contredites par la situation : c'est de l'ironie.
+? Que conseille la spécialiste ?
+@ Beaucoup de parents interdisent totalement les écrans. À mon sens, mieux vaut accompagner l'enfant, regarder avec lui et en parler, plutôt que d'interdire sans expliquer.
++ Accompagner les enfants dans leur usage
+- Interdire les écrans avant dix ans
+- Laisser les enfants libres
+- Supprimer la télévision à la maison
+= « Mieux vaut… plutôt que… » exprime une préférence pour l'accompagnement.
+## 1
+* Repérer le type de texte, la thèse, les arguments et les exemples.
+* Les connecteurs révèlent la logique : or, néanmoins, en revanche, d'ailleurs, ainsi.
+* Reformuler avec ses propres mots plutôt que recopier.
+? Quelle est la thèse de l'auteur ?
+| On accuse souvent les réseaux sociaux d'avoir tué la lecture. Or, les chiffres racontent une autre histoire : les jeunes lisent encore, mais autrement. Ils passent d'un article à un roman numérique, d'un forum à une bande dessinée. Certes, l'attention est plus fragmentée ; néanmoins, réduire cette évolution à un déclin serait une erreur.
++ La lecture change de forme sans disparaître
+- Les réseaux sociaux ont détruit la lecture
+- Les jeunes ne lisent plus de romans
+- Il faut interdire la lecture numérique
+= L'auteur réfute l'idée de déclin : « les jeunes lisent encore, mais autrement ».
+? Dans ce texte, quel est le rôle de « Certes » ?
+|=
++ Admettre un argument avant de le nuancer
+- Introduire une conséquence
+- Donner un exemple
+- Conclure le texte
+= « Certes… néanmoins » est une structure de concession.
+? Que signifie « réduire cette évolution à un déclin » ?
+|=
++ N'y voir qu'une dégradation
+- La ralentir volontairement
+- En diminuer les effets
+- La mesurer avec précision
+= « Réduire à » signifie ici simplifier à l'excès.
+? Selon la lettre, que demandent les habitants ?
+| Madame la Maire,
+| Nous, riverains de la rue des Lilas, souhaitons attirer votre attention sur la vitesse excessive des véhicules. Deux accidents se sont produits ce mois-ci devant l'école. Nous vous saurions gré de bien vouloir faire installer des ralentisseurs dans les meilleurs délais.
++ L'installation d'un dispositif pour ralentir les voitures
+- La fermeture de l'école
+- L'interdiction de toute circulation
+- La création d'un parking
+= Les ralentisseurs obligent les conducteurs à réduire leur vitesse.
+? Que signifie « Nous vous saurions gré de » ?
+|=
++ Nous vous serions reconnaissants de
+- Nous savons que vous allez
+- Nous vous ordonnons de
+- Nous regrettons de
+= C'est une formule de politesse soutenue pour présenter une demande.
+? Quelle phrase exprime une information non confirmée ?
++ Le ministre aurait présenté sa démission.
+- Le ministre a présenté sa démission.
+- Le ministre présentera sa démission demain.
+- Le ministre avait présenté sa démission.
+= Le conditionnel passé sert, dans la presse, à rapporter un fait non vérifié.
+## 2
+* Production écrite : un texte argumenté d'au moins 250 mots (lettre formelle, contribution, article critique).
+* Plan efficace : introduction, deux ou trois arguments illustrés, concession, conclusion.
+* Subjonctif après « bien que », « afin que », « il faut que » ; indicatif après « parce que », « étant donné que ».
+? Complétez : « Bien qu'il ------- fatigué, il a terminé son rapport. »
++ soit
+- est
+- serait
+- sera
+= « Bien que » est toujours suivi du subjonctif.
+? Complétez : « Si j'avais su, je ------- plus tôt. »
++ serais venu
+- viendrais
+- serai venu
+- venais
+= Si + plus-que-parfait demande le conditionnel passé pour exprimer l'irréel du passé.
+? Quel connecteur convient ? « Les loyers augmentent ; -------, les salaires stagnent. »
++ en revanche
+- c'est pourquoi
+- par exemple
+- autrement dit
+= « En revanche » marque l'opposition entre deux faits.
+? Complétez : « C'est un problème ------- nous devons réfléchir. »
++ auquel
+- que
+- dont
+- lequel
+= On réfléchit à quelque chose : à + lequel donne « auquel ».
+? Complétez : « Les décisions que la direction a ------- sont contestées. »
++ prises
+- pris
+- prise
+- prendre
+= Le participe s'accorde avec le complément d'objet direct placé avant : « les décisions », féminin pluriel.
+? Quelle formule termine correctement une lettre formelle ?
++ Je vous prie d'agréer, Madame, l'expression de mes salutations distinguées.
+- Bisous et à bientôt.
+- Bonne continuation à toi.
+- Salut, merci d'avance.
+= Le registre soutenu est attendu dans une lettre adressée à une autorité.
+? Complétez : « Il est indispensable que vous ------- présents. »
++ soyez
+- êtes
+- serez
+- seriez
+= Les expressions de nécessité avec « que » sont suivies du subjonctif.
+? Complétez : « Voici le rapport ------- je vous ai parlé. »
++ dont
+- que
+- auquel
+- où
+= On parle de quelque chose : « dont » remplace le complément introduit par « de ».
+## 3
+* Production orale : 30 minutes de préparation, puis environ 20 minutes d'exposé et de débat devant deux examinateurs.
+* Dégager le problème posé par le document, présenter un point de vue, le défendre.
+* Défendre sans agresser : « Je comprends votre point de vue, toutefois… »
+? Quelle phrase permet de nuancer poliment le propos de l'examinateur ?
++ Je vois ce que vous voulez dire, mais je dirais plutôt que…
+- Vous avez tort.
+- C'est n'importe quoi.
+- Je ne veux pas répondre.
+= Elle reconnaît le point de vue avant d'introduire une nuance.
+? Comment annoncer le plan de son exposé ?
++ J'aborderai d'abord les causes, puis les conséquences.
+- Voilà, c'est fini.
+- Pour conclure, je dirais que…
+- Je n'ai rien préparé.
+= « J'aborderai d'abord… puis… » structure la présentation.
+? Vous n'avez pas compris la question. Que dire ?
++ Pourriez-vous reformuler votre question, s'il vous plaît ?
+- Quoi ?
+- Question suivante.
+- Je passe.
+= Demander une reformulation est admis et montre une bonne compétence d'interaction.
+? Quelle expression introduit un exemple ?
++ À titre d'illustration
+- En dépit de
+- Par conséquent
+- Quoi qu'il en soit
+= « En dépit de » exprime la concession et « par conséquent » la conséquence.
+~ cependant / toutefois :: however
+~ en revanche :: on the other hand
+~ certes… mais :: admittedly… but
+~ c'est pourquoi :: that is why
+~ mettre en évidence :: to highlight
+~ un enjeu :: an issue, what is at stake
+~ un inconvénient :: a drawback
+~ prendre en compte :: to take into account
+~ remettre en question :: to call into question
+~ dans les meilleurs délais :: as soon as possible

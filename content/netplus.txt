@@ -1,0 +1,194 @@
+## 0
+* Know the OSI layers and their devices: hub 1, switch 2, router 3, load balancer 4–7.
+* Ports: 22 SSH, 25 SMTP, 53 DNS, 67/68 DHCP, 69 TFTP, 80 HTTP, 123 NTP, 143 IMAP, 161 SNMP, 389 LDAP, 443 HTTPS, 445 SMB, 3389 RDP.
+* APIPA: 169.254.0.0/16 means the client did not get a DHCP lease.
+* Topologies: star, mesh, hybrid, spine and leaf, collapsed core.
+? At which OSI layer does a router make its main forwarding decision?
++ Layer 3
+- Layer 1
+- Layer 2
+- Layer 7
+= Routers forward using IP addresses at the network layer. Switches use MAC addresses at layer 2.
+? A workstation has the address 169.254.18.7. What does this indicate?
++ It could not obtain an address from a DHCP server
+- It is using a public IP address
+- It is connected through a VPN
+- It has a static address reserved by the ISP
+= APIPA addresses are self-assigned when no DHCP offer is received.
+? Which port does secure web traffic use by default?
++ 443
+- 80
+- 22
+- 3389
+= HTTPS uses 443. Port 80 is HTTP, 22 is SSH and 3389 is RDP.
+? Which data centre topology connects every access switch to every core switch, giving predictable latency?
++ Spine and leaf
+- Hub and spoke
+- Ring
+- Bus
+= Each leaf connects to every spine, so any two leaves are always the same number of hops apart.
+? Which DNS record type maps a hostname to an IPv6 address?
++ AAAA
+- A
+- MX
+- CNAME
+= A is for IPv4, MX for mail servers and CNAME for aliases.
+? Which transmission type delivers a packet to the nearest member of a group of servers sharing one address?
++ Anycast
+- Broadcast
+- Multicast
+- Unicast
+= Anycast is widely used by DNS and content delivery networks. Multicast reaches all subscribers.
+## 1
+* Routing: static, OSPF (link-state), EIGRP (Cisco hybrid), BGP (between autonomous systems).
+* Wi-Fi: 2.4 GHz has three non-overlapping channels (1, 6, 11); 5 and 6 GHz offer more capacity but shorter range.
+* PoE: 802.3af up to 15.4 W, 802.3at up to 30 W, 802.3bt up to 60 or 90 W at the source.
+* Installation points: MDF, IDF, UPS, PDU, hot and cold aisles.
+? Which channels do not overlap in the 2.4 GHz band in North America?
++ 1, 6 and 11
+- 1, 5 and 9
+- 2, 4 and 8
+- 3, 6 and 9
+= Channels are 20–22 MHz wide with centres 5 MHz apart, so a spacing of five channels is needed.
+? Which routing protocol exchanges routes between Internet service providers?
++ BGP
+- OSPF
+- RIP
+- EIGRP
+= BGP is the exterior gateway protocol used between autonomous systems. The others are interior protocols.
+? A pan-tilt-zoom camera needs 28 W at the switch port. Which is the minimum suitable PoE standard?
++ 802.3at
+- 802.3af
+- 802.1X
+- 802.3ad
+= 802.3at (PoE+) supplies up to 30 W per port, while 802.3af stops at 15.4 W. 802.1X is authentication and 802.3ad is link aggregation.
+? Which technology carries several VLANs over one physical link between switches?
++ 802.1Q trunking
+- Port mirroring
+- Spanning tree
+- NAT overload
+= 802.1Q inserts a tag identifying the VLAN of each frame.
+? Which cabling should be used between two buildings 800 metres apart with strong electrical interference?
++ Single-mode fibre
+- Cat 6 UTP
+- Cat 8 shielded copper
+- Coaxial RG-59
+= Fibre is immune to electromagnetic interference. Copper Ethernet is limited to about 100 metres.
+## 2
+* Documentation: physical and logical diagrams, rack diagrams, IPAM, asset inventory, wireless survey.
+* Monitoring: SNMP traps, flow data, packet capture, baselines, log aggregation.
+* Recovery metrics: RPO, RTO, MTTR, MTBF. Sites: cold, warm, hot. Modes: active-active, active-passive.
+? An engineer wants to know which hosts consume the most bandwidth, without capturing full packets. What should be used?
++ Flow data such as NetFlow
+- A cable tester
+- A toner probe
+- A DHCP reservation
+= Flow records summarise source, destination, ports and volume. Packet capture is heavier.
+? What is needed first to decide whether current network performance is abnormal?
++ A performance baseline
+- A new firewall
+- A longer DHCP lease
+- A second Internet link
+= Without a reference of normal behaviour, a deviation cannot be identified.
+? Which process should be followed before modifying a production firewall rule?
++ Change management
+- Port mirroring
+- Asset disposal
+- Site survey
+= It covers request, risk, approval, schedule, test and rollback plan.
+? A switch sends an unsolicited message to the monitoring server when a link goes down. What is it?
++ An SNMP trap
+- An SNMP get request
+- A syslog query
+- A NetFlow template
+= Traps are sent by the device on an event; get requests are polls sent by the manager.
+? Which document shows how IP subnets and VLANs are connected, regardless of cable locations?
++ Logical network diagram
+- Rack diagram
+- Floor plan
+- Cable map
+= A logical diagram shows addressing and data flow. The others are physical documents.
+## 3
+* Attacks: DoS, VLAN hopping, MAC flooding, ARP and DNS poisoning, rogue DHCP, evil twin, on-path.
+* Controls: 802.1X, NAC, MAC filtering, segmentation, screened subnet, ACLs, disabling unused ports.
+* Key concepts: least privilege, zero trust, deception (honeypot), geofencing.
+? Users receive a wrong default gateway from an unknown device on the LAN. Which protection prevents this?
++ DHCP snooping
+- Jumbo frames
+- Load balancing
+- Quality of service
+= DHCP snooping accepts server messages only from trusted ports, blocking rogue DHCP servers.
+? Which solution checks that a laptop has an updated antivirus before allowing it onto the network?
++ Network access control
+- Content filtering
+- Port address translation
+- Link aggregation
+= NAC performs posture assessment and may quarantine non-compliant devices.
+? What is the simplest measure to prevent someone from plugging a device into an empty meeting room socket?
++ Disable unused switch ports
+- Change the SSID
+- Increase the MTU
+- Enable port mirroring
+= A disabled port gives no connectivity. 802.1X is a stronger complement.
+? Guests need Internet access but must not reach internal servers. What is the best design?
++ A separate guest VLAN with restrictive ACLs
+- The same VLAN with a hidden SSID
+- A longer Wi-Fi password
+- A static IP for each guest
+= Segmentation isolates guests. A hidden SSID provides no real security.
+## 4
+* Method: identify the problem, establish a theory, test it, plan, implement or escalate, verify, document.
+* Commands: ping, traceroute/tracert, nslookup/dig, ipconfig/ip, netstat, arp, tcpdump, nmap.
+* Tools: toner probe, cable tester, OTDR for fibre, Wi-Fi analyser, tap, loopback plug.
+? What is the first step of the troubleshooting methodology?
++ Identify the problem
+- Establish a theory of probable cause
+- Implement the solution
+- Document the findings
+= Gather information, question users and identify changes before proposing a theory.
+? A user can ping 8.8.8.8 but cannot open www.example.com. What should be checked first?
++ DNS configuration
+- The network cable
+- The default gateway
+- The switch power supply
+= Connectivity by IP works, so routing is fine. Name resolution is the likely fault.
+? Which tool shows each hop between a host and a remote server?
++ traceroute
+- nslookup
+- arp
+- netstat
+= traceroute uses increasing TTL values to reveal each router. On Windows the command is `tracert`.
+? A technician must find which cable in a bundle leads to a specific office. Which tool is best?
++ Toner probe
+- Spectrum analyser
+- OTDR
+- Punchdown tool
+= The toner sends a signal on the cable and the probe detects it at the other end.
+? Users complain of slow Wi-Fi only when the microwave oven is running. What is the cause?
++ Interference in the 2.4 GHz band
+- A DNS timeout
+- A duplicate IP address
+- A wrong subnet mask
+= Microwave ovens radiate around 2.4 GHz. Moving clients to 5 or 6 GHz solves the issue.
+? After replacing a faulty switch, service is restored. What remains to be done?
++ Verify full functionality, then document the outcome
+- Establish a new theory of probable cause
+- Question the users about the symptoms
+- Replace the other switches
+= Verification and documentation close the method and help with future incidents.
+? Two hosts intermittently lose connectivity and the system reports the same IP on another MAC address. What is the problem?
++ Duplicate IP address
+- Broadcast storm
+- Incorrect VLAN tag
+- Expired certificate
+= Two devices use the same address, often a static address inside the DHCP range.
+~ lease time :: durée du bail
+~ patch panel :: panneau de brassage
+~ to troubleshoot :: diagnostiquer, dépanner
+~ outage :: panne, coupure
+~ bandwidth :: bande passante
+~ wireless survey :: étude de couverture sans fil
+~ rogue device :: équipement non autorisé
+~ rollback plan :: plan de retour arrière
+~ uptime :: temps de disponibilité
+~ hop :: saut

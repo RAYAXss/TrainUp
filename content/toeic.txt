@@ -1,0 +1,311 @@
+## 0
+* Part 1: photographs (6). Part 2: question and response (25). Part 3: conversations (39). Part 4: talks (30).
+* Part 2 trap: a word that sounds like one in the question is often in the wrong answer.
+* Read the questions of Parts 3 and 4 before the recording starts, and predict who, where and why.
+* An indirect answer may be correct: "Where is the report?" – "Marie has it."
+? Choose the best response.
+@ When will the new printer be delivered?
++ Not until Thursday morning.
+- In the copy room, I think.
+- Yes, it was very expensive.
+- He printed it twice.
+= "When" asks for a time. The other options answer where, or repeat a similar word such as "print".
+? Choose the best response.
+@ Who's in charge of the marketing budget this year?
++ You should ask Ms. Tanaka.
+- It costs about ten thousand euros.
+- At the supermarket on Main Street.
+- Because sales went up.
+= The indirect answer names a person who can help. "Market" and "charge" are sound or meaning traps.
+? Choose the best response.
+@ Would you rather meet on Monday or Tuesday?
++ Either day works for me.
+- Yes, I would.
+- At the main entrance.
+- We met last year.
+= A choice question cannot be answered with yes or no. "Either" means one or the other.
+? Choose the best response.
+@ Hasn't the invoice been sent yet?
++ No, I'm still waiting for approval.
+- Yes, he has a nice voice.
+- To the accounting department.
+- It's sent from my phone.
+= The negative question asks for confirmation. "Voice" only sounds like "invoice".
+? Choose the best response.
+@ Why don't we take a taxi to the airport?
++ That's a good idea, it'll be faster.
+- Because the flight was cancelled.
+- He took it yesterday.
+- Terminal two, gate fifteen.
+= "Why don't we…" is a suggestion, not a request for a reason.
+? What does the woman offer to do?
+@ Hi Mark, are you ready for the client presentation? — Almost. The slides are finished, but the projector in room four isn't working. — I'll call the technician right now, and if he's not available we can use the conference room on the third floor.
++ Contact a technician
+- Finish the slides
+- Repair the projector herself
+- Cancel the presentation
+= She says "I'll call the technician right now". "Contact" paraphrases "call".
+? What is the problem?
+@ Hello, this is Laura Benson from Greenfield Furniture. I'm calling about your order of twelve office chairs. Unfortunately, the grey model is out of stock until the end of the month. We could send you the black one instead, at the same price. Please call us back to let us know what you prefer.
++ An item is currently unavailable
+- A payment was refused
+- A delivery address is wrong
+- A product was damaged
+= "Out of stock" means temporarily unavailable.
+? What are listeners asked to do?
+@ Attention, passengers. The nine fifteen train to Manchester has been delayed by approximately forty minutes due to a signal failure. Passengers for Leeds should take the train on platform six and change at York. We apologize for the inconvenience.
++ Those going to Leeds should use platform six
+- Everyone should leave the station
+- Those going to Manchester should take a bus
+- Everyone should buy a new ticket
+= The announcement gives specific instructions to passengers for Leeds only.
+? Why was the meeting moved?
+@ Did you see the email? The budget meeting is now on Friday. — Really? I thought it was tomorrow. — It was, but the finance director is flying back from Singapore tomorrow, and she wants to be there.
++ To allow the finance director to attend
+- Because the room was not available
+- Because the budget is not ready
+- To avoid a public holiday
+= The director is travelling tomorrow and wants to be present.
+? What is being advertised?
+@ Tired of spending your evenings on paperwork? With QuickLedger, small business owners can send invoices, track expenses and prepare their taxes from one simple app. Sign up before June thirtieth and get your first three months free.
++ Accounting software
+- A tax consultant's office
+- A business course
+- A paper recycling service
+= Invoices, expenses and taxes in "one simple app" describe accounting software.
+? What does the man imply?
+@ Are you coming to the retirement party tonight? — I have a report due at eight tomorrow morning, and I haven't even started it.
++ He will probably not attend
+- He organised the party
+- He is retiring tomorrow
+- He has finished his work
+= He does not say no directly, but the unfinished report explains why he cannot come.
+## 1
+* Part 5: 30 incomplete sentences; aim for about 20 seconds each. Part 6: 16 gaps in short texts.
+* First look at the position of the gap: noun, verb, adjective or adverb?
+* Since + starting point, for + duration. Despite + noun, although + clause. By = no later than, until = up to.
+* Word families are tested constantly: decide, decision, decisive, decisively.
+? The board will announce its final ------- on Monday.
++ decision
+- decide
+- decisive
+- decisively
+= After the adjective "final", a noun is needed.
+? Ms. Ortiz has worked in the legal department ------- 2018.
++ since
+- for
+- during
+- from
+= "Since" introduces the starting point and is used with the present perfect. "For" introduces a duration.
+? ------- the heavy rain, the outdoor event took place as planned.
++ Despite
+- Although
+- Because of
+- Even
+= "Despite" is followed by a noun phrase. "Although" would need a subject and a verb.
+? All expense reports must be submitted ------- Friday at noon.
++ by
+- until
+- in
+- within
+= "By" expresses a deadline. "Until" describes an action that continues up to a point.
+? If the supplier ------- the price, we will sign the contract.
++ lowers
+- will lower
+- lowered
+- would lower
+= In a first conditional, the "if" clause takes the present simple and the main clause takes "will".
+? The new software is ------- easier to use than the previous version.
++ considerably
+- considerable
+- consideration
+- considering
+= An adverb is needed to modify the comparative adjective "easier".
+? Mr. Kim asked his assistant ------- the documents before noon.
++ to print
+- printing
+- print
+- printed
+= The structure is ask + someone + to + infinitive.
+? Neither the manager nor her colleagues ------- aware of the change.
++ were
+- was
+- is
+- has been
+= With "neither… nor", the verb agrees with the closest subject, here the plural "colleagues".
+? The conference room is being -------, so the training will take place upstairs.
++ renovated
+- renewed
+- reminded
+- recovered
+= A room is renovated. A contract or subscription is renewed.
+? Employees ------- badges have expired should contact the security desk.
++ whose
+- who
+- which
+- whom
+= "Whose" expresses possession: the badges of the employees.
+? The company is looking for a candidate with strong communication -------.
++ skills
+- abilities to
+- knowledges
+- capable
+= "Communication skills" is the fixed expression. "Knowledge" is uncountable.
+? The shipment ------- yesterday, but it was held at customs.
++ should have arrived
+- should arrive
+- must arrive
+- has arrived
+= "Should have" + past participle describes something expected in the past that did not happen.
+? We regret to inform you that the position has already been -------.
++ filled
+- full
+- filling
+- fulfilled
+= A position or vacancy is filled. "Fulfilled" applies to a promise, a duty or an order.
+? The hotel offers a shuttle service free of -------.
++ charge
+- cost
+- price
+- pay
+= "Free of charge" is a fixed expression meaning at no cost.
+? Sales in Asia rose ------- 12 percent last quarter.
++ by
+- of
+- at
+- for
+= "Rise by" gives the size of the change; "rise to" gives the final level.
+? Please ------- the attached agenda before tomorrow's meeting.
++ review
+- revise for
+- look
+- assist
+= "Look" would need "at". "Review" is a transitive verb meaning to examine.
+? The manager suggested ------- the launch until September.
++ postponing
+- to postpone
+- postpone
+- postponed
+= "Suggest" is followed by a gerund or a "that" clause.
+? The report was so ------- that nobody read it to the end.
++ lengthy
+- length
+- lengthen
+- lengthily
+= After "was so", an adjective is needed.
+## 2
+* Part 7: 54 questions on single and multiple passages. Keep at least 50 minutes for it.
+* Read the question first, then scan for names, dates and numbers.
+* Correct answers usually paraphrase the text; copied words are often traps.
+? What is the purpose of the email?
+| From: Daniel Reyes
+| To: All sales staff
+| Subject: Travel expenses
+|
+| As of 1 March, all travel must be booked through our new online portal. Bookings made directly with airlines or hotels will no longer be reimbursed. A 30-minute online training session will be held on 24 February. Please confirm your attendance by 20 February.
++ To announce a change in a procedure
+- To invite staff on a business trip
+- To complain about travel costs
+- To advertise a travel agency
+= The message introduces a new booking process that becomes mandatory on 1 March.
+? What will happen to bookings made directly with a hotel after 1 March?
+|=
++ The company will not pay the money back
+- They will be cancelled automatically
+- They will need a manager's signature
+- They will be more expensive
+= "Will no longer be reimbursed" means employees will not get their money back.
+? By when should staff confirm that they will attend the training?
+|=
++ 20 February
+- 24 February
+- 1 March
+- 1 February
+= The training itself is on 24 February, and the new rule starts on 1 March.
+? What is indicated about the apartment?
+| CITY CENTRE – FURNISHED APARTMENT TO RENT
+| Two bedrooms, third floor, no lift. Five minutes' walk from Central Station.
+| €1,150 per month, heating and water included; electricity not included.
+| Minimum lease: 12 months. Two months' deposit required. No pets.
+| Viewings by appointment only: 555-0142
++ The rent covers the cost of heating
+- The rent covers all utilities
+- It can be rented for six months
+- It can be visited at any time
+= Heating and water are included, but electricity is not. The minimum lease is 12 months.
+? How much must a tenant pay as a deposit?
+|=
++ €2,300
+- €1,150
+- €3,450
+- €13,800
+= Two months at €1,150 equals €2,300.
+? Why did Ms. Hall write this review?
+| ★★☆☆☆ Reviewed by J. Hall
+| I have used Swift Couriers for years without any trouble, but last week was different. My parcel, which should have arrived on Tuesday, was delivered on Friday to a neighbour's address. The customer service agent was polite and refunded the delivery fee, yet nobody could explain what had gone wrong. I will give them one more chance.
++ To describe a disappointing delivery
+- To recommend a new company
+- To ask for a refund
+- To thank a neighbour
+= She describes a late and misplaced delivery. The refund has already been given.
+? What does Ms. Hall suggest she will do?
+|=
++ Use the company again
+- Change to another courier
+- Contact a lawyer
+- Collect parcels in person
+= "I will give them one more chance" means she will use the service again.
+? In the review, the word "yet" is closest in meaning to:
+|=
++ but
+- already
+- until now
+- also
+= Here "yet" links two contrasting ideas and has the same meaning as "but".
+? What is NOT mentioned as a requirement for the job?
+| JUNIOR NETWORK TECHNICIAN – Halden Systems
+| We are seeking a technician to join our support team in Lyon. The successful candidate will hold a two-year technical degree, have a valid driver's licence and speak fluent English. Previous experience is an advantage but not essential. Some evening work is required. Apply online before 15 May; interviews will take place the following week.
++ Previous professional experience
+- A driver's licence
+- A technical qualification
+- Fluency in English
+= Experience is "an advantage but not essential", so it is optional.
+? When will interviews most likely be held?
+|=
++ In the second half of May
+- Before 15 May
+- In early June
+- On 15 May in the evening
+= "The following week" refers to the week after 15 May.
+? What does Priya want Tom to do?
+| Priya (10:02): Tom, are you at the office? I left the signed contract on my desk.
+| Tom (10:04): Just arrived. Do you need it now?
+| Priya (10:05): The client wants a copy before 11. Could you scan it and send it to me?
+| Tom (10:06): No problem. Give me five minutes.
++ Email her a copy of a document
+- Sign a contract
+- Meet a client at 11
+- Bring a file to her home
+= She asks him to scan the contract and send it.
+? At 10:06, what does Tom mean when he writes "No problem"?
+|=
++ He agrees to do the task
+- He found no mistake in the contract
+- He thinks the client is not worried
+- He has already sent the file
+= It is a polite way of accepting a request.
+~ to be due :: être dû, être attendu pour (échéance)
+~ out of stock :: en rupture de stock
+~ shipment :: expédition, livraison
+~ to postpone / to put off :: reporter
+~ to be in charge of :: être responsable de
+~ refund / to reimburse :: remboursement / rembourser
+~ vacancy / opening :: poste à pourvoir
+~ upcoming :: à venir
+~ to carry out :: réaliser, effectuer
+~ free of charge :: gratuit
+~ to hire / to lay off :: embaucher / licencier
+~ on behalf of :: au nom de
+~ turnover :: chiffre d'affaires ; rotation du personnel
+~ to attend :: assister à (faux ami : pas « attendre »)
+~ eventually :: finalement (faux ami : pas « éventuellement »)
