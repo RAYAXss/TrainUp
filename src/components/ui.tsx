@@ -125,19 +125,23 @@ export function Explanation({ q, order }: { q: Question; order: number[] }) {
   );
 }
 
-export function ContentLang() {
+export function ContentLang({ short }: { short?: boolean }) {
   const t = useT();
   const { contentLang } = useStore();
   return (
     <div className="segmented" role="group" aria-label={t("Langue des questions", "Question language")}>
       {(["en", "fr"] as const).map((l) => (
         <button key={l} aria-pressed={contentLang === l} onClick={() => setState({ contentLang: l })}>
-          {l === "en" ? "Questions in English" : "Questions en français"}
+          {l === "en" ? (short ? "English" : "Questions in English") : short ? "Français" : "Questions en français"}
         </button>
       ))}
     </div>
   );
 }
+
+/** Tous les domaines de la certification, y compris répartis sur plusieurs examens */
+export const allWeights = (cert: Cert) =>
+  Object.fromEntries(cert.domains.map((_, d) => [d, Math.max(...cert.exams.map((e) => e.weights[d] ?? 0))]));
 
 export const pct = (n: number, total: number) => (total ? Math.round((n / total) * 100) : 0);
 

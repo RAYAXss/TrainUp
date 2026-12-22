@@ -2,12 +2,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { certById, type Cert } from "../catalog.ts";
 import { Blueprint, ContentLang, Explanation, Options, Stem, pct, useTitle } from "../components/ui.tsx";
+import { Cat, type Pose } from "../components/Cat.tsx";
+import { Icon } from "../components/Icon.tsx";
+import { Stage } from "../components/Stage.tsx";
 import { useBank } from "../lib/bank.ts";
 import type { Bank, Question } from "../lib/parse.ts";
 import { finishSession, record, shuffle, startSession } from "../lib/session.ts";
-import { getState, setState, useStore, useT, type Session } from "../lib/store.ts";
-
-const PASS = 70;
+import { PASS, doneToday, getState, setState, streak, useStore, useT, type Session } from "../lib/store.ts";
 
 export function Run() {
   const t = useT();
@@ -16,17 +17,19 @@ export function Run() {
   const { bank, error } = useBank(cert);
   useTitle(cert ? cert.name : t("Test", "Test"));
   if (!session || !cert) return (
-    <main className="wrap narrow">
-      <h1>{t("Aucun test en cours", "No test in progress")}</h1>
-      <p>{t("Choisissez une certification pour en commencer un.", "Choose a certification to start one.")}</p>
-      <Link className="btn primary" to="/">{t("Voir les certifications", "See certifications")}</Link>
+    <main className="wrap results">
+      <Stage pose="read">
+        <h1>{t("Aucun test en cours", "No test in progress")}</h1>
+        <p>{t("Choisissez une certification pour en commencer un.", "Choose a certification to start one.")}</p>
+        <Link className="btn sun-btn" to="/certifications">{t("Voir les certifications", "See certifications")}</Link>
+      </Stage>
     </main>
   );
-  if (!bank) return <main className="wrap narrow"><p aria-busy={!error}>{error ? t("Les questions n'ont pas pu être chargées. Rechargez la page.", "Questions could not be loaded. Reload the page.") : t("Chargement des questions", "Loading questions")}</p></main>;
+  if (!bank) return <main className="wrap results"><p aria-busy={!error}>{error ? t("Les questions n'ont pas pu être chargées. Rechargez la page.", "Questions could not be loaded. Reload the page.") : t("Chargement des questions", "Loading questions")}</p></main>;
   const byId = new Map(bank.questions.map((q) => [q.id, q]));
   // Une question peut avoir été modifiée depuis le début du test
   if (session.items.some((i) => !byId.has(i.id))) return (
-    <main className="wrap narrow">
+    <main className="wrap results">
       <h1>{t("Ce test n'est plus disponible", "This test is no longer available")}</h1>
       <p>{t("Les questions ont été mises à jour depuis. Vos progrès sont conservés.", "The questions have been updated since. Your progress is kept.")}</p>
       <Link className="btn primary" to={`/c/${cert.id}`} onClick={() => setState({ session: null })}>{t("Commencer un nouveau test", "Start a new test")}</Link>
@@ -67,28 +70,37 @@ function Player({ s, cert, bank, byId }: Props) {
   const unanswered = s.items.filter((i) => i.answer === null).length;
   const lastOne = s.index === s.items.length - 1;
   const [asking, setAsking] = useState(false);
+  const [sheet, setSheet] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const sheetDialog = useRef<HTMLDialogElement>(null);
+  const feedback = useRef<HTMLDivElement>(null);
+  const store = useStore();
+  const answered = s.items.length - unanswered;
 
   const patch = useCallback((p: Partial<Session>) => {
     const cur = getState().session;
     if (cur) setState({ session: { ...cur, ...p } });
   }, []);
-  const move = (i: number) => { if (i >= 0 && i < s.items.length) { patch({ index: i }); scrollTo(0, 0); } };
+  const move = (i: number) => { setSheet(false); if (i >= 0 && i < s.items.length) { patch({ index: i }); scrollTo(0, 0); } };
   const edit = (change: Partial<typeof item>) =>
     patch({ items: s.items.map((x, i) => i === s.index ? { ...x, ...change } : x) });
   const pick = (a: number) => {
     if (reveal) return;
     edit({ answer: a });
-    if (!exam) record(cert.id, [[q.id, a === 0, q.d]]);
+    if (exam) return;
+    record(cert.id, [[q.id, a === 0, q.d]]);
+    // Amène l'explication à l'écran, sans masquer la réponse choisie
+    requestAnimationFrame(() => feedback.current?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   };
   const finish = () => { const cur = getState().session; if (cur) finishSession(cur, bank); scrollTo(0, 0); };
-  const askFinish = () => { if (exam || unanswered) setAsking(true); else finish(); };
+  const askFinish = () => { setSheet(false); if (exam || unanswered) setAsking(true); else finish(); };
 
   useEffect(() => { if (asking) dialog.current?.showModal(); }, [asking]);
+  useEffect(() => { if (sheet) sheetDialog.current?.showModal(); }, [sheet]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (asking || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (asking || sheet || e.ctrlKey || e.metaKey || e.altKey) return;
       const el = e.target as HTMLElement;
       if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
       const k = e.key.toLowerCase();
@@ -104,14 +116,32 @@ function Player({ s, cert, bank, byId }: Props) {
     return () => removeEventListener("keydown", onKey);
   });
 
+  const goalJustReached = reveal && doneToday(store) === store.goal;
+  const answerSheet = <>
+    <h2>{t("Feuille de réponses", "Answer sheet")}</h2>
+    <ol>
+      {s.items.map((i, n) => {
+        const st = i.answer === null ? "" : exam ? "filled" : i.answer === 0 ? "good" : "bad";
+        const word = i.answer === null ? t("sans réponse", "unanswered") : exam ? t("répondue", "answered") : i.answer === 0 ? t("juste", "correct") : t("fausse", "incorrect");
+        return <li key={i.id}><button className={`bubble ${st}${i.flag ? " flagged" : ""}`} aria-current={n === s.index ? "true" : undefined}
+          aria-label={`Question ${n + 1}, ${word}${i.flag ? t(", marquée", ", flagged") : ""}`} onClick={() => move(n)}>{n + 1}</button></li>;
+      })}
+    </ol>
+    {cert.content === "both" && <ContentLang />}
+    <button className="btn" onClick={askFinish}>{t("Terminer le test", "Finish test")}</button>
+  </>;
+
   return (
     <div className="player">
       <header className="player-top">
         <div className="wrap">
-          <b>{cert.name}</b>
-          <span className="muted">{exam ? t("Examen blanc", "Mock exam") : t("Entraînement", "Practice")}</span>
+          <button className="icon-btn" onClick={() => go(`/c/${cert.id}`)} aria-label={t("Quitter, le test reste en attente", "Leave, the test stays saved")}><Icon name="close" /></button>
+          <span className="player-name"><b>{cert.name}</b> <span className="muted">{exam ? t("Examen blanc", "Mock exam") : t("Entraînement", "Practice")}</span></span>
+          <span className="count">{s.index + 1} / {s.items.length}</span>
           {s.end && <Clock end={s.end} onEnd={finish} />}
-          <button className="btn small" onClick={() => go(`/c/${cert.id}`)}>{exam ? t("Quitter", "Leave") : t("Mettre en pause", "Pause")}</button>
+        </div>
+        <div className="bar" role="progressbar" aria-label={t("Questions répondues", "Questions answered")} aria-valuemin={0} aria-valuemax={s.items.length} aria-valuenow={answered}>
+          <span style={{ transform: `scaleX(${answered / s.items.length})` }} />
         </div>
       </header>
       <div className="wrap player-grid">
@@ -119,37 +149,41 @@ function Player({ s, cert, bank, byId }: Props) {
           <p className="muted">{t(`Question ${s.index + 1} sur ${s.items.length}`, `Question ${s.index + 1} of ${s.items.length}`)}{!exam && <>, {t(cert.domains[q.d].name)}</>}</p>
           <Stem q={q} cert={cert} reveal={reveal} />
           <Options q={q} order={item.order} answer={item.answer} reveal={reveal} onPick={pick} />
-          <div aria-live="polite">
-            {reveal && <>
-              <p className={item.answer === 0 ? "verdict ok" : "verdict ko"}>{item.answer === 0 ? t("Bonne réponse", "Correct") : t("Mauvaise réponse", "Incorrect")}</p>
+          <div aria-live="polite" ref={feedback}>
+            {reveal && <div className={`feedback ${item.answer === 0 ? "is-ok" : "is-ko"}`}>
+              <Cat pose={item.answer === 0 ? "cheer" : "oops"} />
+              <div>
+                <p className={item.answer === 0 ? "verdict ok" : "verdict ko"}>{item.answer === 0 ? t("Bonne réponse", "Correct") : t("Mauvaise réponse", "Incorrect")}</p>
+                {goalJustReached && <p className="reached"><Icon name="flame" fill />{t(`Objectif du jour atteint, ${streak(store)} jour${streak(store) > 1 ? "s" : ""} de suite`, `Daily goal reached, ${streak(store)} day${streak(store) > 1 ? "s" : ""} in a row`)}</p>}
+              </div>
               <Explanation q={q} order={item.order} />
-            </>}
-          </div>
-          <div className="player-nav">
-            <button className="btn" disabled={s.index === 0} onClick={() => move(s.index - 1)}>{t("Précédente", "Previous")}</button>
-            {exam && <button className="btn" aria-pressed={item.flag} onClick={() => edit({ flag: !item.flag })}>{item.flag ? t("Retirer la marque", "Remove flag") : t("Marquer pour relire", "Flag for review")}</button>}
-            {lastOne
-              ? <button className="btn primary" onClick={askFinish}>{t("Terminer le test", "Finish test")}</button>
-              : <button className="btn primary" onClick={() => move(s.index + 1)}>{t("Suivante", "Next")}</button>}
+            </div>}
           </div>
         </main>
         <aside className="answer-sheet">
-          <h2>{t("Feuille de réponses", "Answer sheet")}</h2>
-          <ol>
-            {s.items.map((i, n) => {
-              const st = i.answer === null ? "" : exam ? "filled" : i.answer === 0 ? "good" : "bad";
-              const word = i.answer === null ? t("sans réponse", "unanswered") : exam ? t("répondue", "answered") : i.answer === 0 ? t("juste", "correct") : t("fausse", "incorrect");
-              return <li key={i.id}><button className={`bubble ${st}${i.flag ? " flagged" : ""}`} aria-current={n === s.index ? "true" : undefined}
-                aria-label={`Question ${n + 1}, ${word}${i.flag ? t(", marquée", ", flagged") : ""}`} onClick={() => move(n)}>{n + 1}</button></li>;
-            })}
-          </ol>
-          {cert.content === "both" && <ContentLang />}
-          <button className="btn" onClick={askFinish}>{t("Terminer le test", "Finish test")}</button>
+          {answerSheet}
           <p className="muted keys">{exam
             ? t("Clavier : A à D pour répondre, flèches pour naviguer, F pour marquer.", "Keyboard: A to D to answer, arrows to move, F to flag.")
             : t("Clavier : A à D pour répondre, flèches pour naviguer.", "Keyboard: A to D to answer, arrows to move.")}</p>
         </aside>
       </div>
+      <div className="player-nav"><div className="wrap">
+        <button className="btn prev" disabled={s.index === 0} onClick={() => move(s.index - 1)}><Icon name="back" /><span>{t("Précédente", "Previous")}</span></button>
+        <button className="btn open-sheet" onClick={() => setSheet(true)}><Icon name="sheet" /><span>{t("Feuille", "Sheet")}</span></button>
+        {exam && <button className="btn flag" aria-pressed={item.flag} onClick={() => edit({ flag: !item.flag })}><Icon name="flag" fill={item.flag} /><span>{item.flag ? t("Retirer la marque", "Remove flag") : t("Marquer pour relire", "Flag for review")}</span></button>}
+        {lastOne
+          ? <button className="btn primary" onClick={askFinish}>{t("Terminer le test", "Finish test")}</button>
+          : <button className="btn primary" onClick={() => move(s.index + 1)}>{t("Suivante", "Next")}</button>}
+      </div></div>
+      {sheet && (
+        <dialog ref={sheetDialog} className="bottom-sheet answer-sheet-dialog" onClose={() => setSheet(false)} aria-label={t("Feuille de réponses", "Answer sheet")}
+          onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+          <div className="answer-sheet-body">
+            <button className="icon-btn" onClick={() => sheetDialog.current?.close()} aria-label={t("Fermer", "Close")}><Icon name="close" /></button>
+            {answerSheet}
+          </div>
+        </dialog>
+      )}
       {asking && (
         <dialog ref={dialog} onClose={() => setAsking(false)} aria-labelledby="end-title">
           <h2 id="end-title">{t("Terminer le test ?", "Finish the test?")}</h2>
@@ -184,23 +218,26 @@ function Results({ s, cert, bank, byId }: Props) {
   const present = byDomain.filter((x) => x.n);
   const minutes = Math.max(1, Math.round((s.finished! - s.start) / 60_000));
   const weakest = [...present].sort((a, b) => a.ok / a.n - b.ok / b.n)[0];
+  const pass = score >= PASS;
+  const pose: Pose = !items.length ? "read" : pass ? "cheer" : score >= 50 ? "cool" : "oops";
+  const title = !items.length ? t("Aucune réponse donnée", "No answers given")
+    : pass ? (all ? t("Examen blanc réussi, le badge est à vous", "Mock exam passed, the badge is yours") : t("Vous êtes au-dessus de l'objectif de 70 %", "You are above the 70% target"))
+      : score >= 50 ? t("Vous y êtes presque, visez 70 %", "Almost there, aim for 70%") : t("On reprend les bases ensemble, objectif 70 %", "Let's go over the basics, aiming for 70%");
   const restart = (list: Question[]) => { startSession(cert, exam, bank, "practice", shuffle(list)); scrollTo(0, 0); };
 
   return (
     <main className="wrap results">
-      <Link to={`/c/${cert.id}`} className="back">{cert.name}</Link>
-      <div className="score">
-        <p className={score >= PASS ? "figure ok" : "figure ko"}>{score} %</p>
-        <div>
-          <h1>{!items.length ? t("Aucune réponse donnée", "No answers given") : score >= PASS ? t("Vous êtes au-dessus de l'objectif de 70 %", "You are above the 70% target") : t("Vous êtes sous l'objectif de 70 %", "You are below the 70% target")}</h1>
-          <p>{t(`${ok} bonne${ok > 1 ? "s" : ""} réponse${ok > 1 ? "s" : ""} sur ${items.length}`, `${ok} correct out of ${items.length}`)}{all && t(`, en ${minutes} min.`, `, in ${minutes} min.`)}
-            {weakest && weakest.ok < weakest.n && <> {t("À retravailler en priorité :", "Work on this first:")} {t(cert.domains[weakest.d].name)}.</>}</p>
-          <div className="row">
-            {wrong.length > 0 && <button className="btn primary" onClick={() => restart(wrong.map((i) => byId.get(i.id)!))}>{t(`Refaire mes erreurs (${wrong.length})`, `Retry my mistakes (${wrong.length})`)}</button>}
-            <button className="btn" onClick={() => { setState({ session: null }); go(`/c/${cert.id}`); }}>{t("Choisir un autre test", "Choose another test")}</button>
-          </div>
+      <Link to={`/c/${cert.id}`} className="back up"><Icon name="back" />{cert.name}</Link>
+      <Stage pose={pose} className="score">
+        <p className="figure">{score} %</p>
+        <h1>{title}</h1>
+        <p>{t(`${ok} bonne${ok > 1 ? "s" : ""} réponse${ok > 1 ? "s" : ""} sur ${items.length}`, `${ok} correct out of ${items.length}`)}{all && t(`, en ${minutes} min`, `, in ${minutes} min`)}.
+          {weakest && weakest.ok < weakest.n && <> {t("À retravailler en priorité :", "Work on this first:")} {t(cert.domains[weakest.d].name)}.</>}</p>
+        <div className="row">
+          {wrong.length > 0 && <button className="btn sun-btn" onClick={() => restart(wrong.map((i) => byId.get(i.id)!))}>{t(`Refaire mes erreurs (${wrong.length})`, `Retry my mistakes (${wrong.length})`)}</button>}
+          <button className="btn ghost" onClick={() => { setState({ session: null }); go(`/c/${cert.id}`); }}>{t("Choisir un autre test", "Choose another test")}</button>
         </div>
-      </div>
+      </Stage>
 
       {present.length > 0 && <section>
         <h2>{t("Score par domaine", "Score by domain")}</h2>

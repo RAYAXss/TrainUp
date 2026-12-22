@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Link, NavLink, useNavigate, useParams } from "react-router";
 import { LEVELS, certById, type Cert, type Exam } from "../catalog.ts";
 import counts from "../counts.json";
+import { Badge } from "../components/Badge.tsx";
+import { Icon } from "../components/Icon.tsx";
 import { Blueprint, ContentLang, Rich, useTitle } from "../components/ui.tsx";
 import { useBank } from "../lib/bank.ts";
 import type { Bank } from "../lib/parse.ts";
 import { mockQuestions, mockSize, shuffle, startSession } from "../lib/session.ts";
-import { masteryOf, useStore, useT } from "../lib/store.ts";
+import { follow, masteryOf, unfollow, useStore, useT } from "../lib/store.ts";
 
 type Tab = "train" | "sheets" | "vocabulary";
 const COUNTS = counts as Record<string, number[]>;
@@ -17,9 +19,9 @@ export function CertPage({ tab }: { tab: Tab }) {
   const cert = certById(id);
   useTitle(cert?.name ?? "");
   if (!cert) return (
-    <main className="wrap narrow">
+    <main className="page">
       <h1>{t("Certification introuvable", "Certification not found")}</h1>
-      <p><Link to="/">{t("Voir toutes les certifications", "See all certifications")}</Link></p>
+      <p><Link to="/certifications">{t("Voir toutes les certifications", "See all certifications")}</Link></p>
     </main>
   );
   return <Detail key={cert.id} cert={cert} tab={tab} />;
@@ -32,13 +34,18 @@ function Detail({ cert, tab }: { cert: Cert; tab: Tab }) {
   const exam = cert.exams.find((e) => e.id === examId)!;
   const base = `/c/${cert.id}`;
   const f = cert.facts;
+  const followed = useStore().targets.includes(cert.id);
   return (
-    <main className="wrap cert">
-      <Link to="/" className="back">{t("Toutes les certifications", "All certifications")}</Link>
+    <main className="page cert">
+      <Link to="/certifications" className="back">{t("Toutes les certifications", "All certifications")}</Link>
       <div className="cert-head">
-        <div>
+        <Badge cert={cert} />
+        <div className="cert-title">
           <h1>{cert.name}</h1>
           <p className="lead">{t(cert.desc)}</p>
+          <button className="btn small follow" aria-pressed={followed} onClick={() => (followed ? unfollow : follow)(cert.id)}>
+            <Icon name="star" fill={followed} />{followed ? t("Suivie", "Following") : t("Suivre", "Follow")}
+          </button>
         </div>
         {cert.exams.length > 1 && (
           <div className="segmented" role="group" aria-label={t("Examen préparé", "Exam")}>

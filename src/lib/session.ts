@@ -1,6 +1,6 @@
 import type { Cert, Exam } from "../catalog.ts";
 import type { Bank, Question } from "./parse.ts";
-import { getState, setState, type Mode, type Session } from "./store.ts";
+import { dayKey, follow, getState, setState, type Mode, type Session } from "./store.ts";
 
 export function shuffle<T>(list: T[]): T[] {
   const a = list.slice();
@@ -43,6 +43,7 @@ function group(list: Question[], bank: Bank): Question[] {
 export function startSession(cert: Cert, exam: Exam, bank: Bank, mode: Mode, list: Question[]) {
   const items = group(list, bank).map((q) => ({ id: q.id, order: shuffle(q.a.map((_, i) => i)), answer: null, flag: false }));
   const now = Date.now();
+  follow(cert.id);
   setState({
     session: {
       cert: cert.id, exam: exam.id, mode, items, index: 0, start: now,
@@ -56,9 +57,21 @@ export function mockQuestions(exam: Exam, bank: Bank): Question[] {
   return Object.entries(q).flatMap(([d, n]) => shuffle(bank.questions.filter((x) => x.d === Number(d))).slice(0, n));
 }
 
-export function record(cert: string, results: [id: string, ok: boolean, d: number][]) {
-  const last = getState().last;
-  setState({ last: { ...last, [cert]: { ...last[cert], ...Object.fromEntries(results.map(([id, ok, d]) => [id, [ok ? 1 : 0, d]])) } } });
+/** Questions du jour : d'abord les nouvelles, puis les erreurs, puis le reste. */
+export function dailyQuestions(cert: Cert, bank: Bank, n: number): Question[] {
+  const last = getState().last[cert.id] ?? {};
+  const rank = (q: Question) => (!last[q.id] ? 0 : last[q.id][0] === 0 ? 1 : 2);
+  return shuffle(bank.questions).sort((a, b) => rank(a) - rank(b)).slice(0, n);
+}
+
+/** Enregistre des résultats ; `answered` = questions réellement répondues (pour l'activité du jour) */
+export function record(cert: string, results: [id: string, ok: boolean, d: number][], answered = results.length) {
+  const { last, days } = getState();
+  const [n, ok] = days[dayKey()] ?? [0, 0];
+  setState({
+    last: { ...last, [cert]: { ...last[cert], ...Object.fromEntries(results.map(([id, good, d]) => [id, [good ? 1 : 0, d]])) } },
+    days: answered ? { ...days, [dayKey()]: [n + answered, ok + results.filter((r) => r[1]).length] } : days,
+  });
 }
 
 export function finishSession(s: Session, bank: Bank) {
@@ -66,7 +79,7 @@ export function finishSession(s: Session, bank: Bank) {
   const ok = s.items.filter((i) => i.answer === 0).length;
   if (s.mode === "exam") {
     const dom = new Map(bank.questions.map((q) => [q.id, q.d]));
-    record(s.cert, s.items.map((i) => [i.id, i.answer === 0, dom.get(i.id) ?? 0]));
+    record(s.cert, s.items.map((i) => [i.id, i.answer === 0, dom.get(i.id) ?? 0]), s.items.filter((i) => i.answer !== null).length);
     setState({ history: [{ date: new Date().toISOString(), cert: s.cert, exam: s.exam, ok, n: s.items.length }, ...getState().history].slice(0, 100) });
   }
   setState({ session: { ...s, finished: Math.min(Date.now(), s.end ?? Infinity) } });

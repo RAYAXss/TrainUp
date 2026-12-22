@@ -1,9 +1,26 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router";
-import { CERTS, LEVELS, TRACKS, certById, type Cert, type TrackId } from "../catalog.ts";
-import { Blueprint, Explanation, Options, Rich, pct, useTitle } from "../components/ui.tsx";
-import type { Question } from "../lib/parse.ts";
-import { TOTAL, countFor, masteredCount, masteryOf, useStore, useT } from "../lib/store.ts";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { CERTS, certById, type Cert } from "../catalog.ts";
+import { Badge } from "../components/Badge.tsx";
+import type { Pose } from "../components/Cat.tsx";
+import { GoalSheet } from "../components/Goal.tsx";
+import { Icon } from "../components/Icon.tsx";
+import { Stage } from "../components/Stage.tsx";
+import { Explanation, Options, Rich, useTitle } from "../components/ui.tsx";
+import { loadBank, useBank } from "../lib/bank.ts";
+import type { Bank, Question } from "../lib/parse.ts";
+import { dailyQuestions, record, startSession } from "../lib/session.ts";
+import { TOTAL, dayKey, doneToday, setState, started, streak, useStore, useT } from "../lib/store.ts";
+import { CertRow } from "./Catalog.tsx";
+
+export function Home() {
+  const t = useT();
+  const s = useStore();
+  useTitle(started(s) ? t("Accueil", "Home") : t("Tests d'entraînement aux certifications", "Certification practice tests"));
+  return started(s) || s.session ? <Dashboard /> : <Welcome />;
+}
+
+/* Première visite */
 
 const SAMPLE: Question = {
   id: "sample", d: 0, q: "How many usable host addresses are available in a /27 IPv4 subnet?",
@@ -12,121 +29,154 @@ const SAMPLE: Question = {
 };
 const SAMPLE_ORDER = [2, 1, 0, 3];
 
-function Sample() {
+function Welcome() {
   const t = useT();
   const [answer, setAnswer] = useState<number | null>(null);
   return (
-    <section className="sample" aria-label={t("Question d'exemple", "Sample question")}>
-      <p className="muted">{t("Essayez : une question du CCNA", "Try it: a CCNA question")}</p>
-      <h2 className="stem" lang="en"><Rich text={SAMPLE.q} /></h2>
-      <Options q={SAMPLE} order={SAMPLE_ORDER} answer={answer} reveal={answer !== null} onPick={setAnswer} />
-      <div aria-live="polite">
-        {answer !== null && <>
-          <Explanation q={SAMPLE} order={SAMPLE_ORDER} />
-          <Link className="btn primary" to="/c/ccna">{t("Continuer avec le CCNA", "Continue with CCNA")}</Link>
-        </>}
-      </div>
-    </section>
-  );
-}
+    <main className="page home">
+      <Stage pose="wave" className="tall">
+        <h1>{t("Votre certification, 10 questions par jour", "Your certification, 10 questions a day")}</h1>
+        <p>{t(`Moi, c'est Ginger. Je vous entraîne avec ${TOTAL} questions expliquées et des examens blancs chronométrés. C'est gratuit et sans compte.`,
+          `I'm Ginger. I'll train you with ${TOTAL} explained questions and timed mock exams. It's free, with no account.`)}</p>
+        <a className="btn sun-btn big" href="#choose">{t("Choisir ma certification", "Choose my certification")}</a>
+      </Stage>
 
-function CertRow({ cert }: { cert: Cert }) {
-  const t = useT();
-  const s = useStore();
-  const n = countFor(cert);
-  const done = masteredCount(s, cert);
-  const best = s.history.filter((h) => h.cert === cert.id).reduce((m, h) => Math.max(m, pct(h.ok, h.n)), -1);
-  const fill = masteryOf(s, cert);
-  return (
-    <li>
-      <Link to={`/c/${cert.id}`} className="cert-row">
-        <span className="cert-name"><b>{cert.name}</b><span className="muted">{cert.org}</span></span>
-        <span className="cert-desc">{t(cert.desc)}</span>
-        <span className="cert-side">
-          <Blueprint cert={cert} fill={fill} weights={allWeights(cert)}
-            label={t(`${cert.domains.length} domaines, ${done} questions maîtrisées sur ${n}`, `${cert.domains.length} domains, ${done} of ${n} questions mastered`)} />
-          <span className="cert-meta">
-            <span>{t(LEVELS[cert.level])}</span>
-            <span>{done ? t(`${done} sur ${n} maîtrisées`, `${done} of ${n} mastered`) : t(`${n} questions`, `${n} questions`)}</span>
-            {best >= 0 && <span>{t(`Meilleur score ${best} %`, `Best score ${best}%`)}</span>}
-          </span>
-        </span>
-      </Link>
-    </li>
-  );
-}
+      <section id="choose">
+        <h2>{t("Quelle certification préparez-vous ?", "Which certification are you preparing?")}</h2>
+        <ul className="badge-wall">
+          {CERTS.map((c) => <li key={c.id}><Link to={`/c/${c.id}`}><Badge cert={c} /><span>{c.name.replace(/ \(.*/, "")}</span></Link></li>)}
+        </ul>
+      </section>
 
-/** Tous les domaines de la certification, y compris répartis sur plusieurs examens */
-export const allWeights = (cert: Cert) =>
-  Object.fromEntries(cert.domains.map((_, d) => [d, Math.max(...cert.exams.map((e) => e.weights[d] ?? 0))]));
-
-const norm = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-
-export function Home() {
-  const t = useT();
-  const { session } = useStore();
-  const [track, setTrack] = useState<TrackId | "all">("all");
-  const [query, setQuery] = useState("");
-  useTitle(t("Tests d'entraînement aux certifications", "Certification practice tests"));
-
-  const found = useMemo(() => {
-    const words = norm(query).split(/\s+/).filter(Boolean);
-    return CERTS.filter((c) => {
-      if (track !== "all" && c.track !== track) return false;
-      const text = norm([c.name, c.org, c.desc.fr, c.desc.en, c.jobs.fr, c.jobs.en].join(" "));
-      return words.every((w) => text.includes(w));
-    });
-  }, [track, query]);
-
-  const active = session && !session.finished ? certById(session.cert) : undefined;
-
-  return (
-    <main>
-      <div className="wrap hero">
-        <div>
-          <h1>{t("Entraînez-vous en anglais, avant le jour de l'examen", "Practise in English, before exam day")}</h1>
-          <p className="lead">{t(
-            `${TOTAL} questions corrigées et expliquées pour ${CERTS.length} certifications, avec des examens blancs chronométrés, des fiches et le vocabulaire à connaître.`,
-            `${TOTAL} explained questions for ${CERTS.length} certifications, with timed mock exams, study sheets and the vocabulary you need.`)}</p>
-          {active && session && (
-            <p className="resume">
-              <span>{t(`Test en cours : ${active.name}, question ${session.index + 1} sur ${session.items.length}`, `Test in progress: ${active.name}, question ${session.index + 1} of ${session.items.length}`)}</span>
-              <Link className="btn primary" to="/test">{t("Reprendre le test", "Resume test")}</Link>
-            </p>
-          )}
-        </div>
-        <Sample />
-      </div>
-
-      <div className="wrap" id="catalogue">
-        <div className="filters">
-          <h2>{t("Choisissez votre certification", "Choose your certification")}</h2>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("Rechercher un nom ou un métier", "Search a name or a job")} aria-label={t("Rechercher une certification", "Search certifications")} />
-          <div className="chips" role="group" aria-label={t("Domaine", "Field")}>
-            <button aria-pressed={track === "all"} onClick={() => setTrack("all")}>{t("Toutes", "All")}</button>
-            {TRACKS.map((k) => <button key={k.id} aria-pressed={track === k.id} onClick={() => setTrack(k.id)}>{t(k.name)}</button>)}
+      <div className="columns">
+        <section className="panel sample">
+          <h2>{t("Essayez tout de suite", "Try one now")}</h2>
+          <p className="muted">{t("Une question du CCNA, en anglais comme à l'examen", "A CCNA question, in English like the exam")}</p>
+          <h3 className="stem" lang="en"><Rich text={SAMPLE.q} /></h3>
+          <Options q={SAMPLE} order={SAMPLE_ORDER} answer={answer} reveal={answer !== null} onPick={setAnswer} />
+          <div aria-live="polite">
+            {answer !== null && <>
+              <Explanation q={SAMPLE} order={SAMPLE_ORDER} />
+              <Link className="btn primary" to="/c/ccna">{t("Continuer avec le CCNA", "Continue with CCNA")}</Link>
+            </>}
           </div>
-        </div>
-        {TRACKS.map((k) => {
-          const list = found.filter((c) => c.track === k.id);
-          return list.length > 0 && (
-            <section key={k.id} className="track">
-              <h3>{t(k.name)}</h3>
-              <ul>{list.map((c) => <CertRow key={c.id} cert={c} />)}</ul>
-            </section>
-          );
-        })}
-        {!found.length && (
-          <div className="empty">
-            <p>{t(`Aucune certification ne correspond à « ${query} ».`, `No certification matches "${query}".`)}</p>
-            <button className="btn" onClick={() => { setQuery(""); setTrack("all"); }}>{t("Afficher toutes les certifications", "Show all certifications")}</button>
-          </div>
-        )}
-        <p className="muted legend">{t(
-          "Chaque barre représente le programme de l'examen : un segment par domaine, large comme son poids. Elle se remplit avec les questions que vous maîtrisez.",
-          "Each bar shows the exam outline: one segment per domain, as wide as its weight. It fills with the questions you have mastered.")}</p>
+        </section>
+        <section className="steps">
+          <h2>{t("Comment ça marche", "How it works")}</h2>
+          <ol>
+            <li><b>{t("Un peu chaque jour", "A little every day")}</b><p>{t("Vous noircissez vos bulles du jour. Chaque réponse est expliquée tout de suite.", "Fill in your daily bubbles. Each answer is explained straight away.")}</p></li>
+            <li><b>{t("Vos points faibles d'abord", "Weak spots first")}</b><p>{t("La maîtrise se suit domaine par domaine, selon le poids réel à l'examen. Vos erreurs reviennent.", "Mastery is tracked domain by domain, by exam weight. Your mistakes come back.")}</p></li>
+            <li><b>{t("Un examen blanc pour vérifier", "A mock exam to check")}</b><p>{t("Chronomètre, feuille de réponses, correction complète. À 70 %, le badge s'allume.", "Timer, answer sheet, full review. At 70%, the badge lights up.")}</p></li>
+          </ol>
+        </section>
       </div>
+      <p className="muted">{t("En utilisant TrainUp, vous acceptez les ", "By using TrainUp you accept the ")}<Link to="/terms">{t("conditions d'utilisation", "terms of use")}</Link>
+        {t(". Vos réponses restent sur votre appareil : ", ". Your answers stay on your device: ")}<Link to="/privacy">{t("en savoir plus", "learn more")}</Link>.</p>
     </main>
   );
+}
+
+/* Tableau de bord */
+
+function Dashboard() {
+  const t = useT();
+  const s = useStore();
+  const go = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const mine = s.targets.map(certById).filter((c) => c !== undefined);
+  const main = mine[0];
+  const session = s.session && !s.session.finished ? s.session : null;
+  const active = certById(session?.cert);
+  const done = doneToday(s), left = Math.max(0, s.goal - done), days = streak(s);
+  const size = left || s.goal;
+
+  const start = async () => {
+    if (!main) return;
+    setBusy(true); setFailed(false);
+    try {
+      const bank = await loadBank(main.id, s.contentLang);
+      startSession(main, main.exams[0], bank, "practice", dailyQuestions(main, bank, size));
+      go("/test");
+    } catch { setFailed(true); setBusy(false); }
+  };
+
+  let pose: Pose = "wave", title: string, text: string;
+  if (session && active) {
+    pose = "read"; title = t("On reprend où vous en étiez ?", "Pick up where you left off?");
+    text = t(`${active.name}, question ${session.index + 1} sur ${session.items.length}.`, `${active.name}, question ${session.index + 1} of ${session.items.length}.`);
+  } else if (!left) {
+    pose = "cheer"; title = t("Objectif atteint, bravo", "Goal reached, well done");
+    text = t("Vous pouvez aller faire la sieste. Moi, c'est déjà prévu.", "You can go and take a nap. I already plan to.");
+  } else if (done) {
+    pose = "cool"; title = t(`Plus que ${left} question${left > 1 ? "s" : ""}`, `Only ${left} question${left > 1 ? "s" : ""} left`);
+    text = t("C'est bien parti, on termine l'objectif du jour ?", "Good start. Shall we finish today's goal?");
+  } else if (days) {
+    title = t("On continue la série ?", "Ready to keep the streak going?");
+    text = t(`${days} jour${days > 1 ? "s" : ""} de suite. Une question suffit pour ne pas la perdre.`, `${days} day${days > 1 ? "s" : ""} in a row. One question is enough to keep it.`);
+  } else {
+    title = t("Content de vous revoir", "Good to see you again");
+    text = t(`${s.goal} questions, quelques minutes, et la journée est réussie.`, `${s.goal} questions, a few minutes, and the day is a success.`);
+  }
+
+  return (
+    <main className="page home">
+      <Stage pose={pose}>
+        <h1>{title}</h1>
+        <p>{text}</p>
+        {session
+          ? <Link className="btn sun-btn big" to="/test">{t("Reprendre le test", "Resume test")}</Link>
+          : main
+            ? <button className="btn sun-btn big" disabled={busy} onClick={start}>{t(`Commencer ${size} question${size > 1 ? "s" : ""} ${main.short}`, `Start ${size} ${main.short} question${size > 1 ? "s" : ""}`)}</button>
+            : <Link className="btn sun-btn big" to="/certifications">{t("Choisir une certification", "Choose a certification")}</Link>}
+        {failed && <p role="alert">{t("Les questions n'ont pas pu être chargées. Vérifiez votre connexion, puis réessayez.", "Questions could not be loaded. Check your connection, then try again.")}</p>}
+      </Stage>
+
+      <div className="columns">
+        <div className="panel"><GoalSheet /></div>
+        <QuestionOfTheDay certs={mine} />
+      </div>
+
+      <section>
+        <div className="row between">
+          <h2>{t("Mes certifications", "My certifications")}</h2>
+          <Link className="more" to="/certifications">{t("Tout voir", "See all")}<Icon name="next" /></Link>
+        </div>
+        {mine.length
+          ? <ul className="cert-list">{mine.map((c) => <CertRow key={c.id} cert={c} />)}</ul>
+          : <p className="muted">{t("Vous ne suivez aucune certification pour l'instant.", "You are not following any certification yet.")}</p>}
+      </section>
+    </main>
+  );
+}
+
+/** La même question toute la journée, prise dans une des certifications suivies */
+function QuestionOfTheDay({ certs }: { certs: Cert[] }) {
+  const { daily } = useStore();
+  const today = dayKey();
+  const seed = Math.floor(Date.parse(today) / 86_400_000);
+  const cert = (daily?.date === today && certById(daily.cert)) || certs[seed % (certs.length || 1)] || certById("secplus")!;
+  const { bank } = useBank(cert);
+  return <section className="panel">{bank && <Daily key={cert.id} cert={cert} bank={bank} seed={seed} />}</section>;
+}
+
+function Daily({ cert, bank, seed }: { cert: Cert; bank: Bank; seed: number }) {
+  const t = useT();
+  const { daily, contentLang } = useStore();
+  const today = dayKey();
+  const pool = bank.questions.filter((q) => !q.context && !q.audio && !q.scenario);
+  const saved = daily?.date === today ? daily : null;
+  const q = pool.find((x) => x.id === saved?.id) ?? pool[(seed * 7) % pool.length];
+  const order = q.a.map((_, i) => (i + seed) % q.a.length);
+  const answer = saved && saved.id === q.id ? saved.answer : null;
+  return <>
+    <h2>{t("Question du jour", "Question of the day")}</h2>
+    <p className="muted">{cert.name}</p>
+    <h3 className="stem" lang={cert.content === "both" ? contentLang : cert.content}><Rich text={q.q} /></h3>
+    <Options q={q} order={order} answer={answer} reveal={answer !== null} onPick={(a) => {
+      setState({ daily: { date: today, cert: cert.id, id: q.id, answer: a } });
+      record(cert.id, [[q.id, a === 0, q.d]]);
+    }} />
+    <div aria-live="polite">{answer !== null && <Explanation q={q} order={order} />}</div>
+  </>;
 }

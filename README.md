@@ -1,6 +1,6 @@
 # TrainUp
 
-Tests d'entraînement aux certifications IT, avec examens blancs chronométrés, questions expliquées, fiches de révision et vocabulaire anglais/français. Interface en français et en anglais, thèmes clair et sombre.
+Tests d'entraînement aux certifications IT, avec examens blancs chronométrés, questions expliquées, fiches de révision et vocabulaire anglais/français. Ginger, le chat roux à lunettes de soleil, suit l'objectif du jour, la série et les badges. Interface en français et en anglais, thèmes clair et sombre, installable sur mobile et utilisable hors connexion.
 
 ## Développer
 
@@ -42,6 +42,16 @@ Chaque certification a son fichier dans `content/`. Le premier caractère de la 
 
 Pour ajouter une certification, créez son fichier puis son entrée dans `src/catalog.ts`.
 
+## Pages légales
+
+Les textes sont dans `src/pages/Legal.tsx`, l'éditeur, le contact et l'hébergeur dans `src/legal.ts`. Mettez à jour `updated` à chaque changement. Si le site devient professionnel (vente, publicité, entreprise), la loi impose de publier l'identité et les coordonnées de l'éditeur : renseignez `identity`.
+
+Si vous ajoutez un outil de mesure d'audience, des comptes ou un autre service, modifiez d'abord la page « Vos données », puis la règle `Content-Security-Policy` de `vercel.json`, qui bloque tout service externe.
+
+## Mascotte et application
+
+Ginger est un composant SVG, `src/components/Cat.tsx`, avec cinq poses. Les icônes de `public/` en sont tirées. `scripts/sw.js` est le modèle du service worker : la construction y inscrit la liste des fichiers à garder hors connexion.
+
 ## Données
 
-Les progrès restent dans le navigateur (`localStorage`). Les questions sont originales. TrainUp n'est affilié à aucun organisme de certification.
+Les progrès restent dans le navigateur (`localStorage`) et s'exportent depuis les réglages. Les questions sont originales. TrainUp n'est affilié à aucun organisme de certification.
