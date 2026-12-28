@@ -1,11 +1,11 @@
 import { Fragment, useEffect, useState, type CSSProperties } from "react";
 import type { Cert } from "../catalog.ts";
 import type { Question } from "../lib/parse.ts";
-import { setState, useStore, useT } from "../lib/store.ts";
+import { nbsp, setState, useStore, useT } from "../lib/store.ts";
 
 /** Texte avec `code` en ligne */
 export function Rich({ text }: { text: string }) {
-  return <>{text.split(/`([^`]+)`/).map((p, i) => i % 2 ? <code key={i}>{p}</code> : <Fragment key={i}>{p}</Fragment>)}</>;
+  return <>{text.split(/`([^`]+)`/).map((p, i) => i % 2 ? <code key={i}>{p}</code> : <Fragment key={i}>{nbsp(p)}</Fragment>)}</>;
 }
 
 /**
@@ -112,15 +112,49 @@ export function Options({ q, order, answer, reveal, onPick }: {
   );
 }
 
-export function Explanation({ q, order }: { q: Question; order: number[] }) {
+/**
+ * Justification complète : pourquoi la bonne réponse l'est, puis pourquoi chaque autre est fausse,
+ * en commençant par celle qui a été choisie. `points` : fiche du thème, à relire sur place.
+ */
+export function Explanation({ q, order, answer = null, points }: { q: Question; order: number[]; answer?: number | null; points?: string[] }) {
   const t = useT();
+  const { lang } = useStore();
+  const [other, setOther] = useState(false);
+  // Sans version française distincte (DELF, questions déjà en français), il n'y a rien à basculer
+  const twoVersions = q.fr?.[0] !== undefined && q.fr[0] !== q.why;
+  const french = !!q.fr && (!twoVersions || (lang === "fr") !== other);
+  const letter = (a: number) => LETTERS[order.indexOf(a)];
+  const good = french ? q.fr![0] ?? q.why : q.why;
+  const bad = (a: number) => (french ? q.fr![a] : q.whyNot?.[a - 1]);
+  const wrong = order.filter((a) => a > 0 && bad(a)).sort((a, b) => Number(b === answer) - Number(a === answer));
   return (
     <div className="why">
-      <p><Rich text={q.why} /></p>
-      {q.whyNot && (
-        <ul>{order.map((a, n) => a > 0 && <li key={a}><b>{LETTERS[n]}.</b> <Rich text={q.whyNot![a - 1]} /></li>)}</ul>
-      )}
-      {q.ref && <p className="muted">{t("Référence", "Reference")} : {q.ref}</p>}
+      <section className="why-good">
+        <h3>{t(`Pourquoi ${letter(0)} est la bonne réponse`, `Why ${letter(0)} is correct`)}</h3>
+        <p lang={french ? "fr" : undefined}><Rich text={good} /></p>
+      </section>
+      {wrong.length > 0 && <section className="why-bad">
+        <h3>{t("Pourquoi les autres sont fausses", "Why the others are wrong")}</h3>
+        <ul>
+          {wrong.map((a) => (
+            <li key={a} className={a === answer ? "mine" : undefined}>
+              <span className="bubble" aria-hidden="true">{letter(a)}</span>
+              <div>
+                <b><Rich text={q.a[a]} /></b>{a === answer && <em>{t("Votre réponse", "Your answer")}</em>}
+                <p lang={french ? "fr" : undefined}><Rich text={bad(a)!} /></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>}
+      {points && points.length > 0 && <details>
+        <summary>{t("Relire la fiche du thème", "Read this theme's study sheet")}</summary>
+        <ul>{points.map((p, i) => <li key={i}><Rich text={p} /></li>)}</ul>
+      </details>}
+      {(twoVersions || q.ref) && <p className="why-end muted">
+        {q.ref && <span>{t("Référence", "Reference")} : {q.ref}</span>}
+        {twoVersions && <button className="link" onClick={() => setOther(!other)}>{french ? t("Lire l'explication en anglais", "Read the explanation in English") : t("Lire l'explication en français", "Read the detailed explanation in French")}</button>}
+      </p>}
     </div>
   );
 }

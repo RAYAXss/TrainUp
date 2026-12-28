@@ -6,37 +6,62 @@
 @ Le télétravail a des avantages évidents : moins de transport, plus d'autonomie. Cela dit, je reste convaincue que l'entreprise doit demeurer un lieu de rencontre. Deux jours à la maison, d'accord, mais pas davantage.
 + Elle y est favorable à condition qu'il soit limité
 - Elle le refuse complètement
+> Elle cite des avantages évidents : ce n'est pas un refus.
 - Elle souhaite le généraliser toute la semaine
+> « Pas davantage » que deux jours : le contraire d'une généralisation.
 - Elle n'a pas d'avis sur la question
+> « Je reste convaincue » annonce au contraire un avis net.
 = « Deux jours […] d'accord, mais pas davantage » exprime une approbation avec réserve.
 ? Pourquoi la ligne est-elle interrompue ?
 @ Mesdames et messieurs, en raison de travaux de modernisation, la circulation des tramways est interrompue sur la ligne B jusqu'à dimanche soir. Des bus de remplacement circulent toutes les dix minutes entre la gare et l'université.
 + À cause de travaux
 - À cause d'une grève
+> Aucune grève n'est mentionnée.
 - À cause d'un accident
+> Aucun accident n'est mentionné.
 - À cause du mauvais temps
+> La météo n'est pas évoquée.
 = « En raison de » introduit la cause : ici, des travaux de modernisation.
 ? Que reproche le journaliste au projet ?
 @ Le projet de nouvelle médiathèque est séduisant sur le papier. Pourtant, les habitants n'ont jamais été consultés, et c'est bien là que le bât blesse.
 + L'absence de consultation des habitants
 - Son coût trop élevé
+> Le coût n'est pas cité.
 - Son architecture peu réussie
+> Le projet est jugé « séduisant ».
 - Le retard des travaux
+> Aucun retard n'est évoqué.
 = « C'est là que le bât blesse » désigne le point faible, ici le manque de consultation.
 ? Quel est le ton de cette personne ?
 @ Ah, bravo, vraiment ! Trois heures de retard et pas un mot d'explication. On peut dire que le service client est exemplaire !
 + Ironique
 - Enthousiaste
+> Les mots sont enthousiastes, mais la situation les contredit.
 - Reconnaissant
+> Rien ne mérite un remerciement : aucune explication n'a été donnée.
 - Indifférent
+> L'exclamation montre de la colère, pas de l'indifférence.
 = Les félicitations sont contredites par la situation : c'est de l'ironie.
 ? Que conseille la spécialiste ?
 @ Beaucoup de parents interdisent totalement les écrans. À mon sens, mieux vaut accompagner l'enfant, regarder avec lui et en parler, plutôt que d'interdire sans expliquer.
 + Accompagner les enfants dans leur usage
 - Interdire les écrans avant dix ans
+> C'est justement ce qu'elle déconseille.
 - Laisser les enfants libres
+> Elle demande d'être présent, pas de laisser faire.
 - Supprimer la télévision à la maison
+> Elle propose de regarder ensemble, donc de garder l'écran.
 = « Mieux vaut… plutôt que… » exprime une préférence pour l'accompagnement.
+? Quelle est la situation de cette personne ?
+@ J'ai failli renoncer, je l'avoue. Après trois refus, on se demande si le projet en vaut la peine. Et puis une petite maison d'édition m'a rappelée : mon roman sort en septembre.
++ Son livre va être publié
+- Elle a abandonné l'écriture
+> « J'ai failli renoncer » signifie qu'elle ne l'a pas fait.
+- Elle a créé une maison d'édition
+> C'est une maison d'édition existante qui l'a rappelée.
+- Elle attend encore une réponse
+> La réponse est arrivée, avec une date de sortie.
+= « Mon roman sort en septembre » : malgré trois refus, le livre est accepté.
 ## 1
 * Repérer le type de texte, la thèse, les arguments et les exemples.
 * Les connecteurs révèlent la logique : or, néanmoins, en revanche, d'ailleurs, ainsi.
@@ -45,44 +70,72 @@
 | On accuse souvent les réseaux sociaux d'avoir tué la lecture. Or, les chiffres racontent une autre histoire : les jeunes lisent encore, mais autrement. Ils passent d'un article à un roman numérique, d'un forum à une bande dessinée. Certes, l'attention est plus fragmentée ; néanmoins, réduire cette évolution à un déclin serait une erreur.
 + La lecture change de forme sans disparaître
 - Les réseaux sociaux ont détruit la lecture
+> C'est l'accusation que l'auteur réfute.
 - Les jeunes ne lisent plus de romans
+> Le texte cite le roman numérique parmi leurs lectures.
 - Il faut interdire la lecture numérique
+> Aucune interdiction n'est proposée.
 = L'auteur réfute l'idée de déclin : « les jeunes lisent encore, mais autrement ».
 ? Dans ce texte, quel est le rôle de « Certes » ?
 |=
 + Admettre un argument avant de le nuancer
 - Introduire une conséquence
+> Une conséquence s'introduit par « donc » ou « ainsi ».
 - Donner un exemple
+> Un exemple s'introduit par « par exemple ».
 - Conclure le texte
+> Une conclusion s'introduit par « en somme » ou « pour conclure ».
 = « Certes… néanmoins » est une structure de concession.
 ? Que signifie « réduire cette évolution à un déclin » ?
 |=
 + N'y voir qu'une dégradation
 - La ralentir volontairement
+> « Réduire à » n'a pas ici le sens de ralentir.
 - En diminuer les effets
+> Ce serait « réduire les effets de ».
 - La mesurer avec précision
+> Il est question de jugement, pas de mesure.
 = « Réduire à » signifie ici simplifier à l'excès.
 ? Selon la lettre, que demandent les habitants ?
 | Madame la Maire,
 | Nous, riverains de la rue des Lilas, souhaitons attirer votre attention sur la vitesse excessive des véhicules. Deux accidents se sont produits ce mois-ci devant l'école. Nous vous saurions gré de bien vouloir faire installer des ralentisseurs dans les meilleurs délais.
 + L'installation d'un dispositif pour ralentir les voitures
 - La fermeture de l'école
+> L'école est le lieu du danger, pas l'objet de la demande.
 - L'interdiction de toute circulation
+> Ils veulent ralentir les véhicules, pas les interdire.
 - La création d'un parking
+> Il n'est pas question de stationnement.
 = Les ralentisseurs obligent les conducteurs à réduire leur vitesse.
 ? Que signifie « Nous vous saurions gré de » ?
 |=
 + Nous vous serions reconnaissants de
 - Nous savons que vous allez
+> « Savoir gré » n'a pas le sens de « savoir que ».
 - Nous vous ordonnons de
+> La formule est polie, sans aucun ordre.
 - Nous regrettons de
+> Elle n'exprime pas de regret.
 = C'est une formule de politesse soutenue pour présenter une demande.
 ? Quelle phrase exprime une information non confirmée ?
 + Le ministre aurait présenté sa démission.
 - Le ministre a présenté sa démission.
+> Le passé composé présente un fait certain.
 - Le ministre présentera sa démission demain.
+> Le futur annonce un fait prévu.
 - Le ministre avait présenté sa démission.
+> Le plus-que-parfait situe un fait avant un autre.
 = Le conditionnel passé sert, dans la presse, à rapporter un fait non vérifié.
+? Quelle phrase résume le mieux ce passage ?
+| La semaine de quatre jours séduit de plus en plus d'entreprises. Les premiers bilans font état de salariés plus reposés et d'une productivité stable. Toutefois, dans les services ouverts au public, l'organisation se complique, et certains employés regrettent des journées devenues trop longues.
++ La mesure a des atouts, mais ne convient pas à toutes les situations
+- La mesure est un échec dans toutes les entreprises
+> Les premiers bilans sont plutôt positifs.
+- La productivité a fortement augmenté
+> Elle est décrite comme « stable ».
+- Les employés demandent des journées plus longues
+> Certains regrettent au contraire leur longueur.
+= « Toutefois » introduit les limites après les avantages : le bilan est nuancé.
 ## 2
 * Production écrite : un texte argumenté d'au moins 250 mots (lettre formelle, contribution, article critique).
 * Plan efficace : introduction, deux ou trois arguments illustrés, concession, conclusion.
@@ -90,50 +143,74 @@
 ? Complétez : « Bien qu'il ------- fatigué, il a terminé son rapport. »
 + soit
 - est
+> « est » est à l'indicatif, impossible après « bien que ».
 - serait
+> « serait » est au conditionnel.
 - sera
+> « sera » est au futur de l'indicatif.
 = « Bien que » est toujours suivi du subjonctif.
 ? Complétez : « Si j'avais su, je ------- plus tôt. »
 + serais venu
 - viendrais
+> Le conditionnel présent irait avec « si je savais ».
 - serai venu
+> Le futur antérieur n'exprime pas l'irréel.
 - venais
+> L'imparfait ne va pas dans la proposition principale ici.
 = Si + plus-que-parfait demande le conditionnel passé pour exprimer l'irréel du passé.
 ? Quel connecteur convient ? « Les loyers augmentent ; -------, les salaires stagnent. »
 + en revanche
 - c'est pourquoi
+> « C'est pourquoi » introduirait une conséquence.
 - par exemple
+> « Par exemple » introduirait une illustration.
 - autrement dit
+> « Autrement dit » introduirait une reformulation.
 = « En revanche » marque l'opposition entre deux faits.
 ? Complétez : « C'est un problème ------- nous devons réfléchir. »
 + auquel
 - que
+> « que » remplace un complément direct ; on réfléchit « à » quelque chose.
 - dont
+> « dont » remplace un complément en « de ».
 - lequel
+> « lequel » oublie la préposition « à ».
 = On réfléchit à quelque chose : à + lequel donne « auquel ».
 ? Complétez : « Les décisions que la direction a ------- sont contestées. »
 + prises
 - pris
+> Il manque l'accord avec « décisions ».
 - prise
+> Il manque le pluriel.
 - prendre
+> L'infinitif est impossible après « a ».
 = Le participe s'accorde avec le complément d'objet direct placé avant : « les décisions », féminin pluriel.
 ? Quelle formule termine correctement une lettre formelle ?
 + Je vous prie d'agréer, Madame, l'expression de mes salutations distinguées.
 - Bisous et à bientôt.
+> Trop familier pour une lettre formelle.
 - Bonne continuation à toi.
+> « à toi » est un tutoiement, déplacé ici.
 - Salut, merci d'avance.
+> « Salut » appartient au registre familier.
 = Le registre soutenu est attendu dans une lettre adressée à une autorité.
 ? Complétez : « Il est indispensable que vous ------- présents. »
 + soyez
 - êtes
+> « êtes » est à l'indicatif.
 - serez
+> « serez » est au futur.
 - seriez
+> « seriez » est au conditionnel.
 = Les expressions de nécessité avec « que » sont suivies du subjonctif.
 ? Complétez : « Voici le rapport ------- je vous ai parlé. »
 + dont
 - que
+> « que » irait avec un complément direct : le rapport que j'ai lu.
 - auquel
+> « auquel » irait avec « à » : le rapport auquel je pense.
 - où
+> « où » indique un lieu ou un moment.
 = On parle de quelque chose : « dont » remplace le complément introduit par « de ».
 ## 3
 * Production orale : 30 minutes de préparation, puis environ 20 minutes d'exposé et de débat devant deux examinateurs.
@@ -142,27 +219,57 @@
 ? Quelle phrase permet de nuancer poliment le propos de l'examinateur ?
 + Je vois ce que vous voulez dire, mais je dirais plutôt que…
 - Vous avez tort.
+> Une opposition sèche nuit à l'échange et n'apporte aucun argument.
 - C'est n'importe quoi.
+> Le registre est familier et agressif.
 - Je ne veux pas répondre.
+> Refuser de répondre fait perdre les points d'interaction.
 = Elle reconnaît le point de vue avant d'introduire une nuance.
 ? Comment annoncer le plan de son exposé ?
 + J'aborderai d'abord les causes, puis les conséquences.
 - Voilà, c'est fini.
+> Cette phrase termine l'exposé, et de façon abrupte.
 - Pour conclure, je dirais que…
+> « Pour conclure » s'emploie à la fin.
 - Je n'ai rien préparé.
+> Cela dévalorise votre présentation dès le début.
 = « J'aborderai d'abord… puis… » structure la présentation.
 ? Vous n'avez pas compris la question. Que dire ?
 + Pourriez-vous reformuler votre question, s'il vous plaît ?
 - Quoi ?
+> Trop familier : dites au moins « Pardon ? ».
 - Question suivante.
+> C'est à l'examinateur de mener les questions.
 - Je passe.
+> Vous renoncez à des points que la reformulation vous donnerait.
 = Demander une reformulation est admis et montre une bonne compétence d'interaction.
 ? Quelle expression introduit un exemple ?
 + À titre d'illustration
 - En dépit de
+> « En dépit de » exprime la concession.
 - Par conséquent
+> « Par conséquent » exprime la conséquence.
 - Quoi qu'il en soit
+> « Quoi qu'il en soit » sert à passer outre ou à conclure.
 = « En dépit de » exprime la concession et « par conséquent » la conséquence.
+? Vous avez perdu le fil de votre exposé. Quelle phrase vous permet de reprendre naturellement ?
++ Je reprends : j'en étais à la deuxième conséquence.
+- Désolé, je suis nul en français.
+> Se dévaloriser attire l'attention sur l'erreur.
+- On peut arrêter là ?
+> Vous perdriez les points de la fin de l'exposé.
+- Bref, voilà quoi.
+> Le registre est relâché et la phrase ne relance rien.
+= Signaler la reprise montre que vous maîtrisez la structure de votre discours.
+? L'examinateur défend un avis opposé au vôtre. Quelle réponse est la plus convaincante ?
++ Certes, mais prenons un cas concret : dans mon quartier…
+- Je n'ai pas changé d'avis, c'est tout.
+> Aucun argument n'est donné.
+- Oui, vous avez entièrement raison sur tout.
+> Vous abandonnez votre position sans la défendre.
+- Tout le monde sait que c'est faux.
+> C'est une généralisation, pas un argument.
+= On concède un point, puis on défend son avis avec un exemple précis.
 ~ cependant / toutefois :: however
 ~ en revanche :: on the other hand
 ~ certes… mais :: admittedly… but

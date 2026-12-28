@@ -4,105 +4,185 @@
 * Work with time limits: if a lead stalls, return to enumeration.
 ? In an authorised lab, a quick default Nmap scan finds only port 80. What is the best next step?
 + Scan all 65,535 TCP ports, then top UDP ports
+> Par défaut, Nmap ne teste que 1 000 ports TCP : il faut compléter avant de conclure.
 - Immediately launch a kernel exploit
+> Lancer un exploit noyau sans accès ni version connue n'a pas de sens.
 - Conclude that the web server is the only target
+> Un service peut écouter sur un port inhabituel.
 - Brute force the SSH service
+> Aucun service SSH n'a encore été trouvé.
 = Default Nmap checks only the 1,000 most common TCP ports, so services on unusual ports are missed.
 ? Which Nmap option combination runs default scripts and identifies service versions?
 + `-sC -sV`
+> `-sC` lance les scripts par défaut et `-sV` identifie les versions.
 - `-sn -Pn`
+> `-sn` désactive justement le scan de ports.
 - `-sU -O`
+> `-sU` scanne UDP et `-O` devine le système.
 - `-T0 -f`
+> `-T0` ralentit et `-f` fragmente les paquets.
 = `-sC` runs the default NSE scripts and `-sV` probes versions. `-sn` disables port scanning.
 ? Why use `-Pn` with Nmap?
 + To skip host discovery when the target ignores ping
+> `-Pn` considère l'hôte comme actif : utile quand le ping est filtré.
 - To scan only privileged ports
+> Rien ne limite aux ports privilégiés.
 - To print results in numeric form
+> L'affichage numérique est `-n`.
 - To run the scan without network traffic
+> Un scan produit toujours du trafic.
 = Nmap treats the host as online, which is useful when ICMP is filtered.
 ? An SMB share allows anonymous read access. Which tool lists shares and permissions from Linux?
 + `smbclient -L //host -N`
+> `-L` liste les partages et `-N` évite la demande de mot de passe.
 - `netstat -an`
+> `netstat` montre les connexions locales.
 - `dig axfr host`
+> `dig axfr` demande un transfert de zone DNS.
 - `ssh-keyscan host`
+> `ssh-keyscan` récupère des clés d'hôte SSH.
 = `-L` lists the shares and `-N` avoids the password prompt. The others query sockets, DNS and SSH keys.
+? A web server on a lab machine returns the same page for its IP address and for every path. The certificate mentions `dev.lab.local`. What should you try?
++ Add the name to `/etc/hosts` and browse to it
+> Le serveur peut héberger un autre site selon le nom demandé : il faut pouvoir résoudre ce nom.
+- Reboot the machine and scan again
+> Le redémarrage ne révèle pas un hôte virtuel.
+- Brute force SSH with the certificate
+> Un certificat web n'est pas un identifiant SSH.
+- Report the machine as unreachable
+> Le serveur répond : il reste une piste à suivre.
+= Virtual hosts depend on the requested name. Certificates often reveal such names.
 ## 1
 * Look for hidden content, parameters, virtual hosts, default credentials, source comments and version numbers.
 * File inclusion: local files, logs or wrappers may lead to code execution. File upload checks must be server side.
 * Read a public exploit before running it: check version, paths, payload and side effects.
 ? Which tool is designed for discovering hidden directories on a web server you are authorised to test?
 + gobuster
+> gobuster teste les noms d'une liste pour trouver des dossiers cachés.
 - hashcat
+> hashcat casse des empreintes.
 - responder
+> responder piège des authentifications sur le réseau local.
 - tcpdump
+> tcpdump capture des paquets.
 = gobuster requests names from a wordlist. hashcat cracks hashes and tcpdump captures packets.
 ? A page includes files through `?page=about.php`. Requesting `?page=/etc/passwd` displays the system file. What is the vulnerability?
 + Local file inclusion
+> L'application inclut un fichier local choisi par l'utilisateur : LFI.
 - Remote code execution
+> L'exécution de code serait une étape suivante, pas encore démontrée.
 - Stored XSS
+> Aucun script n'est enregistré ni exécuté dans un navigateur.
 - Insecure deserialization
+> Aucune donnée sérialisée n'est traitée ici.
 = The application includes a local path controlled by the user. It may lead to code execution, but that is a further step.
 ? You find a public exploit that matches the service version. What should you do before running it?
 + Read the code and adapt addresses, paths and payload
+> Un exploit non relu peut échouer, détruire ou contenir un piège.
 - Run it unmodified several times
+> Le relancer sans comprendre peut faire planter la cible.
 - Compile it on the target as administrator
+> Compiler sur la cible suppose un accès que vous n'avez pas.
 - Disable the firewall of the client
+> Désactiver le pare-feu du client sort du cadre de la mission.
 = Unread exploits may be broken, destructive or malicious. Understanding them is part of professional practice.
 ? What is the main advantage of a reverse shell over a bind shell?
 + The target connects out, which often passes inbound filtering
+> La cible ouvre la connexion vers vous, ce que les pare-feu bloquent moins.
 - It never requires a listener
+> Il faut au contraire un écouteur sur votre machine.
 - It is always encrypted
+> Un shell inversé simple circule en clair.
 - It gives administrator rights automatically
+> Vous obtenez les droits du processus exploité, pas plus.
 = Outbound traffic is usually less restricted. A listener is still needed on the tester's machine.
 ## 2
 * Linux checks: `sudo -l`, SUID binaries, cron jobs, writable files, capabilities, credentials in files, kernel version.
 * PATH hijacking works when a privileged script calls a command without its absolute path.
 ? Which command lists what the current Linux user may run with elevated rights?
 + `sudo -l`
+> `sudo -l` affiche les commandes autorisées avec des droits élevés.
 - `id -u`
+> `id -u` affiche votre identifiant numérique.
 - `cat /etc/shadow`
+> `/etc/shadow` n'est lisible que par root.
 - `ps aux`
+> `ps aux` liste les processus.
 = `sudo -l` shows allowed commands, which may include a program that can spawn a shell.
 ? What does the command below search for?
 | find / -perm -4000 -type f 2>/dev/null
 + SUID files
+> `-perm -4000` cherche le bit SUID : le programme tourne avec les droits de son propriétaire.
 - World-writable directories
+> Les dossiers modifiables par tous se cherchent avec `-perm -0002 -type d`.
 - Files modified today
+> Les fichiers récents se cherchent avec `-mtime 0`.
 - Hidden configuration files
+> Les fichiers cachés se cherchent avec `-name '.*'`.
 = Mode 4000 is the SUID bit: the program runs with its owner's rights. A vulnerable root-owned one is an escalation path.
 ? A root cron job runs `/opt/backup.sh`, and your user can write to that file. What is the risk?
 + Your commands would be executed as root
+> cron exécute le script en tant que root : vos lignes aussi.
 - The job will stop because of the permissions
+> cron ne vérifie pas ces permissions.
 - Only the log file can be changed
+> Vous modifiez le script lui-même, pas son journal.
 - The script will run with your user's rights
+> Le script tourne avec les droits de la tâche, donc root.
 = cron runs the script as root, so whoever edits it controls root's actions. The fix is to restrict write permission.
 ? A root script calls `tar` without a full path, and you control a directory at the start of its PATH. Which technique applies?
 + PATH hijacking
+> Le système cherche `tar` dans l'ordre du PATH et trouve le vôtre en premier.
 - Buffer overflow
+> Un débordement de tampon corrompt la mémoire.
 - Kerberoasting
+> Le Kerberoasting vise Active Directory.
 - DLL sideloading
+> Le DLL sideloading concerne Windows.
 = The shell would find the malicious `tar` first. Absolute paths and a safe PATH prevent it.
 ## 3
 * Windows checks: privileges (`whoami /priv`), services with weak permissions, unquoted service paths, stored credentials, scheduled tasks.
 * SeImpersonatePrivilege on a service account often leads to SYSTEM.
 ? Which command shows the privileges of the current Windows token?
 + `whoami /priv`
+> `whoami /priv` liste les privilèges du jeton, comme SeImpersonatePrivilege.
 - `net view`
+> `net view` liste des machines ou des partages.
 - `ipconfig /all`
+> `ipconfig /all` montre la configuration réseau.
 - `tasklist /svc`
+> `tasklist /svc` associe processus et services.
 = It lists rights such as SeImpersonatePrivilege or SeBackupPrivilege, which may permit escalation.
 ? A service path is `C:\Program Files\Acme App\svc.exe` without quotes. Why might it be exploitable?
 + Windows may first try to run `C:\Program.exe`
+> Sans guillemets, Windows peut essayer `C:\Program.exe` avant le vrai chemin.
 - The service always runs without a user
+> Un service tourne toujours avec un compte.
 - The file can be read by any user
+> La lecture seule ne permet pas l'exploitation : il faut pouvoir écrire.
 - Spaces disable digital signatures
+> Les espaces n'ont pas d'effet sur les signatures.
 = Unquoted paths with spaces are ambiguous. Exploitation also requires write access to one of the candidate folders.
 ? Where does Windows store local account password hashes?
 + In the SAM registry hive
+> Les empreintes locales sont dans la ruche SAM, protégée par la ruche SYSTEM.
 - In `C:\Windows\hosts`
+> Le fichier `hosts` associe des noms à des adresses.
 - In the event log
+> Le journal d'événements ne contient pas d'empreintes.
 - In the user's Documents folder
+> Aucun secret système n'est rangé dans Documents.
 = The SAM hive is protected with keys from the SYSTEM hive, so both are needed offline.
+? A scheduled task runs a program as SYSTEM, and your user can modify that program file. What is the correct finding?
++ Weak file permissions allow privilege escalation
+> Remplacer le fichier ferait exécuter votre programme avec les droits SYSTEM.
+- The task is safe because it is scheduled
+> La planification ne protège pas le fichier exécuté.
+- Only an antivirus can fix it
+> La correction est de retirer le droit d'écriture.
+- The user already has SYSTEM rights
+> L'utilisateur n'a que le droit d'écrire, pas encore ces droits.
+= Whoever controls the file controls what SYSTEM executes. The fix is to restrict write access.
 ## 4
 * The exam's Active Directory set starts from provided credentials (assumed compromise).
 * Kerberoasting targets accounts with an SPN; AS-REP roasting targets accounts without pre-authentication.
@@ -110,43 +190,87 @@
 * Defences: long managed passwords (gMSA), tiered administration, LAPS, disabling unused delegation.
 ? What makes an account a target for Kerberoasting?
 + It has a service principal name and a weak password
+> Avec un SPN, tout utilisateur du domaine peut demander un ticket et tenter de le casser ; un mot de passe faible cède.
 - It is disabled in the domain
+> Un compte désactivé ne sert pas de ticket utilisable.
 - It belongs to no group
+> L'appartenance à un groupe n'est pas le critère.
 - It has smart card logon enforced
+> La carte à puce impose un mot de passe aléatoire très long.
 = Any domain user can request a service ticket encrypted with the service account's key, then try to crack it offline.
 ? Which account setting makes AS-REP roasting possible?
 + Kerberos pre-authentication not required
+> Sans pré-authentification, le contrôleur donne un élément à casser à quiconque le demande.
 - Password never expires
+> Un mot de passe sans expiration est une faiblesse, mais ne permet pas cette attaque.
 - Account trusted for delegation
+> La délégation ouvre d'autres attaques.
 - User cannot change password
+> Ce réglage ne concerne pas Kerberos.
 = Without pre-authentication, the KDC returns material encrypted with the user's key to anyone who asks.
 ? What is BloodHound used for in an authorised Active Directory assessment?
 + Mapping relationships that lead to privileged accounts
+> BloodHound dessine les relations qui mènent aux comptes à privilèges.
 - Cracking password hashes on a GPU
+> Le cassage sur GPU est le rôle de hashcat.
 - Capturing wireless handshakes
+> Les captures Wi-Fi se font avec aircrack-ng.
 - Encrypting command and control traffic
+> BloodHound n'est pas un outil de commande à distance.
 = It graphs group memberships, sessions and permissions to reveal attack paths; defenders use it for the same purpose.
 ? You reach a dual-homed host and need to access its second network. What is this step called?
 + Pivoting
+> Utiliser une machine comme relais vers un autre réseau s'appelle pivoter.
 - Fuzzing
+> Le fuzzing envoie des entrées aléatoires.
 - Sniffing
+> L'écoute capture du trafic.
 - Salting
+> Le salage concerne les mots de passe.
 = Pivoting uses the compromised host as a relay, for instance through SSH dynamic forwarding or a tunnel tool.
 ## 5
 * The report must allow a competent reader to reproduce every step. Missing proof can cost points.
 * Include: executive summary, methodology, findings with evidence, impact, remediation.
 ? Which element is essential for each finding in a professional penetration test report?
 + Reproducible evidence and a remediation recommendation
+> Le client doit pouvoir reproduire le problème et le corriger.
 - The tester's opinion of the administrators
+> Un rapport décrit des faits, pas des personnes.
 - The full output of every tool executed
+> Les sorties brutes vont en annexe, au mieux.
 - A guarantee that no other flaw exists
+> Aucun test ne peut garantir l'absence de faille.
 = The client must be able to confirm and fix the problem. Raw tool output belongs in an annex, if anywhere.
 ? After a test, web shells and test accounts remain on the client's servers. What should have been done?
 + Remove them and list them in the report
+> Le nettoyage fait partie de la mission, et tout artefact doit être déclaré.
 - Leave them for the next test
+> Un web shell oublié est une porte ouverte à d'autres.
 - Mention them only if asked
+> L'information est due au client, même s'il ne demande rien.
 - Hide them from the monitoring team
+> Cacher un accès à la défense est contraire à l'éthique.
 = Clean-up is part of the engagement; any artefact left behind is a security risk and must be disclosed.
+? Which section of a penetration test report is written for managers without technical knowledge?
++ The executive summary
+> Il présente les risques pour l'activité et les priorités, sans jargon.
+- The proof-of-concept code
+> Il s'adresse aux équipes techniques.
+- The raw scan appendix
+> C'est une annexe de référence.
+- The tool version list
+> Elle sert à reproduire les tests.
+= It states business risk and priorities in plain language. Technical details follow in later sections.
+? During the exam you gain access but take no screenshot of the proof file. What is the likely result?
++ The points may not be awarded
+> Sans la preuve demandée, l'examinateur ne peut pas valider l'accès.
+- The examiner will replay the attack
+> La charge de la preuve revient au candidat.
+- The points are doubled
+> Aucune règle ne prévoit cela.
+- The report is no longer needed
+> Le rapport reste obligatoire.
+= Documentation is part of the exam. Capture commands, output and proof as you go.
 ~ foothold :: point d'entrée initial
 ~ to leverage :: tirer parti de
 ~ lateral movement :: déplacement latéral

@@ -1,5 +1,6 @@
 import type { Cert, Exam } from "../catalog.ts";
 import type { Bank, Question } from "./parse.ts";
+import { checkAwards } from "./awards.ts";
 import { dayKey, follow, getState, setState, type Mode, type Session } from "./store.ts";
 
 export function shuffle<T>(list: T[]): T[] {
@@ -58,20 +59,25 @@ export function mockQuestions(exam: Exam, bank: Bank): Question[] {
 }
 
 /** Questions du jour : d'abord les nouvelles, puis les erreurs, puis le reste. */
-export function dailyQuestions(cert: Cert, bank: Bank, n: number): Question[] {
+export function dailyQuestions(cert: Cert, bank: Bank, n: number, exam?: Exam): Question[] {
   const last = getState().last[cert.id] ?? {};
   const rank = (q: Question) => (!last[q.id] ? 0 : last[q.id][0] === 0 ? 1 : 2);
-  return shuffle(bank.questions).sort((a, b) => rank(a) - rank(b)).slice(0, n);
+  return shuffle(bank.questions.filter((q) => !exam || q.d in exam.weights)).sort((a, b) => rank(a) - rank(b)).slice(0, n);
 }
 
-/** Enregistre des résultats ; `answered` = questions réellement répondues (pour l'activité du jour) */
-export function record(cert: string, results: [id: string, ok: boolean, d: number][], answered = results.length) {
-  const { last, days } = getState();
+/** Enregistre des résultats. `given` : la question a reçu une réponse (sinon elle ne compte pas dans l'activité) */
+export function record(cert: string, results: { id: string; ok: boolean; d: number; given?: boolean }[]) {
+  const { last, days, stats } = getState();
+  const given = results.filter((r) => r.given !== false);
+  const mine = { ...stats[cert] };
+  for (const r of given) { const [a, b] = mine[r.d] ?? [0, 0]; mine[r.d] = [a + 1, b + (r.ok ? 1 : 0)]; }
   const [n, ok] = days[dayKey()] ?? [0, 0];
   setState({
-    last: { ...last, [cert]: { ...last[cert], ...Object.fromEntries(results.map(([id, good, d]) => [id, [good ? 1 : 0, d]])) } },
-    days: answered ? { ...days, [dayKey()]: [n + answered, ok + results.filter((r) => r[1]).length] } : days,
+    last: { ...last, [cert]: { ...last[cert], ...Object.fromEntries(results.map((r) => [r.id, [r.ok ? 1 : 0, r.d]])) } },
+    days: given.length ? { ...days, [dayKey()]: [n + given.length, ok + given.filter((r) => r.ok).length] } : days,
+    stats: { ...stats, [cert]: mine },
   });
+  checkAwards();
 }
 
 export function finishSession(s: Session, bank: Bank) {
@@ -79,8 +85,9 @@ export function finishSession(s: Session, bank: Bank) {
   const ok = s.items.filter((i) => i.answer === 0).length;
   if (s.mode === "exam") {
     const dom = new Map(bank.questions.map((q) => [q.id, q.d]));
-    record(s.cert, s.items.map((i) => [i.id, i.answer === 0, dom.get(i.id) ?? 0]), s.items.filter((i) => i.answer !== null).length);
-    setState({ history: [{ date: new Date().toISOString(), cert: s.cert, exam: s.exam, ok, n: s.items.length }, ...getState().history].slice(0, 100) });
+    record(s.cert, s.items.map((i) => ({ id: i.id, ok: i.answer === 0, d: dom.get(i.id) ?? 0, given: i.answer !== null })));
+    setState({ history: [{ date: new Date().toISOString(), cert: s.cert, exam: s.exam, ok, n: s.items.length, sec: Math.round((Math.min(Date.now(), s.end ?? Infinity) - s.start) / 1000) }, ...getState().history].slice(0, 100) });
   }
   setState({ session: { ...s, finished: Math.min(Date.now(), s.end ?? Infinity) } });
+  checkAwards();
 }

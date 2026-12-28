@@ -4,86 +4,177 @@
 * Permissions: `chmod`, `chown`, `umask`; hard and symbolic links.
 ? Which command creates a gzip-compressed archive of `/etc`?
 + `tar -czf etc.tar.gz /etc`
+> `c` crée, `z` compresse en gzip, `f` nomme le fichier.
 - `tar -xzf etc.tar.gz /etc`
+> `x` extrait.
 - `tar -tzf etc.tar.gz /etc`
+> `t` liste le contenu.
 - `tar -cjf etc.tar.gz /etc`
+> `j` compresse en bzip2.
 = `c` creates, `z` uses gzip and `f` names the file. `x` extracts, `t` lists and `j` uses bzip2.
 ? Which command copies every file owned by `lisa` under `/home` to `/root/found`?
 + `find /home -user lisa -type f -exec cp {} /root/found \;`
+> `-user` filtre par propriétaire, puis `cp` copie chaque fichier trouvé.
 - `find /home -name lisa -exec cp {} /root/found \;`
+> `-name lisa` cherche un fichier nommé « lisa ».
 - `grep -r lisa /home > /root/found`
+> `grep` cherche dans le contenu.
 - `locate lisa | cp /root/found`
+> `locate` ne connaît pas le propriétaire, et `cp` ne lit pas l'entrée standard.
 = `-user` filters by owner. `-name lisa` would look for files called lisa.
 ? Which regular expression matches lines beginning with "root"?
 + `^root`
+> `^` ancre la recherche au début de la ligne.
 - `root$`
+> `$` ancre à la fin.
 - `*root`
+> `*root` n'exprime pas un début de ligne.
 - `[root]`
+> `[root]` correspond à une seule lettre : r, o ou t.
 = The caret anchors to the start of the line and the dollar sign to the end.
+? Which command creates a symbolic link `/root/log` that points to `/var/log/messages`?
++ `ln -s /var/log/messages /root/log`
+> L'ordre est : cible, puis nom du lien.
+- `ln -s /root/log /var/log/messages`
+> L'ordre est inversé.
+- `ln /var/log/messages /root/log`
+> Sans `-s`, on crée un lien dur.
+- `cp /var/log/messages /root/log`
+> On crée une copie, qui n'évolue plus.
+= The target comes first, then the link name. Without `-s` the link is hard.
 ## 1
 * Repositories: files in `/etc/yum.repos.d/` with `baseurl`, `enabled`, `gpgcheck`. Tools: `dnf install`, `dnf provides`, `dnf history`.
 * RHEL 10 objectives also cover Flatpak: `flatpak remote-add`, `flatpak install`.
 ? Which setting in a `.repo` file gives the location of the packages?
 + `baseurl`
+> `baseurl` indique où se trouvent les paquets.
 - `gpgcheck`
+> `gpgcheck` contrôle les signatures.
 - `enabled`
+> `enabled` active ou non le dépôt.
 - `name`
+> `name` est une simple description.
 = `baseurl` can be an http, ftp or file URL. `gpgcheck` controls signature verification.
 ? Which command finds the package that supplies the `semanage` command?
 + `dnf provides '*/semanage'`
+> `dnf provides` cherche quel paquet contient un fichier.
 - `dnf list semanage`
+> `dnf list` cherche un paquet de ce nom, qui n'existe pas.
 - `rpm -e semanage`
+> `rpm -e` désinstalle.
 - `dnf remove semanage`
+> `dnf remove` désinstalle aussi.
 = On RHEL the answer is `policycoreutils-python-utils`, a package worth remembering.
 ? Which command adds the Flathub remote on a RHEL 10 system?
 + `flatpak remote-add flathub <url>`
+> `remote-add` déclare le dépôt distant.
 - `flatpak install flathub <url>`
+> `install` installe une application d'un dépôt déjà connu.
 - `dnf remote flathub <url>`
+> `dnf` ne gère pas Flatpak.
 - `systemctl enable flathub`
+> Flathub n'est pas un service.
 = The remote must be registered before applications can be installed from it.
+? `dnf` reports that a package is installed. Which command shows which version of it came from which repository?
++ `dnf info <package>`
+> Elle affiche version, taille et dépôt d'origine.
+- `dnf clean all`
+> Elle vide le cache.
+- `dnf makecache`
+> Elle télécharge les métadonnées.
+- `dnf autoremove`
+> Elle retire les dépendances inutiles.
+= `dnf info` prints version, size and source repository of installed and available packages.
 ## 2
 * Scripts: shebang, arguments `$1`, conditions with `[ ]` or `[[ ]]`, loops, command substitution `$(...)`, exit codes.
 ? What does this script test?
 | #!/bin/bash
 | if [ -f "$1" ]; then echo ok; else exit 2; fi
 + Whether the first argument is an existing regular file
+> `-f` vrai signifie : existe et est un fichier normal.
 - Whether the first argument is a directory
+> Un dossier se teste avec `-d`.
 - Whether the script received two arguments
+> Le nombre d'arguments se teste avec `$#`.
 - Whether the file is empty
+> Un fichier non vide se teste avec `-s`.
 = `-f` checks for a regular file, `-d` for a directory and `-s` for a non-empty file.
 ? Which syntax stores the output of `hostname` in a variable?
 + `H=$(hostname)`
+> `$(...)` capture la sortie, sans espace autour de `=`.
 - `H = $(hostname)`
+> Avec des espaces, le shell cherche une commande `H`.
 - `$H=hostname`
+> On n'écrit pas `$` à gauche, et la commande ne serait pas exécutée.
 - `H=[hostname]`
+> Les crochets ne lancent pas de commande.
 = Spaces around the equals sign are not allowed in shell assignments.
+? What does this loop do?
+| for u in $(cat users.txt); do
+|   useradd "$u"
+| done
++ Creates one account per name in the file
+> Chaque mot du fichier devient tour à tour la valeur de `u`.
+- Creates one account named `users.txt`
+> C'est le contenu du fichier qui est lu, pas son nom.
+- Displays the names without creating anything
+> `useradd` crée réellement les comptes.
+- Deletes the accounts listed in the file
+> La suppression serait `userdel`.
+= The command substitution returns the words of the file, and each one is passed to `useradd`.
+? A script must stop with an error if no argument is given. Which test is correct?
++ `[ $# -eq 0 ] && exit 1`
+> `$#` est le nombre d'arguments ; 1 signale une erreur.
+- `[ $? -eq 0 ] && exit 1`
+> `$?` est le code de la commande précédente.
+- `[ $0 -eq 0 ] && exit 1`
+> `$0` est le nom du script.
+- `[ $# -eq 0 ] && exit 0`
+> 0 signifierait que tout va bien.
+= `$#` counts the arguments and a non-zero exit status signals failure.
 ## 3
 * Boot: interrupt GRUB, add `rd.break` or `init=/bin/bash` to recover root access; relabel SELinux with `touch /.autorelabel`.
 * Services: `systemctl enable --now`, `mask`, `status`. Logs: `journalctl`; persistent journal needs `/var/log/journal`.
 * Tuning: `tuned-adm list`, `profile`, `recommend`. Processes: `ps`, `top`, `kill`, `nice`, `renice`.
 ? Which command starts a service immediately and at every boot?
 + `systemctl enable --now httpd`
+> `enable --now` démarre maintenant et à chaque démarrage.
 - `systemctl start httpd`
+> `start` agit seulement maintenant.
 - `systemctl enable httpd`
+> `enable` agit seulement au prochain démarrage.
 - `systemctl reload httpd`
+> `reload` relit la configuration.
 = `start` acts now only and `enable` at boot only. Forgetting `enable` is a classic exam mistake.
 ? How can systemd journal logs be kept across reboots?
 + Create `/var/log/journal` and restart journald
+> Si `/var/log/journal` existe, journald écrit sur le disque.
 - Delete `/run/log/journal`
+> `/run` est en mémoire : ce n'est pas la cause.
 - Run `journalctl -f` at boot
+> `-f` affiche le journal en direct.
 - Mount `/var` read-only
+> `/var` doit rester inscriptible.
 = With `Storage=auto`, journald writes to disk only if this directory exists.
 ? Which command applies the tuning profile recommended for the machine, once you know its name?
 + `tuned-adm profile <name>`
+> `tuned-adm profile` applique le profil.
 - `tuned-adm recommend`
+> `recommend` donne seulement un nom.
 - `tuned-adm active`
+> `active` montre le profil actuel.
 - `sysctl -a`
+> `sysctl -a` liste les paramètres du noyau.
 = `recommend` only prints the name and `active` shows the current profile.
 ? You reset the root password from `rd.break`. What must you do before rebooting, if SELinux is enforcing?
 + Create `/.autorelabel`
+> Le fichier shadow modifié a un mauvais contexte : il faut tout réétiqueter.
 - Delete `/etc/shadow`
+> Supprimer shadow bloque toutes les connexions.
 - Disable the firewall
+> Le pare-feu n'intervient pas ici.
 - Reinstall GRUB
+> GRUB fonctionne déjà.
 = The modified shadow file would have a wrong context and block logins. Relabelling restores it.
 ## 4
 * LVM order: `pvcreate`, `vgcreate`, `lvcreate`, `mkfs`, mount. Extend with `lvextend -r`.
@@ -91,96 +182,172 @@
 * Swap: `mkswap`, `swapon`, fstab entry of type `swap`.
 ? Which command extends a logical volume by 500 MiB and resizes its file system at the same time?
 + `lvextend -r -L +500M /dev/vg0/data`
+> `-r` agrandit aussi le système de fichiers, et `+` signifie « ajouter ».
 - `lvextend -L 500M /dev/vg0/data`
+> Sans `+`, 500M est la taille finale ; et sans `-r`, le système de fichiers ne suit pas.
 - `lvcreate -L +500M vg0`
+> `lvcreate` crée un nouveau volume.
 - `vgextend vg0 500M`
+> `vgextend` ajoute un disque au groupe.
 = `-r` resizes the file system. The plus sign means "add", without it the value is the final size.
 ? In which order is a new LVM volume created?
 + Physical volume, volume group, logical volume, file system
+> On crée le volume physique, le groupe, le volume logique, puis le système de fichiers.
 - Volume group, physical volume, file system, logical volume
+> Le groupe a besoin d'un volume physique existant.
 - File system, logical volume, volume group, physical volume
+> Le système de fichiers vient en dernier.
 - Logical volume, volume group, physical volume, file system
+> Le volume logique se découpe dans un groupe déjà créé.
 = `pvcreate`, `vgcreate`, `lvcreate`, then `mkfs`.
 ? Why run `mount -a` after editing `/etc/fstab`?
 + To detect errors before the next boot
+> `mount -a` teste toutes les lignes : une erreur se voit avant le redémarrage.
 - To format the new file system
+> Le formatage se fait avec `mkfs`.
 - To unmount all devices
+> Tout démonter serait `umount -a`.
 - To create the mount points
+> Les points de montage se créent avec `mkdir`.
 = An invalid entry may leave the machine in emergency mode at boot, which could cost the whole exam.
 ? An XFS file system is too large. What can be done?
 + Back up, recreate it smaller and restore
+> XFS ne peut pas rétrécir : il faut sauvegarder et recréer.
 - Run `xfs_growfs` with a negative size
+> `xfs_growfs` ne fait qu'agrandir.
 - Run `resize2fs`
+> `resize2fs` est réservé à ext.
 - Run `lvreduce -r` directly
+> Réduire le volume sous XFS détruirait des données.
 = XFS cannot be shrunk. `resize2fs` is for ext file systems.
 ## 5
 * Schedule: `crontab -e`, `at`, systemd timer units (`OnCalendar=`). Time: `chronyd`, `/etc/chrony.conf`.
 * Network: `nmcli con add`, `con mod`, `con up`; `ipv4.method manual`; `hostnamectl set-hostname`.
 ? Which command gives connection `eth0` a static IPv4 address that persists?
 + `nmcli con mod eth0 ipv4.addresses 10.0.0.5/24 ipv4.method manual`
+> `nmcli con mod` enregistre l'adresse dans la connexion : elle persiste.
 - `ip addr add 10.0.0.5/24 dev eth0`
+> `ip addr` est perdu au redémarrage.
 - `nmcli dev show eth0`
+> `dev show` affiche seulement.
 - `hostnamectl set-hostname 10.0.0.5`
+> `hostnamectl` change le nom de la machine.
 = `ip addr` changes are lost at reboot. Remember to run `nmcli con up eth0` afterwards.
 ? Which line in a systemd timer runs a job every day at 03:00?
 + `OnCalendar=*-*-* 03:00:00`
+> `OnCalendar` utilise l'heure du calendrier.
 - `OnBootSec=3h`
+> `OnBootSec=3h` compte trois heures après le démarrage.
 - `ExecStart=03:00`
+> `ExecStart` indique une commande, dans le service.
 - `WantedBy=03:00`
+> `WantedBy` indique une cible.
 = `OnCalendar` uses calendar time; `OnBootSec` counts from boot. The timer itself must be enabled.
 ? Which file is edited to change the NTP servers used by chronyd?
 + `/etc/chrony.conf`
+> chronyd lit `/etc/chrony.conf`.
 - `/etc/ntp/time`
+> Ce chemin n'existe pas.
 - `/etc/localtime`
+> `/etc/localtime` règle le fuseau horaire.
 - `/etc/sysconfig/clock`
+> Ce fichier n'est plus utilisé sur RHEL actuel.
 = Restart `chronyd` after the change and check with `chronyc sources`.
+? Which command sets the host name so that it survives a reboot?
++ `hostnamectl set-hostname srv1.lab.local`
+> Elle écrit le nom dans `/etc/hostname`.
+- `hostname srv1.lab.local`
+> Le nom est perdu au redémarrage.
+- `echo srv1.lab.local > /tmp/hostname`
+> Ce fichier n'est lu par aucun service.
+- `nmcli dev set srv1.lab.local`
+> Cette commande règle une interface.
+= `hostnamectl` writes `/etc/hostname`. The plain `hostname` command only changes the running value.
 ## 6
 * Users: `useradd -u -G -s`, `usermod -aG`, `chage -M -E`, defaults in `/etc/login.defs`. Privileges: `/etc/sudoers.d/`.
 * Collaborative directory: group ownership plus SGID (`chmod 2770`).
 ? A shared directory must give its group to every file created inside it. Which command does this?
 + `chmod g+s /shared`
+> Le SGID sur un dossier transmet son groupe aux nouveaux fichiers.
 - `chmod o+t /shared`
+> `o+t` limite la suppression.
 - `chmod u+s /shared`
+> `u+s` n'a pas cet effet sur un dossier.
 - `umask 000 /shared`
+> `umask` règle les droits par défaut et n'accepte pas de dossier.
 = SGID on a directory makes new files inherit its group. The sticky bit restricts deletion.
 ? Which command forces user `bob` to change his password every 60 days?
 + `chage -M 60 bob`
+> `-M` est l'âge maximal du mot de passe.
 - `chage -m 60 bob`
+> `-m` est l'âge minimal.
 - `chage -E 60 bob`
+> `-E` est l'expiration du compte.
 - `passwd -l bob`
+> `-l` verrouille le compte.
 = `-M` is the maximum age, `-m` the minimum age and `-E` the account expiry date.
 ? How should `anna` be given full sudo rights without editing the main sudoers file?
 + Add a file in `/etc/sudoers.d/`
+> Un fichier dans `sudoers.d` est lu automatiquement.
 - Change her UID to 0
+> L'UID 0 en ferait un second root, très risqué.
 - Add her to `/etc/shadow`
+> `shadow` contient des mots de passe.
 - Set SUID on her shell
+> Un shell SUID est une faille grave.
 = Files there are included automatically; check them with `visudo -cf`. Adding her to `wheel` also works.
+? Which command creates user `sam` with UID 1500 and no login shell?
++ `useradd -u 1500 -s /sbin/nologin sam`
+> `-u` fixe l'UID et `-s` l'interpréteur.
+- `useradd -g 1500 -s /bin/bash sam`
+> `-g` fixe le groupe, et bash permet la connexion.
+- `usermod -u 1500 -s /sbin/nologin sam`
+> `usermod` modifie un compte qui existe déjà.
+- `useradd -c 1500 sam`
+> `-c` ajoute un commentaire.
+= `-u` sets the UID and `-s` the shell. `/sbin/nologin` refuses interactive sessions.
 ## 7
 * Firewall: `firewall-cmd --permanent --add-service=http`, then `--reload`.
 * SELinux: `getenforce`, `setenforce`, `/etc/selinux/config`, `semanage fcontext`, `restorecon`, `setsebool -P`, `semanage port`.
 ? A rule added with `firewall-cmd --add-service=http` disappears after reboot. What was forgotten?
 + `--permanent`
+> Sans `--permanent`, la règle n'existe qu'en mémoire.
 - `--zone=public`
+> La zone par défaut ne change rien à la persistance.
 - `--list-all`
+> `--list-all` affiche la configuration.
 - `--panic-on`
+> `--panic-on` coupe tout le trafic.
 = Without it, only the runtime configuration changes. With it, `--reload` is needed to activate the rule now.
 ? Web content in `/data/web` returns 403 because of SELinux. What is the correct persistent solution?
 + `semanage fcontext -a -t httpd_sys_content_t '/data/web(/.*)?'` then `restorecon -Rv /data/web`
+> `semanage` enregistre la règle et `restorecon` l'applique : elle persiste.
 - `setenforce 0`
+> `setenforce 0` désactive la protection.
 - `chmod -R 777 /data/web`
+> Des droits 777 ne changent pas le contexte SELinux.
 - `chcon -t httpd_sys_content_t /data/web` only
+> `chcon` est perdu au prochain réétiquetage.
 = `semanage` records the rule and `restorecon` applies it. `chcon` is lost at the next relabel, and disabling SELinux is not a solution.
 ? Apache must listen on port 8282, but SELinux blocks it. Which command allows it?
 + `semanage port -a -t http_port_t -p tcp 8282`
+> Le port doit porter le type `http_port_t` pour qu'Apache puisse l'utiliser.
 - `firewall-cmd --add-port=8282/udp`
+> Le pare-feu est une autre couche, et HTTP est en TCP.
 - `setsebool -P httpd 8282`
+> `setsebool` attend un booléen, pas un port.
 - `restorecon /etc/httpd`
+> `restorecon` corrige des fichiers.
 = The port must carry a type the httpd domain may bind to. The firewall must also allow 8282/tcp.
 ? Which option makes an SELinux boolean change persistent?
 + `setsebool -P`
+> `-P` écrit la valeur sur le disque.
 - `setsebool -t`
+> `-t` n'est pas une option valable ici.
 - `getsebool -a`
+> `getsebool -a` affiche les booléens.
 - `setenforce 1`
+> `setenforce 1` active le mode enforcing.
 = Without `-P` the value returns to its default at reboot.
 ~ hands-on :: pratique, en conditions réelles
 ~ to persist across reboots :: persister après redémarrage

@@ -4,126 +4,232 @@
 * Exponents: a^m × a^n = a^(m+n); (a^m)^n = a^(mn); a^0 = 1 for a ≠ 0.
 ? A price rises by 20% and then falls by 20%. What is the net change?
 + A 4% decrease
+> 1,20 × 0,80 = 0,96 : une baisse de 4 %.
 - No change
+> Les deux 20 % ne portent pas sur la même base.
 - A 4% increase
+> Le résultat est inférieur à 1 : c'est une baisse.
 - A 2% decrease
+> L'écart est 20 % de 20 %, soit 4 %, pas 2 %.
 = 1.20 × 0.80 = 0.96, which is a decrease of 4%.
 ? What is the remainder when 7^4 is divided by 5?
 + 1
+> 7 a pour reste 2 ; 2^4 = 16 a pour reste 1.
 - 2
+> 2 est le reste de 7^1.
 - 3
+> 3 est le reste de 7^3.
 - 4
+> 4 est le reste de 7^2.
 = 7 leaves remainder 2, and 2^4 = 16 leaves remainder 1.
 ? Quantity A is the number of positive divisors of 36. Quantity B is 8. Which statement is correct?
 + Quantity A is greater
+> 36 = 2² × 3², soit 3 × 3 = 9 diviseurs, plus que 8.
 - Quantity B is greater
+> 9 est supérieur à 8.
 - The two quantities are equal
+> On oublie souvent 6, compté une seule fois, ou 36 lui-même.
 - The relationship cannot be determined
+> Les deux quantités se calculent exactement.
 = 36 = 2² × 3², so it has (2+1)(2+1) = 9 divisors.
 ? The ratio of cats to dogs in a shelter is 3 to 5. If there are 40 animals, all cats or dogs, how many are dogs?
 + 25
+> 8 parts valent 40, donc 5 par part ; les chiens : 5 × 5 = 25.
 - 15
+> 15 est le nombre de chats.
 - 24
+> 24 vient de 3/5 de 40, une fraction mal posée.
 - 20
+> 20 supposerait un rapport 1 pour 1.
 = There are 8 parts of 5 animals each; dogs account for 5 parts, or 25.
 ? If n is an odd integer, which of the following must be even?
 + n² + n
+> n(n+1) est le produit de deux entiers qui se suivent : l'un est pair.
 - n² + 2
+> Impair + 2 reste impair.
 - 3n
+> Impair × impair reste impair.
 - n² − 2
+> Impair − 2 reste impair.
 = n² + n = n(n+1), the product of two consecutive integers, which is always even. The others are odd.
 ? What is 2^10 + 2^10 equal to?
 + 2^11
+> 2 × 2^10 = 2^11.
 - 2^20
+> 2^20 serait le produit, pas la somme.
 - 4^10
+> 4^10 = 2^20, même erreur.
 - 4^20
+> 4^20 = 2^40, bien trop grand.
 = Adding two equal terms doubles the value: 2 × 2^10 = 2^11.
+? If 5 machines make 5 parts in 5 minutes, how long do 100 machines need to make 100 parts?
++ 5 minutes
+> Chaque machine fait une pièce en 5 minutes : 100 machines font 100 pièces dans le même temps.
+- 100 minutes
+> C'est l'intuition trompeuse, qui oublie que les machines travaillent ensemble.
+- 20 minutes
+> 100 / 5 donne le nombre de lots, pas une durée.
+- 1 minute
+> Une machine a toujours besoin de 5 minutes par pièce.
+= Each machine makes one part in 5 minutes, so 100 machines make 100 parts in the same 5 minutes.
 ## 1
 * Factor before you expand: a² − b² = (a − b)(a + b).
 * Inequalities flip when multiplied or divided by a negative number.
 * In quantitative comparison, test positive, negative, zero and fractional values.
 ? If 3x − 7 = 11, what is the value of 2x + 1?
 + 13
+> 3x = 18, x = 6, donc 2x + 1 = 13.
 - 12
+> 12 est 2x, sans le + 1.
 - 6
+> 6 est la valeur de x.
 - 19
+> 19 est 3x + 1.
 = 3x = 18, so x = 6 and 2x + 1 = 13.
 ? If x² − y² = 48 and x − y = 6, what is x + y?
 + 8
+> (x − y)(x + y) = 48, donc x + y = 48 / 6 = 8.
 - 42
+> 42 vient d'une soustraction.
 - 6
+> 6 est x − y.
 - 54
+> 54 vient d'une addition.
 = (x − y)(x + y) = 48, so x + y = 48 / 6 = 8.
 ? If −2x > 10, which statement is true?
 + x < −5
+> Diviser par −2 inverse l'inégalité : x < −5.
 - x > −5
+> Le sens n'a pas été inversé.
 - x < 5
+> Le signe de 5 a été perdu.
 - x > 5
+> Signe perdu et sens non inversé.
 = Dividing by a negative number reverses the inequality.
 ? x is a non-zero real number. Quantity A is x². Quantity B is x³. Which statement is correct?
 + The relationship cannot be determined
+> Le résultat dépend de x : 2 donne B, −1 donne A, 1 donne l'égalité.
 - Quantity A is greater
+> Faux pour x = 2.
 - Quantity B is greater
+> Faux pour x = −1.
 - The two quantities are equal
+> Vrai seulement pour x = 1.
 = For x = 2, B is greater; for x = −1, A is greater; for x = 1, they are equal.
 ? Two trains start 300 km apart and travel towards each other at 70 km/h and 80 km/h. After how long do they meet?
 + 2 hours
+> Ils se rapprochent à 150 km/h : 300 / 150 = 2 h.
 - 1.5 hours
+> En 1,5 h, ils parcourent 225 km.
 - 2.5 hours
+> En 2,5 h, 375 km : ils se sont déjà croisés.
 - 3 hours
+> En 3 h, 450 km.
 = The closing speed is 150 km/h, and 300 / 150 = 2.
 ? What are the solutions of x² − 5x + 6 = 0?
 + 2 and 3
+> 2 + 3 = 5 et 2 × 3 = 6.
 - −2 and −3
+> La somme serait −5 : signes inversés.
 - 1 and 6
+> 1 + 6 = 7, pas 5.
 - −1 and 6
+> Le produit serait −6.
 = The two numbers have a sum of 5 and a product of 6.
 ? A line passes through (1, 2) and (3, 8). What is its slope?
 + 3
+> (8 − 2) / (3 − 1) = 3.
 - 2
+> 2 est l'écart des x.
 - 1/3
+> 1/3 inverse la fraction.
 - 6
+> 6 est l'écart des y.
 = Slope = (8 − 2) / (3 − 1) = 3.
+? If f(x) = 2x² − 3x, what is f(−2)?
++ 14
+> 2 × 4 − 3 × (−2) = 8 + 6 = 14.
+- 2
+> Ici, −3 × (−2) a été compté −6 au lieu de +6.
+- −14
+> Les deux signes ont été inversés.
+- 22
+> Le carré (−4)² = 16 a été mal appliqué : 16 + 6.
+= 2 × 4 − 3 × (−2) = 8 + 6 = 14.
 ## 2
 * Triangles: angles total 180°, area = base × height / 2. Special: 45-45-90 (1 : 1 : √2), 30-60-90 (1 : √3 : 2).
 * Circle: circumference 2πr, area πr². Polygon interior angles: (n − 2) × 180°.
 * Figures are not necessarily drawn to scale.
 ? A right triangle has legs of length 5 and 12. What is the length of the hypotenuse?
 + 13
+> √(25 + 144) = √169 = 13.
 - 17
+> 17 est la somme des côtés.
 - 15
+> 15 viendrait du triangle 9-12-15.
 - 11
+> L'hypoténuse est plus longue que 12.
 = 25 + 144 = 169 = 13². This is a common Pythagorean triple.
 ? The radius of a circle is doubled. By what factor does its area increase?
 + 4
+> L'aire dépend du carré du rayon : 2² = 4.
 - 2
+> 2 est le facteur du périmètre.
 - 8
+> 8 est le facteur d'un volume.
 - π
+> π est dans les deux aires et se simplifie.
 = Area depends on the square of the radius: 2² = 4.
 ? What is the sum of the interior angles of a hexagon?
 + 720°
+> (6 − 2) × 180° = 720°.
 - 540°
+> 540° est le pentagone.
 - 360°
+> 360° est la somme des angles extérieurs.
 - 900°
+> 900° est l'heptagone.
 = (6 − 2) × 180° = 720°.
 ? A square has a diagonal of length 10. What is its area?
 + 50
+> Aire = d² / 2 = 50.
 - 100
+> 100 est d², sans diviser par 2.
 - 25
+> 25 divise par 4.
 - 40
+> 40 est 4 × 10, sans rapport avec l'aire.
 = Area = d² / 2 = 100 / 2 = 50.
 ? A rectangular box measures 2 by 3 by 6. What is the length of its longest diagonal?
 + 7
+> √(4 + 9 + 36) = 7.
 - 11
+> 11 est la somme des côtés.
 - 6
+> 6 est le plus grand côté ; la diagonale est plus longue.
 - 9
+> 9 n'est pas √49.
 = √(4 + 9 + 36) = √49 = 7.
 ? Two sides of a triangle measure 4 and 9. Which could be the third side?
 + 8
+> Le troisième côté est strictement entre 9 − 4 = 5 et 9 + 4 = 13.
 - 5
+> 5 donne un triangle aplati.
 - 13
+> 13 aussi.
 - 4
+> 4 + 4 est inférieur à 9.
 = The third side must be greater than 5 and less than 13.
+? A circle is inscribed in a square of side 6. What is the area of the circle?
++ 9π
+> Le diamètre vaut le côté, 6, donc le rayon 3 et l'aire 9π.
+- 36π
+> 6 a été pris comme rayon.
+- 6π
+> C'est le périmètre du cercle.
+- 12π
+> Aucun rayon de cette figure ne donne cette aire.
+= The diameter equals the side, so the radius is 3 and the area π × 3² = 9π.
 ## 3
 * Mean = sum / count. The median is the middle value; outliers move the mean more than the median.
 * Permutations: n! / (n − k)!. Combinations: n! / (k!(n − k)!).
@@ -131,33 +237,53 @@
 * Normal distribution: about 68% within 1 standard deviation, 95% within 2.
 ? The average of five numbers is 12. When a sixth number is added, the average becomes 14. What is the sixth number?
 + 24
+> 6 × 14 − 5 × 12 = 84 − 60 = 24.
 - 14
+> 14 garderait une moyenne sous 14.
 - 16
+> 16 ajoute seulement l'écart de 2.
 - 26
+> 26 donnerait une somme de 86.
 = The sum goes from 60 to 84, so the sixth number is 24.
 ? In how many ways can a committee of 3 be chosen from 8 people?
 + 56
+> 8 × 7 × 6 / 6 = 56, car l'ordre ne compte pas.
 - 336
+> 336 compte chaque comité six fois.
 - 24
+> 24 est 8 × 3.
 - 512
+> 512 est 8³, avec répétition.
 = 8! / (3! × 5!) = 336 / 6 = 56. The order does not matter.
 ? Two fair dice are rolled. What is the probability that the sum is 7?
 + 1/6
+> 6 couples sur 36 donnent 7 : 1/6.
 - 1/12
+> 1/12 ne compte que la moitié des couples.
 - 7/36
+> 7/36 confond la somme et le nombre de cas.
 - 1/9
+> 1/9 est la probabilité d'obtenir 5 ou 9.
 = There are 6 favourable pairs out of 36.
 ? What is the median of 3, 9, 4, 15, 4, 10?
 + 6.5
+> Une fois trié : 3, 4, 4, 9, 10, 15. La médiane est (4 + 9) / 2 = 6,5.
 - 4
+> 4 est le mode.
 - 7.5
+> 7,5 est la moyenne.
 - 9
+> 9 n'est qu'une des deux valeurs centrales.
 = Sorted: 3, 4, 4, 9, 10, 15. The median is the average of 4 and 9. The mean is 7.5.
 ? Scores are normally distributed with a mean of 70 and a standard deviation of 5. About what percentage lies between 65 and 75?
 + 68%
+> 65 à 75 est à un écart type de part et d'autre : environ 68 %.
 - 50%
+> 50 % est la part au-dessus de la moyenne.
 - 95%
+> 95 % correspond à deux écarts types.
 - 34%
+> 34 % ne couvre qu'un seul côté.
 = The interval is one standard deviation on each side of the mean.
 ? The table shows sales. What was the percentage increase from March to April?
 | Month      Units sold
@@ -165,16 +291,34 @@
 | March          200
 | April          260
 + 30%
+> (260 − 200) / 200 = 30 %.
 - 60%
+> 60 est l'écart en unités.
 - 23%
+> 23 % divise par avril au lieu de mars.
 - 40%
+> 40 % ne correspond pas à l'écart de 60 sur 200.
 = The increase is 60 on a base of 200, or 30%.
 ? A bag holds 4 red and 6 blue balls. Two are drawn without replacement. What is the probability that both are red?
 + 2/15
+> 4/10 × 3/9 = 2/15.
 - 4/25
+> 4/25 suppose que la première boule est remise.
 - 2/5
+> 2/5 ne compte que le premier tirage.
 - 1/5
+> 1/5 n'est pas le produit des deux tirages.
 = 4/10 × 3/9 = 12/90 = 2/15.
+? In a class, 18 students study Spanish, 15 study German and 7 study both. How many study at least one of the two languages?
++ 26
+> 18 + 15 − 7 = 26 : on retire ceux qui sont comptés deux fois.
+- 33
+> Les 7 élèves communs sont comptés deux fois.
+- 40
+> Les 7 élèves ont été ajoutés au lieu d'être retirés.
+- 19
+> 11 + 8 compte seulement ceux qui étudient une seule langue.
+= 18 + 15 − 7 = 26. Students taking both must be counted once.
 ~ remainder :: reste (d'une division)
 ~ integer :: entier
 ~ odd / even :: impair / pair
