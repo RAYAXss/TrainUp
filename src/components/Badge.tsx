@@ -1,4 +1,4 @@
-import { THEME_ICONS, type Cert, type Exam, type Txt } from "../catalog.ts";
+import { THEME_ICONS, type Cert, type Txt } from "../catalog.ts";
 import { awardById, premiumId, themeOf, type Feat } from "../lib/awards.ts";
 import { PASS, bestScore, useStore, useT } from "../lib/store.ts";
 import { Head } from "./Cat.tsx";
@@ -49,10 +49,8 @@ export function FeatBadge({ feat }: { feat: Feat }) {
   return <Medal icon={feat.icon} rate={feat.value(s) / feat.goal} earned={feat.id in s.awards} className="feat" />;
 }
 
-/** Le grand badge d'un examen, avec Ginger au centre */
-export function PremiumBadge({ cert, exam, earned }: { cert: Cert; exam: Exam; earned: boolean }) {
-  const label = exam.name || cert.short;
-  const size = Math.min(27, 225 / label.length);
+/** Le grand badge d'un examen, avec Ginger au centre. Le nom complet s'écrit à côté : dans le ruban, il serait illisible. */
+export function PremiumBadge({ cert, earned }: { cert: Cert; earned: boolean }) {
   return (
     <svg className={`premium track-${cert.track}${earned ? " earned" : ""}`} viewBox="0 0 200 226" aria-hidden="true" strokeLinejoin="round">
       <path d="M58 150 36 214l24-7 15 17 20-60ZM142 150l22 64-24-7-15 17-20-60Z" className="premium-tail" />
@@ -63,7 +61,7 @@ export function PremiumBadge({ cert, exam, earned }: { cert: Cert; exam: Exam; e
       <g transform="translate(29 38) scale(.59)"><Head pose={earned ? "wave" : "cool"} /></g>
       <path d="M10 134 0 172l24-5ZM190 134l10 38-24-5Z" className="premium-fold" />
       <path d="M12 130q88 22 176 0l-7 38q-81 20-162 0Z" className="premium-banner" />
-      <text x="100" y="164" textAnchor="middle" fontSize={size}>{label}</text>
+      <text x="100" y="166" textAnchor="middle" fontSize={30}>{cert.short}</text>
       <path d="M100 176l3.5 7.2 7.9 1.1-5.7 5.6 1.3 7.9-7-3.7-7 3.7 1.3-7.9-5.7-5.6 7.9-1.1ZM76 175l2.6 5.3 5.9.900-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.9ZM124 175l2.6 5.3 5.9.900-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.9Z" className="premium-stars" />
     </svg>
   );
@@ -78,7 +76,7 @@ export function useAward(id: string): { art: React.ReactNode; name: string; deta
   if (a.kind === "feat") return { art: <FeatBadge feat={a.feat} />, name: tr(a.feat.name), detail: tr(a.feat.how), premium: false };
   if (a.kind === "theme") return { art: <ThemeBadge cert={a.cert} d={a.d} />, name: tr(a.cert.domains[a.d].name), detail: a.cert.name, premium: false };
   return {
-    art: <PremiumBadge cert={a.cert} exam={a.exam} earned />, premium: true, name: a.exam.name ? `${a.cert.name} ${a.exam.name}` : a.cert.name,
+    art: <PremiumBadge cert={a.cert} earned />, premium: true, name: a.exam.name ? `${a.cert.name} ${a.exam.name}` : a.cert.name,
     detail: t("Tous les thèmes maîtrisés et deux examens blancs à 80 % : vous êtes prêt à passer l'examen.", "Every theme mastered and two mock exams at 80%: you are ready to sit the exam."),
   };
 }

@@ -79,7 +79,8 @@ export function Shell({ children }: { children: ReactNode }) {
           </ul>
         </footer>
       </div>
-      {nav("tabbar", tabs.slice(0, 4))}
+      {/* « Certifs » : le mot entier déborde quand le texte du téléphone est agrandi */}
+      {nav("tabbar", tabs.slice(0, 4).map(([to, icon, name]) => [to, icon, to === "/certifications" ? t("Certifs", "Certs") : name]))}
       <Celebrate />
     </div>
   );

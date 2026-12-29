@@ -137,13 +137,6 @@ function Dashboard() {
         {failed && <p role="alert">{t("Les questions n'ont pas pu être chargées. Vérifiez votre connexion, puis réessayez.", "Questions could not be loaded. Check your connection, then try again.")}</p>}
       </Stage>
 
-      <div className="columns">
-        <div className="panel"><GoalSheet /></div>
-        <QuestionOfTheDay certs={mine} />
-      </div>
-
-      {main && <NextBadge cert={main} />}
-
       <section>
         <div className="row between">
           <h2>{t("Mes certifications", "My certifications")}</h2>
@@ -153,6 +146,13 @@ function Dashboard() {
           ? <ul className="cert-list">{mine.map((c) => <CertRow key={c.id} cert={c} />)}</ul>
           : <p className="muted">{t("Vous ne suivez aucune certification pour l'instant.", "You are not following any certification yet.")}</p>}
       </section>
+
+      {main && <NextBadge cert={main} />}
+
+      <div className="columns">
+        <div className="panel"><GoalSheet /></div>
+        <QuestionOfTheDay certs={mine} />
+      </div>
     </main>
   );
 }
