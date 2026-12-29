@@ -255,4 +255,11 @@ export const THEME_ICONS: Record<string, IconName[]> = {
   gre: ["percent", "function", "shape", "chart"],
 };
 
+/** Pictogramme du sceau de chaque certification : à cette taille, un sigle serait illisible */
+export const CERT_ICONS: Record<string, IconName> = {
+  iso27001: "doc", secplus: "shield", cissp: "lock", cism: "flag", cisa: "search", ceh: "bug", oscp: "terminal",
+  ccna: "route", netplus: "network", ccnp: "globe", aws: "layers", az900: "cloud", lpic1: "server", rhcsa: "box",
+  toeic: "chat", delf: "pen", gre: "percent",
+};
+
 export const certById = (id?: string) => CERTS.find((c) => c.id === id);

@@ -81,8 +81,8 @@ export function Catalog() {
         </div>
       )}
       <p className="muted legend">{t(
-        "Chaque barre représente le programme de l'examen : un segment par domaine, large comme son poids. Elle se remplit avec les questions que vous maîtrisez. Le sceau se colore quand vous réussissez un examen blanc, et devient doré avec le badge premium.",
-        "Each bar shows the exam outline: one segment per domain, as wide as its weight. It fills with the questions you have mastered. The seal lights up when you pass a mock exam, and turns gold with the premium badge.")}</p>
+        "Chaque barre représente le programme de l'examen : un segment par domaine, large comme son poids. Elle se remplit avec les questions que vous maîtrisez. Le sceau est cerclé d'or quand vous réussissez un examen blanc, et tout en or avec le badge premium.",
+        "Each bar shows the exam outline: one segment per domain, as wide as its weight. It fills with the questions you have mastered. The seal gets a gold ring when you pass a mock exam, and turns all gold with the premium badge.")}</p>
     </main>
   );
 }
