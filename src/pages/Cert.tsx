@@ -4,7 +4,7 @@ import { LEVELS, certById, type Cert, type Exam } from "../catalog.ts";
 import { Badge, PremiumBadge, ThemeBadge } from "../components/Badge.tsx";
 import { Cat } from "../components/Cat.tsx";
 import { Icon } from "../components/Icon.tsx";
-import { nextTheme } from "../components/NextBadge.tsx";
+import { ThemeList, nextTheme } from "../components/NextBadge.tsx";
 import { ScoreChart } from "../components/ScoreChart.tsx";
 import { ContentLang, Rich, pct, useTitle } from "../components/ui.tsx";
 import { PREMIUM_DAYS, PREMIUM_SCORE, examDomains, pathOf } from "../lib/awards.ts";
@@ -121,6 +121,12 @@ function Train({ cert, exam, bank }: { cert: Cert; exam: Exam; bank: Bank }) {
     startSession(cert, exam, bank, mode, list);
     go("/test");
   };
+  const startMock = () => start("exam", mockQuestions(exam, bank));
+  // Une seule action principale : le thème suivant, puis l'examen blanc
+  const examFirst = !next;
+  const stepHead = (num: number, done: boolean, title: string, count: string) => (
+    <div className="step-head"><span className={done ? "bubble good" : "bubble"} aria-hidden="true">{done ? "✓" : num}</span><h2>{title}</h2><span className={done ? "earned-text" : "muted"}>{count}</span></div>
+  );
   const advice = p.premium ? t("Vous êtes prêt. Gardez le rythme jusqu'au jour J avec un examen blanc de temps en temps.", "You are ready. Keep in shape until the big day with a mock exam now and then.")
     : !Object.keys(last).length ? t("On commence par 10 questions pour voir où vous en êtes.", "Let's start with 10 questions to see where you stand.")
       : next ? t(`Prochain badge : ${cert.domains[next.d].name.fr}, encore ${next.need - next.done} à maîtriser.`, `Next badge: ${cert.domains[next.d].name.en}, ${next.need - next.done} more to master.`)
@@ -129,7 +135,7 @@ function Train({ cert, exam, bank }: { cert: Cert; exam: Exam; bank: Bank }) {
   return (
     <div className="stack">
       <section className="path-card">
-        <PremiumBadge cert={cert} exam={exam} earned={p.premium} />
+        <PremiumBadge cert={cert} earned={p.premium} />
         <div>
           <h2>{p.premium ? t("Prêt pour l'examen", "Ready for the exam") : t(`${p.progress} % du parcours`, `${p.progress}% of the way`)}</h2>
           <div className="meter" role="img" aria-label={t(`${p.progress} % du parcours vers le badge premium`, `${p.progress}% of the way to the premium badge`)}><span style={{ width: `${p.progress}%` }} /></div>
@@ -137,40 +143,29 @@ function Train({ cert, exam, bank }: { cert: Cert; exam: Exam; bank: Bank }) {
         </div>
         {active?.cert === cert.id
           ? <Link className="btn sun-btn big" to="/test">{t("Reprendre le test en cours", "Resume current test")}</Link>
+          : examFirst ? <button className="btn sun-btn big" onClick={startMock}>{t("Commencer un examen blanc", "Start a mock exam")}</button>
           : <button className="btn sun-btn big" onClick={() => start("practice", dailyQuestions(cert, bank, SESSION, exam))}>{t(`S'entraîner, ${SESSION} questions`, `Practise ${SESSION} questions`)}</button>}
       </section>
 
-      <section>
-        <h2>{t("Un badge par thème", "A badge for each theme")}</h2>
-        <p className="muted">{t("Touchez un thème pour vous entraîner. Son badge s'obtient avec 80 % de questions maîtrisées.", "Tap a theme to practise it. Master 80% of its questions to earn the badge.")}</p>
-        <ul className="themes">
-          {p.themes.map((x) => (
-            <li key={x.d}>
-              <button onClick={() => start("practice", shuffle(pool.filter((q) => q.d === x.d)))}
-                aria-label={t(`S'entraîner : ${cert.domains[x.d].name.fr}, ${x.done} questions maîtrisées sur ${x.total}`, `Practise: ${cert.domains[x.d].name.en}, ${x.done} of ${x.total} questions mastered`)}>
-                <ThemeBadge cert={cert} d={x.d} />
-                <span className="theme-text">
-                  <b>{t(cert.domains[x.d].name)}</b>
-                  <span className="muted">{x.earned ? t("Badge obtenu", "Badge earned") : t(`${x.done} sur ${x.need} pour le badge`, `${x.done} of ${x.need} for the badge`)}
-                    {cert.officialWeights && t(`, ${Math.round((exam.weights[x.d] / sum) * 100)} % de l'examen`, `, ${Math.round((exam.weights[x.d] / sum) * 100)}% of the exam`)}</span>
-                </span>
-                <Icon name="next" />
-              </button>
-            </li>
-          ))}
-        </ul>
+      <section className="step">
+        {stepHead(1, p.premium || p.earned === p.themes.length, t("Gagner les badges de thème", "Earn the theme badges"), t(`${p.earned} sur ${p.themes.length}`, `${p.earned} of ${p.themes.length}`))}
+        <p className="muted">{t("Touchez un thème pour vous entraîner. Le badge s'obtient avec 80 % de questions maîtrisées.", "Tap a theme to practise it. Master 80% of its questions to earn the badge.")}</p>
+        <ThemeList cert={cert} domains={ds} weight={cert.officialWeights ? (d) => Math.round((exam.weights[d] / sum) * 100) : undefined} />
       </section>
 
-      <section className="launch">
-        <div>
-          <h2>{t("Examen blanc", "Mock exam")}</h2>
-          <p>{t(`${n} questions en ${minutes} minutes, réparties comme au programme. Le score et toutes les justifications arrivent à la fin.`, `${n} questions in ${minutes} minutes, spread like the outline. Your score and every explanation come at the end.`)}</p>
-        </div>
-        <button className="btn primary big" onClick={() => start("exam", mockQuestions(exam, bank))}>{t("Commencer l'examen blanc", "Start mock exam")}</button>
+      <section className="step">
+        {stepHead(2, p.premium || p.days >= PREMIUM_DAYS, t("Réussir deux examens blancs", "Pass two mock exams"), t(`${p.days} sur ${PREMIUM_DAYS}`, `${p.days} of ${PREMIUM_DAYS}`))}
+        <p className="muted">{t(`${n} questions en ${minutes} minutes, comme le jour J. Il faut ${PREMIUM_SCORE} %, sur deux jours différents.`, `${n} questions in ${minutes} minutes, like the real day. You need ${PREMIUM_SCORE}%, on two different days.`)}</p>
+        <button className={examFirst ? "btn primary big" : "btn big"} onClick={startMock}>{t("Commencer un examen blanc", "Start a mock exam")}</button>
+      </section>
+
+      <section className="step">
+        {stepHead(3, p.premium, t("Décrocher le badge premium", "Get the premium badge"), p.premium ? t("Obtenu", "Earned") : t("À venir", "To come"))}
+        <p className="muted">{t("Il arrive tout seul quand les deux premières étapes sont terminées. Il veut dire : vous êtes prêt.", "It arrives by itself once the first two steps are done. It means: you are ready.")}</p>
       </section>
 
       <section>
-        <h2>{t("Séries libres", "Free sets")}</h2>
+        <h2>{t("Autres entraînements", "Other practice")}</h2>
         {cert.content === "both" && <p><ContentLang /></p>}
         <div className="row sets">
           {wrong.length > 0 && <button className="btn" onClick={() => start("practice", shuffle(wrong))}>{t(`Mes erreurs (${wrong.length})`, `My mistakes (${wrong.length})`)}</button>}
@@ -208,13 +203,13 @@ function Stats({ cert, exam }: { cert: Cert; exam: Exam }) {
   return (
     <div className="stack">
       <section className="panel ready">
-        <PremiumBadge cert={cert} exam={exam} earned={p.premium} />
+        <PremiumBadge cert={cert} earned={p.premium} />
         <div>
           <h2>{p.premium ? t("Badge premium obtenu", "Premium badge earned") : t(`${p.progress} % vers le badge premium`, `${p.progress}% to the premium badge`)}</h2>
           <div className="meter" aria-hidden="true"><span style={{ width: `${p.progress}%` }} /></div>
           <ul className="checklist">
-            {step(p.earned === p.themes.length, t(`Badges de thème : ${p.earned} sur ${p.themes.length}`, `Theme badges: ${p.earned} of ${p.themes.length}`))}
-            {step(p.days >= PREMIUM_DAYS, t(`Examens blancs à ${PREMIUM_SCORE} %, jours différents : ${p.days} sur ${PREMIUM_DAYS}`, `Mock exams at ${PREMIUM_SCORE}%, different days: ${p.days} of ${PREMIUM_DAYS}`))}
+            {step(p.premium || p.earned === p.themes.length, t(`Badges de thème : ${p.earned} sur ${p.themes.length}`, `Theme badges: ${p.earned} of ${p.themes.length}`))}
+            {step(p.premium || p.days >= PREMIUM_DAYS, t(`Examens blancs à ${PREMIUM_SCORE} %, jours différents : ${p.days} sur ${PREMIUM_DAYS}`, `Mock exams at ${PREMIUM_SCORE}%, different days: ${p.days} of ${PREMIUM_DAYS}`))}
           </ul>
         </div>
       </section>
@@ -249,7 +244,8 @@ function Stats({ cert, exam }: { cert: Cert; exam: Exam }) {
                 <div>
                   <p><b>{t(cert.domains[x.d].name)}</b><span>{x.done} / {x.total}</span></p>
                   <div className="meter" aria-hidden="true"><span style={{ width: `${pct(x.done, x.total)}%` }} /></div>
-                  <p className="muted">{a ? t(`${pct(b, a)} % de réponses justes sur ${a}`, `${pct(b, a)}% correct out of ${a}`) : t("Pas encore travaillé", "Not practised yet")}</p>
+                  {/* Les réponses d'une ancienne version comptent dans la maîtrise, sans détail */}
+                  {(a > 0 || !x.done) && <p className="muted">{a ? t(`${pct(b, a)} % de réponses justes sur ${a}`, `${pct(b, a)}% correct out of ${a}`) : t("Pas encore travaillé", "Not practised yet")}</p>}
                 </div>
               </li>
             );

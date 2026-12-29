@@ -71,3 +71,7 @@ Ginger est un composant SVG, `src/components/Cat.tsx`, avec huit poses. Les icô
 ## Données
 
 Les progrès restent dans le navigateur (`localStorage`) et s'exportent depuis les réglages. Les questions sont originales. TrainUp n'est affilié à aucun organisme de certification.
+
+## Avant de publier
+
+Vérifiez les pages dans Safari ou un autre navigateur WebKit, pas seulement dans Chrome : un SVG sans largeur y prend toute la place disponible. Tout nouvel emplacement de badge doit donc fixer sa largeur dans `src/styles.css`.
