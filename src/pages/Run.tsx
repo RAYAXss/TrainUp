@@ -3,8 +3,11 @@ import { Link, useNavigate } from "react-router";
 import { certById, type Cert } from "../catalog.ts";
 import { Blueprint, ContentLang, Explanation, Options, Stem, pct, useTitle } from "../components/ui.tsx";
 import { Cat, type Pose } from "../components/Cat.tsx";
+import { useAward } from "../components/Badge.tsx";
+import { Celebrate } from "../components/Celebrate.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { Stage } from "../components/Stage.tsx";
+import { PREMIUM_DAYS, PREMIUM_SCORE, pathOf } from "../lib/awards.ts";
 import { useBank } from "../lib/bank.ts";
 import type { Bank, Question } from "../lib/parse.ts";
 import { finishSession, record, shuffle, startSession } from "../lib/session.ts";
@@ -71,6 +74,8 @@ function Player({ s, cert, bank, byId }: Props) {
   const lastOne = s.index === s.items.length - 1;
   const [asking, setAsking] = useState(false);
   const [sheet, setSheet] = useState(false);
+  /** Badges gagnés sur la question affichée */
+  const [won, setWon] = useState<{ id: string; ids: string[] }>({ id: "", ids: [] });
   const dialog = useRef<HTMLDialogElement>(null);
   const sheetDialog = useRef<HTMLDialogElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
@@ -88,9 +93,14 @@ function Player({ s, cert, bank, byId }: Props) {
     if (reveal) return;
     edit({ answer: a });
     if (exam) return;
-    record(cert.id, [[q.id, a === 0, q.d]]);
+    const before = getState().fresh.length;
+    record(cert.id, [{ id: q.id, ok: a === 0, d: q.d }]);
+    setWon({ id: q.id, ids: getState().fresh.slice(before) });
     // Amène l'explication à l'écran, sans masquer la réponse choisie
-    requestAnimationFrame(() => feedback.current?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+    requestAnimationFrame(() => {
+      const hidden = (feedback.current?.getBoundingClientRect().top ?? 0) - innerHeight * 0.45;
+      if (hidden > 0) scrollBy({ top: hidden, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
   };
   const finish = () => { const cur = getState().session; if (cur) finishSession(cur, bank); scrollTo(0, 0); };
   const askFinish = () => { setSheet(false); if (exam || unanswered) setAsking(true); else finish(); };
@@ -154,9 +164,11 @@ function Player({ s, cert, bank, byId }: Props) {
               <Cat pose={item.answer === 0 ? "cheer" : "oops"} />
               <div>
                 <p className={item.answer === 0 ? "verdict ok" : "verdict ko"}>{item.answer === 0 ? t("Bonne réponse", "Correct") : t("Mauvaise réponse", "Incorrect")}</p>
+                <p className="ginger-says">{gingerSays(s, item.answer === 0, t)}</p>
+                {won.id === q.id && won.ids.map((id) => <Unlocked key={id} id={id} />)}
                 {goalJustReached && <p className="reached"><Icon name="flame" fill />{t(`Objectif du jour atteint, ${streak(store)} jour${streak(store) > 1 ? "s" : ""} de suite`, `Daily goal reached, ${streak(store)} day${streak(store) > 1 ? "s" : ""} in a row`)}</p>}
               </div>
-              <Explanation q={q} order={item.order} />
+              <Explanation key={q.id} q={q} order={item.order} answer={item.answer} points={bank.sheets[q.d]?.flatMap((x) => x.points)} />
             </div>}
           </div>
         </main>
@@ -200,6 +212,23 @@ function Player({ s, cert, bank, byId }: Props) {
   );
 }
 
+/** Un mot de Ginger, stable pour une question donnée */
+function gingerSays(s: Session, ok: boolean, t: ReturnType<typeof useT>): string {
+  let row = 0;
+  for (let i = s.index; i >= 0 && s.items[i].answer === 0; i--) row++;
+  if (row >= 3) return t(`${row} d'affilée ! Je garde mes lunettes, vous brillez.`, `${row} in a row! Keeping my shades on, you're shining.`);
+  const lines = ok
+    ? [t("Bien vu. Lisez quand même pourquoi les autres sont fausses.", "Nice. Still, check why the others are wrong."), t("Pile dessus.", "Spot on."), t("Ça, c'est acquis. On continue ?", "That one is in the bag. Shall we go on?")]
+    : [t("Pas grave, c'est ici qu'on apprend. Regardez la différence.", "No worries, this is where you learn. Look at the difference."), t("Un piège classique. Voici comment l'éviter.", "A classic trap. Here is how to avoid it."), t("On la reverra ensemble plus tard.", "We'll come back to this one later.")];
+  return lines[s.index % lines.length];
+}
+
+function Unlocked({ id }: { id: string }) {
+  const t = useT();
+  const a = useAward(id);
+  return a && <p className="unlocked">{a.art}<span>{t("Badge gagné :", "Badge earned:")} <b>{a.name}</b></span></p>;
+}
+
 function Results({ s, cert, bank, byId }: Props) {
   const t = useT();
   const go = useNavigate();
@@ -219,9 +248,10 @@ function Results({ s, cert, bank, byId }: Props) {
   const minutes = Math.max(1, Math.round((s.finished! - s.start) / 60_000));
   const weakest = [...present].sort((a, b) => a.ok / a.n - b.ok / b.n)[0];
   const pass = score >= PASS;
-  const pose: Pose = !items.length ? "read" : pass ? "cheer" : score >= 50 ? "cool" : "oops";
+  const path = pathOf(useStore(), cert, exam);
+  const pose: Pose = !items.length ? "read" : all && score >= PREMIUM_SCORE ? "grad" : pass ? "cheer" : score >= 50 ? "think" : "oops";
   const title = !items.length ? t("Aucune réponse donnée", "No answers given")
-    : pass ? (all ? t("Examen blanc réussi, le badge est à vous", "Mock exam passed, the badge is yours") : t("Vous êtes au-dessus de l'objectif de 70 %", "You are above the 70% target"))
+    : pass ? (all ? t("Examen blanc réussi", "Mock exam passed") : t("Vous êtes au-dessus de l'objectif de 70 %", "You are above the 70% target"))
       : score >= 50 ? t("Vous y êtes presque, visez 70 %", "Almost there, aim for 70%") : t("On reprend les bases ensemble, objectif 70 %", "Let's go over the basics, aiming for 70%");
   const restart = (list: Question[]) => { startSession(cert, exam, bank, "practice", shuffle(list)); scrollTo(0, 0); };
 
@@ -233,9 +263,12 @@ function Results({ s, cert, bank, byId }: Props) {
         <h1>{title}</h1>
         <p>{t(`${ok} bonne${ok > 1 ? "s" : ""} réponse${ok > 1 ? "s" : ""} sur ${items.length}`, `${ok} correct out of ${items.length}`)}{all && t(`, en ${minutes} min`, `, in ${minutes} min`)}.
           {weakest && weakest.ok < weakest.n && <> {t("À retravailler en priorité :", "Work on this first:")} {t(cert.domains[weakest.d].name)}.</>}</p>
+        {all && !path.premium && <p>{score >= PREMIUM_SCORE
+          ? t(`Ce score compte pour le badge premium : ${path.days} jour${path.days > 1 ? "s" : ""} sur ${PREMIUM_DAYS}, ${path.earned} thème${path.earned > 1 ? "s" : ""} sur ${path.themes.length}.`, `This score counts towards the premium badge: ${path.days} of ${PREMIUM_DAYS} days, ${path.earned} of ${path.themes.length} themes.`)
+          : t(`À partir de ${PREMIUM_SCORE} %, l'examen blanc compte pour le badge premium.`, `From ${PREMIUM_SCORE}%, a mock exam counts towards the premium badge.`)}</p>}
         <div className="row">
           {wrong.length > 0 && <button className="btn sun-btn" onClick={() => restart(wrong.map((i) => byId.get(i.id)!))}>{t(`Refaire mes erreurs (${wrong.length})`, `Retry my mistakes (${wrong.length})`)}</button>}
-          <button className="btn ghost" onClick={() => { setState({ session: null }); go(`/c/${cert.id}`); }}>{t("Choisir un autre test", "Choose another test")}</button>
+          <button className="btn ghost" onClick={() => { setState({ session: null }); go(`/c/${cert.id}`); }}>{t("Revenir au parcours", "Back to my path")}</button>
         </div>
       </Stage>
 
@@ -272,12 +305,13 @@ function Results({ s, cert, bank, byId }: Props) {
                 <p className={i.answer === 0 ? "verdict ok" : "verdict ko"}>{n + 1}. {i.answer === 0 ? t("Bonne réponse", "Correct") : i.answer === null ? t("Sans réponse", "Unanswered") : t("Mauvaise réponse", "Incorrect")}</p>
                 <Stem q={q} cert={cert} reveal heading="h3" />
                 <Options q={q} order={i.order} answer={i.answer} reveal />
-                <Explanation q={q} order={i.order} />
+                <Explanation q={q} order={i.order} answer={i.answer} />
               </li>
             );
           })}
         </ol>
       </section>}
+      <Celebrate />
     </main>
   );
 }

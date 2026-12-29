@@ -106,7 +106,7 @@ function PrivacyFr() {
     <div className="scroll"><table>
       <thead><tr><th>Donnée</th><th>Pourquoi</th></tr></thead>
       <tbody>
-        <tr><td>Réponses, scores et test en cours</td><td>Afficher vos progrès et reprendre un test</td></tr>
+        <tr><td>Réponses, scores, badges et test en cours</td><td>Afficher vos progrès et reprendre un test</td></tr>
         <tr><td>Certifications suivies, objectif et activité par jour</td><td>Construire votre accueil et votre série</td></tr>
         <tr><td>Thème et langues</td><td>Garder vos préférences</td></tr>
         <tr><td>Fichiers du site</td><td>Ouvrir TrainUp plus vite, et hors connexion</td></tr>
@@ -136,7 +136,7 @@ function PrivacyEn() {
     <div className="scroll"><table>
       <thead><tr><th>Data</th><th>Why</th></tr></thead>
       <tbody>
-        <tr><td>Answers, scores and test in progress</td><td>Show your progress and resume a test</td></tr>
+        <tr><td>Answers, scores, badges and test in progress</td><td>Show your progress and resume a test</td></tr>
         <tr><td>Followed certifications, goal and daily activity</td><td>Build your home page and streak</td></tr>
         <tr><td>Theme and languages</td><td>Keep your preferences</td></tr>
         <tr><td>Site files</td><td>Open TrainUp faster, and offline</td></tr>

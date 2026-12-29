@@ -5,160 +5,296 @@
 * Organizations with service control policies set maximum permissions for accounts.
 ? An application on EC2 must read objects from an S3 bucket. What is the most secure way to grant access?
 + Attach an IAM role to the instance
+> Un rôle IAM donne des identifiants temporaires, renouvelés automatiquement.
 - Store access keys in the application code
+> Des clés dans le code finissent par fuiter.
 - Make the bucket public
+> Un bucket public expose les données à tous.
 - Put access keys in the user data script
+> Les données utilisateur sont lisibles depuis l'instance.
 = A role gives temporary, automatically rotated credentials. Stored keys can leak.
 ? A security team must block a single malicious IP address from reaching a subnet. What should be used?
 + A deny rule in the network ACL
+> Les ACL réseau acceptent des règles de refus, au niveau du sous-réseau.
 - A deny rule in the security group
+> Un groupe de sécurité ne contient que des autorisations.
 - An IAM policy
+> IAM contrôle les appels d'API, pas les paquets IP.
 - A route table entry to a NAT gateway
+> Une route vers une passerelle NAT ne filtre pas une source.
 = Security groups support only allow rules. Network ACLs can explicitly deny an address.
 ? Instances in a private subnet must download patches but must not be reachable from the Internet. What is required?
 + A NAT gateway in a public subnet
+> La passerelle NAT permet de sortir vers Internet sans pouvoir être contacté.
 - An Internet gateway attached to the private subnet
+> Avec une passerelle Internet, le sous-réseau deviendrait public.
 - An Elastic IP on each instance
+> Une Elastic IP rend l'instance joignable.
 - A VPC peering connection
+> L'appairage relie deux VPC, pas Internet.
 = The NAT gateway allows outbound connections started by the instances only. The private route table points to it.
 ? A database password must be rotated automatically every 30 days. Which service is designed for this?
 + AWS Secrets Manager
+> Secrets Manager gère la rotation, avec une intégration à RDS.
 - Amazon Inspector
+> Inspector cherche des vulnérabilités.
 - AWS Certificate Manager
+> ACM gère des certificats TLS.
 - AWS Artifact
+> Artifact fournit des rapports de conformité.
 = Secrets Manager has built-in rotation, including integration with RDS. ACM manages TLS certificates.
 ? Traffic from a VPC to S3 must not cross the public Internet, at no additional charge. What should be created?
 + A gateway VPC endpoint
+> Le point de terminaison de passerelle vers S3 est gratuit et reste dans le réseau AWS.
 - A NAT gateway
+> Une passerelle NAT est facturée.
 - A Site-to-Site VPN
+> Un VPN relie un site à AWS, moyennant un coût.
 - An Internet gateway
+> Une passerelle Internet passe par les adresses publiques de S3.
 = Gateway endpoints for S3 and DynamoDB are free and use route table entries. NAT gateways are charged.
 ? A company wants to prevent every account in an organisational unit from using certain Regions. What is the best tool?
 + A service control policy
+> Une SCP fixe le maximum de droits de tous les comptes de l'unité.
 - An IAM user policy in each account
+> Il faudrait répéter la règle partout, et un administrateur pourrait l'enlever.
 - A security group
+> Un groupe de sécurité filtre du trafic réseau.
 - AWS Trusted Advisor
+> Trusted Advisor conseille, sans rien interdire.
 = SCPs set the maximum permissions for all identities in member accounts, including their administrators.
 ? How should an S3 bucket serve private content only through CloudFront?
 + Use origin access control and restrict the bucket policy
+> OAC réserve la lecture du bucket à la distribution CloudFront.
 - Enable public read on the bucket
+> La lecture publique contourne CloudFront.
 - Enable S3 Transfer Acceleration
+> Transfer Acceleration accélère les envois.
 - Use a bucket name that is hard to guess
+> Un nom difficile à deviner n'est pas une protection.
 = Origin access control lets only the distribution read objects. Obscurity is not a control.
+? Developers must sign in to several AWS accounts with their company credentials. What is the recommended solution?
++ IAM Identity Center
+> Une seule connexion donne accès à plusieurs comptes, avec des droits temporaires.
+- One IAM user per person in every account
+> Il faudrait gérer des dizaines de comptes et de clés.
+- A shared root password
+> Le compte racine ne se partage jamais.
+- Public S3 buckets
+> Aucun rapport avec la connexion.
+= Identity Center federates the company directory and grants temporary permissions across accounts.
 ## 1
 * Multi-AZ gives high availability; read replicas give read scaling. Multi-Region gives disaster recovery and lower global latency.
 * Decouple with SQS (queue), SNS (publish/subscribe), EventBridge (event routing), Step Functions (workflow).
 * DR strategies by increasing cost and speed: backup and restore, pilot light, warm standby, active-active.
 ? A production RDS database must fail over automatically if an Availability Zone fails. What should be enabled?
 + Multi-AZ deployment
+> Multi-AZ garde une copie synchrone et bascule automatiquement.
 - A read replica in the same AZ
+> Dans la même AZ, le réplica tomberait en même temps.
 - Manual snapshots every hour
+> Un instantané se restaure à la main, avec perte de données.
 - A larger instance class
+> Une instance plus grande reste un point unique de panne.
 = Multi-AZ maintains a synchronous standby and switches the endpoint automatically. Read replicas are mainly for read scaling.
 ? Orders are lost when the processing servers are overloaded. Which change best solves the problem?
 + Place an SQS queue between the front end and the workers
+> La file SQS garde les commandes jusqu'à leur traitement.
 - Send orders by email
+> L'e-mail n'est pas un système de traitement fiable.
 - Add an Elastic IP to the workers
+> Une adresse fixe n'ajoute aucune capacité.
 - Store orders in instance store
+> L'instance store s'efface à l'arrêt de l'instance.
 = The queue keeps messages until workers process them, and Auto Scaling can follow queue length.
 ? One event must be delivered to several independent subscribers at the same time. Which service fits best?
 + Amazon SNS
+> SNS pousse un même message à tous les abonnés.
 - Amazon SQS standard queue with one consumer
+> Une file à un seul consommateur ne livre qu'à lui.
 - AWS Batch
+> Batch lance des traitements par lots.
 - Amazon EBS
+> EBS est un stockage de disque.
 = SNS pushes a message to many subscribers. It is often combined with one SQS queue per subscriber (fan-out).
 ? Which disaster recovery strategy runs a scaled-down but functional copy of the full environment in another Region?
 + Warm standby
+> Le « warm standby » est une copie complète, réduite, déjà en service.
 - Pilot light
+> Le « pilot light » ne garde allumés que les éléments essentiels.
 - Backup and restore
+> Sauvegarde et restauration partent de zéro.
 - Multi-site active-active
+> En actif-actif, les deux Régions servent à pleine capacité.
 = In pilot light only core elements such as the database are running. Warm standby can serve traffic immediately at reduced capacity.
 ? A web tier must keep running if one Availability Zone is lost. What is the right design?
 + An Auto Scaling group across several AZs behind a load balancer
+> Plusieurs AZ derrière un équilibreur : la perte d'une zone ne coupe pas le service.
 - One large instance with an Elastic IP
+> Une seule instance reste un point unique de panne.
 - Two instances in the same subnet
+> Un sous-réseau n'existe que dans une seule AZ.
 - A placement group of type cluster
+> Un groupe « cluster » rapproche les instances dans une même AZ.
 = A subnet exists in only one AZ. Distribution across AZs with health checks removes the single point of failure.
 ? How can objects deleted by mistake from S3 be recovered easily?
 + Enable versioning
+> Avec le versionnement, une suppression ajoute un marqueur : l'ancienne version reste.
 - Enable server access logging
+> Les journaux d'accès disent qui a supprimé, sans restaurer.
 - Use the One Zone-IA class
+> One Zone-IA réduit au contraire la résilience.
 - Enable static website hosting
+> L'hébergement statique publie un site.
 = With versioning, deletion adds a delete marker and earlier versions remain available.
+? An application on EC2 keeps user sessions in local memory, and users are logged out when Auto Scaling removes an instance. What should change?
++ Store sessions in a shared store such as ElastiCache
+> Les sessions survivent à l'instance : n'importe quel serveur peut prendre le relais.
+- Disable Auto Scaling permanently
+> On perd l'élasticité et la tolérance aux pannes.
+- Use larger instances
+> La session serait perdue de la même façon.
+- Move the instances to one AZ
+> Cela réduit la résilience sans régler le problème.
+= Stateless instances can be replaced at any time. DynamoDB is another common session store.
 ## 2
 * Storage: S3 object, EBS block for one AZ, EFS shared NFS, FSx for Windows or Lustre. EBS io2 for demanding IOPS.
 * Databases: RDS and Aurora relational, DynamoDB key-value, ElastiCache in-memory, Redshift analytics.
 * Global performance: CloudFront for caching, Global Accelerator for static anycast IPs with TCP/UDP.
 ? Linux instances in several Availability Zones need to share the same file system. Which service should be used?
 + Amazon EFS
+> EFS est un système de fichiers NFS accessible depuis plusieurs AZ.
 - Amazon EBS gp3
+> Un volume EBS est lié à une seule AZ.
 - Instance store
+> L'instance store est local à une instance.
 - Amazon S3 Glacier
+> Glacier est un archivage, pas un système de fichiers.
 = EFS is a managed NFS file system accessible from several AZs. An EBS volume belongs to one AZ.
 ? A game needs single-digit millisecond access to player profiles by ID, at any scale, without servers to manage. What fits best?
 + Amazon DynamoDB
+> DynamoDB est une base clé-valeur sans serveur, en quelques millisecondes.
 - Amazon Redshift
+> Redshift est un entrepôt pour l'analyse.
 - Amazon RDS for Oracle
+> RDS demande de choisir et de gérer des instances.
 - Amazon Athena
+> Athena interroge des fichiers S3, en secondes.
 = DynamoDB is a serverless key-value database. Redshift and Athena are analytical services.
 ? A database is slowed down by repeated identical read queries. What is the most effective improvement?
 + Add an ElastiCache layer
+> ElastiCache répond aux lectures répétées depuis la mémoire.
 - Move the database to S3
+> S3 n'est pas une base relationnelle.
 - Increase the backup retention
+> Conserver plus de sauvegardes n'accélère rien.
 - Enable VPC Flow Logs
+> Les journaux de flux décrivent le réseau.
 = An in-memory cache answers repeated reads in microseconds to milliseconds and offloads the database.
 ? A global UDP application needs static IP addresses and fast regional failover. Which service is suitable?
 + AWS Global Accelerator
+> Global Accelerator offre des IP fixes anycast pour TCP et UDP, avec bascule rapide.
 - Amazon CloudFront
+> CloudFront vise surtout HTTP.
 - Amazon Route 53 weighted routing only
+> Route 53 dépend du cache DNS et ne donne pas d'IP fixe.
 - AWS Direct Connect
+> Direct Connect est une liaison privée vers AWS.
 = CloudFront targets HTTP content. Global Accelerator provides anycast IPs for TCP and UDP over the AWS network.
 ? Analysts want to run occasional SQL queries directly on files stored in S3, without provisioning servers. Which service is best?
 + Amazon Athena
+> Athena lance du SQL sur S3, sans serveur, facturé aux données lues.
 - Amazon RDS
+> RDS impose d'importer les données dans une base.
 - Amazon ElastiCache
+> ElastiCache est un cache en mémoire.
 - AWS Glue DataBrew
+> DataBrew prépare des données visuellement.
 = Athena is serverless and charges by data scanned. Columnar formats such as Parquet reduce the cost.
 ? Which routing policy sends users to the Region giving them the lowest network delay?
 + Route 53 latency-based routing
+> Le routage par latence choisit la Région la plus rapide pour l'utilisateur.
 - Route 53 simple routing
+> Le routage simple renvoie toujours la même réponse.
 - Route 53 failover routing
+> Le basculement dépend de l'état de santé.
 - Route 53 weighted routing
+> Le routage pondéré répartit selon des pourcentages.
 = Weighted distributes by percentage and failover depends on health checks.
+? Visitors worldwide download the same large images from an S3 bucket in Europe, and pages load slowly in Asia. What helps most?
++ Amazon CloudFront
+> Les images sont mises en cache près des visiteurs.
+- A larger S3 bucket
+> Un bucket n'a pas de taille à augmenter.
+- S3 Versioning
+> Le versionnement protège contre les suppressions.
+- An EBS snapshot
+> Un instantané sauvegarde un volume.
+= CloudFront caches content at edge locations near users and also reduces load on the bucket.
 ## 3
 * Compute pricing: On-Demand, Savings Plans or Reserved (commitment), Spot (up to 90% cheaper, interruptible).
 * S3 classes: Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant, Flexible, Deep Archive. Automate with lifecycle rules.
 * Tools: Cost Explorer (analyse), Budgets (alert), Compute Optimizer (right-size), Trusted Advisor (recommendations).
 ? A batch job can be interrupted and restarted at any time. Which purchasing option is cheapest?
 + Spot Instances
+> Les instances Spot sont très remises, mais peuvent être reprises : parfait pour un traitement interruptible.
 - On-Demand Instances
+> À la demande, vous payez le prix plein.
 - Dedicated Hosts
+> Un hôte dédié est l'option la plus chère.
 - Reserved Instances for three years
+> Trois ans d'engagement pour un traitement ponctuel n'a pas de sens.
 = Spot uses spare capacity at a steep discount and can be reclaimed with a two-minute warning.
 ? A steady workload will run 24/7 for three years, and the company may change instance families. What is the best option?
 + Compute Savings Plan
+> Le Compute Savings Plan suit les changements de famille et de Région.
 - Spot Instances
+> Spot peut être interrompu, inadapté à un service permanent.
 - On-Demand Instances
+> À la demande est le plus cher sur trois ans.
 - EC2 Instance Savings Plan for one family
+> Ce plan bloque la famille d'instances.
 = Compute Savings Plans apply across families, Regions, Fargate and Lambda in return for an hourly commitment.
 ? Logs must be kept for seven years for compliance and are almost never read; retrieval within 12 hours is acceptable. Which storage class is cheapest?
 + S3 Glacier Deep Archive
+> Deep Archive a le stockage le moins cher, avec un accès en 12 heures.
 - S3 Standard
+> S3 Standard est fait pour des accès fréquents.
 - S3 Standard-IA
+> Standard-IA offre un accès immédiat, plus cher à stocker.
 - S3 Intelligent-Tiering
+> Intelligent-Tiering est utile quand l'usage est inconnu ; ici il est connu.
 = Deep Archive has the lowest storage price, with standard retrieval within 12 hours.
 ? Access patterns for objects in S3 are unknown and change over time. Which class avoids manual analysis?
 + S3 Intelligent-Tiering
+> Intelligent-Tiering déplace les objets tout seul selon les accès.
 - S3 One Zone-IA
+> One Zone-IA suppose des accès rares et perd en résilience.
 - S3 Glacier Flexible Retrieval
+> Glacier Flexible Retrieval impose un délai de lecture.
 - S3 Express One Zone
+> Express One Zone vise la très haute performance.
 = It moves objects automatically between access tiers for a small monitoring fee.
 ? A function runs for 200 ms a few times per hour. Which option usually costs the least?
 + AWS Lambda
+> Lambda facture la durée d'exécution, et rien au repos.
 - An EC2 instance running continuously
+> Une instance allumée se paie même inactive.
 - An ECS cluster on EC2
+> Le cluster ECS sur EC2 se paie aussi au repos.
 - A Dedicated Host
+> Un hôte dédié est très surdimensionné.
 = Lambda charges per request and duration, with no cost while idle.
+? A development environment is used only on weekdays from 8 am to 6 pm. What is the simplest saving?
++ Stop the instances outside working hours
+> Une instance arrêtée n'est plus facturée en calcul : environ 70 % d'heures en moins.
+- Buy a three-year commitment
+> On paierait aussi les heures inutilisées.
+- Move to Dedicated Hosts
+> C'est l'option la plus chère.
+- Add a second load balancer
+> Cela ajoute un coût.
+= Fifty hours a week instead of 168. Instance Scheduler can automate it; EBS volumes are still billed.
 ~ highly available :: hautement disponible
 ~ to decouple :: découpler
 ~ cost-effective :: économique, rentable

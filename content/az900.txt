@@ -5,46 +5,84 @@
 * Shared responsibility: the customer always owns data, devices, and accounts and identities.
 ? A company pays each month only for the virtual machine hours it uses. Which spending model is this?
 + Operational expenditure
+> Payer à l'usage est une dépense d'exploitation (OpEx).
 - Capital expenditure
+> Un investissement (CapEx) serait l'achat de serveurs à l'avance.
 - Fixed-cost licensing
+> Une licence à coût fixe ne dépend pas de l'usage.
 - Depreciation
+> L'amortissement étale le coût d'un bien acheté.
 = Consumption-based pricing is OpEx. Buying servers in advance would be CapEx.
 ? Which cloud service type lets developers deploy code without managing the operating system?
 + Platform as a service
+> En PaaS, Azure gère le système et l'environnement d'exécution ; vous déployez le code.
 - Infrastructure as a service
+> En IaaS, vous gérez vous-même le système.
 - Colocation
+> En colocation, vous louez de l'espace pour vos serveurs.
 - On-premises hosting
+> Sur site, vous gérez tout.
 = With PaaS, the provider manages the OS, runtime and patches. With IaaS the customer manages the OS.
 ? In which model does the customer have the most management responsibility?
 + IaaS
+> En IaaS, vous gérez système, applications et données.
 - PaaS
+> En PaaS, le système est géré par Azure.
 - SaaS
+> En SaaS, presque tout est géré pour vous.
 - Serverless functions
+> Les fonctions serverless demandent encore moins de gestion.
 = In IaaS the customer manages the operating system, applications and data. In SaaS almost everything is managed by the provider.
 ? A retailer automatically adds servers during sales and removes them afterwards. Which benefit is illustrated?
 + Elasticity
+> L'élasticité ajoute et retire des ressources selon la demande.
 - Fault tolerance
+> La tolérance aux pannes maintient le service malgré une défaillance.
 - Geo-distribution
+> La répartition géographique rapproche le service des utilisateurs.
 - Governance
+> La gouvernance fixe des règles.
 = Elasticity automatically adjusts resources up and down with demand.
 ? A company keeps sensitive systems in its own data centre and connects them to Azure. Which model is this?
 + Hybrid cloud
+> Combiner son propre centre de données et le cloud public, c'est l'hybride.
 - Public cloud
+> En cloud public seul, il n'y aurait rien sur site.
 - Community cloud
+> Un cloud communautaire est partagé entre organisations proches.
 - Multi-tenant SaaS
+> Un SaaS est un logiciel prêt à l'emploi.
 = Hybrid cloud combines private infrastructure with public cloud services.
 ? Which responsibility always belongs to the customer, whatever the service type?
 + Data and identities
+> Données et identités restent toujours à votre charge.
 - Physical hosts
+> Les serveurs physiques sont gérés par Microsoft.
 - Physical network
+> Le réseau physique aussi.
 - Data centre access
+> L'accès aux bâtiments aussi.
 = Microsoft always manages the physical layer. Customers remain responsible for their data and accounts.
 ? Adding more CPU and memory to an existing virtual machine is an example of:
 + vertical scaling
+> Agrandir une machine existante, c'est la mise à l'échelle verticale.
 - horizontal scaling
+> L'horizontale ajoute des machines.
 - load balancing
+> L'équilibrage répartit le trafic.
 - geo-replication
+> La géoréplication copie des données dans une autre région.
 = Scaling up changes the size of a resource. Scaling out adds more instances.
+? A company moves to the cloud and no longer has to guess how many servers it will need next year. Which benefit is this?
++ Scalability on demand
+> On ajoute des ressources quand le besoin arrive, sans tout prévoir.
+- Physical ownership
+> Dans le cloud public, on ne possède pas les serveurs.
+- Unlimited free resources
+> Les ressources utilisées sont facturées.
+- No responsibility for data
+> Vos données restent sous votre responsabilité.
+= Capacity follows demand, so there is no need to buy for the peak in advance.
 ## 1
 * Hierarchy: management groups, subscriptions, resource groups, resources.
 * Region pairs help disaster recovery; availability zones are physically separate data centres in one region.
@@ -53,64 +91,114 @@
 * Identity: Microsoft Entra ID, MFA, Conditional Access, RBAC, Zero Trust, defence in depth.
 ? What is a resource group?
 + A logical container for related resources
+> Un groupe de ressources est un conteneur logique : le supprimer supprime son contenu.
 - A physical group of servers
+> Il n'a rien de physique.
 - A billing account
+> La facturation se rattache à l'abonnement.
 - A pair of Azure regions
+> Les régions jumelées sont une autre notion.
 = Every resource belongs to one resource group; deleting the group deletes its contents. Billing is attached to subscriptions.
 ? What protects an application against the failure of one data centre inside a region?
 + Availability zones
+> Les zones de disponibilité ont chacune leur énergie, leur refroidissement et leur réseau.
 - Resource locks
+> Un verrou évite une suppression par erreur.
 - Resource tags
+> Une étiquette classe les ressources.
 - Management groups
+> Un groupe d'administration organise des abonnements.
 = Zones have independent power, cooling and networking. Tags and locks are governance tools.
 ? Which redundancy option keeps copies in a second region as well as across zones in the primary region?
 + GZRS
+> GZRS combine les zones de la région principale et une copie dans une autre région.
 - LRS
+> LRS garde tout dans un seul centre de données.
 - ZRS
+> ZRS couvre les zones, sans seconde région.
 - GRS
+> GRS copie dans une autre région, mais sans zones dans la première.
 = Geo-zone-redundant storage combines ZRS in the primary region with a copy in the secondary one. GRS uses LRS in the primary.
 ? Which service runs small pieces of code in response to events, without managing servers?
 + Azure Functions
+> Azure Functions exécute du code en réponse à un événement, sans serveur à gérer.
 - Azure Virtual Machines
+> Une machine virtuelle se gère et se paie en continu.
 - Azure Files
+> Azure Files est un partage de fichiers.
 - Azure ExpressRoute
+> ExpressRoute est une liaison réseau privée.
 = Functions is the serverless compute option and is billed on execution in the consumption plan.
 ? A company needs a private, dedicated connection to Azure that does not use the public Internet. What should it choose?
 + ExpressRoute
+> ExpressRoute est une liaison dédiée qui évite Internet.
 - VPN Gateway
+> VPN Gateway chiffre, mais passe par Internet.
 - Azure DNS
+> Azure DNS résout des noms.
 - VNet peering
+> L'appairage relie deux réseaux Azure.
 = VPN Gateway encrypts traffic over the public Internet. Peering connects Azure virtual networks to each other.
 ? Which storage tier has the lowest storage cost and requires rehydration before reading?
 + Archive
+> Le niveau Archive est le moins cher, mais hors ligne : il faut réhydrater.
 - Hot
+> Hot est prévu pour un accès fréquent.
 - Cool
+> Cool reste accessible immédiatement.
 - Cold
+> Cold aussi reste en ligne.
 = Archive data is offline. Rehydration may take several hours.
 ? What does Conditional Access in Microsoft Entra ID do?
 + Applies access decisions based on signals such as location or device
+> L'accès conditionnel décide selon des signaux : lieu, appareil, risque.
 - Encrypts virtual machine disks
+> Le chiffrement des disques est un autre service.
 - Creates virtual networks automatically
+> Il ne crée pas de réseau.
 - Balances traffic between regions
+> L'équilibrage de charge relève d'autres services.
 = For instance, it can require MFA when sign-in comes from an unknown location.
 ? What does Azure role-based access control manage?
 + Who can do what on which resources
+> RBAC dit qui peut faire quoi, sur quelles ressources.
 - Which IP addresses can reach a VM
+> Le filtrage d'adresses IP relève des NSG.
 - How much a subscription may spend
+> Les dépenses se suivent avec des budgets.
 - Where data is replicated
+> La réplication se règle sur le stockage.
 = RBAC assigns roles at a scope and permissions are inherited. Network traffic is filtered by NSGs.
 ? Which service lets you host a web application without configuring the underlying servers?
 + Azure App Service
+> App Service héberge une application web sans gérer les serveurs.
 - Azure Virtual Machine Scale Sets
+> Un groupe de machines virtuelles reste de l'IaaS.
 - Azure Dedicated Host
+> Un hôte dédié est un serveur physique réservé.
 - Azure Disk Storage
+> Disk Storage fournit des disques.
 = App Service is a PaaS offering for web apps and APIs.
 ? Large amounts of images and videos must be stored cheaply and read over HTTP. Which service is best?
 + Azure Blob Storage
+> Le stockage Blob est fait pour les fichiers non structurés, comme images et vidéos.
 - Azure Queue Storage
+> Queue Storage contient des messages.
 - Azure Table Storage
+> Table Storage contient des données clé-valeur.
 - Azure SQL Database
+> SQL Database est une base relationnelle, plus chère pour cet usage.
 = Blob storage is optimised for unstructured data. Queues hold messages.
+? Two virtual networks in Azure must communicate privately. What is the simplest option?
++ Virtual network peering
+> L'appairage relie les deux réseaux par l'infrastructure de Microsoft.
+- A public IP on every machine
+> Les machines seraient exposées sur Internet.
+- An Azure Files share
+> Un partage de fichiers ne relie pas des réseaux.
+- A resource lock
+> Un verrou protège d'une suppression.
+= Peering uses the Microsoft backbone, with no gateway or public address needed.
 ## 2
 * Cost factors: resource type, consumption, region, network traffic, subscription. Tools: Pricing Calculator, Cost Management.
 * Governance: Azure Policy (rules), resource locks (protection), tags (metadata), Microsoft Purview (data governance).
@@ -118,52 +206,94 @@
 * Monitoring: Azure Advisor, Service Health, Azure Monitor with Log Analytics, alerts and Application Insights.
 ? Which tool enforces that resources may only be created in approved regions?
 + Azure Policy
+> Azure Policy peut refuser une ressource hors des régions approuvées.
 - Azure Advisor
+> Advisor recommande, sans bloquer.
 - Azure Monitor
+> Monitor observe et alerte.
 - Resource tags
+> Une étiquette n'interdit rien.
 = Policy evaluates and can deny non-compliant resources. Advisor only gives recommendations.
 ? How can an administrator prevent accidental deletion of a production database?
 + Apply a CanNotDelete lock
+> Le verrou CanNotDelete bloque la suppression, même pour un propriétaire.
 - Add a tag named "production"
+> Une étiquette est une simple information.
 - Create an Azure alert
+> Une alerte prévient, trop tard.
 - Move it to another subscription
+> Changer d'abonnement n'empêche pas de supprimer.
 = A lock applies even to owners until it is removed. Tags are only labels.
 ? Where can you see whether an Azure outage is affecting your own resources?
 + Azure Service Health
+> Service Health montre les incidents qui touchent vos ressources.
 - Azure Pricing Calculator
+> Le calculateur estime des prix.
 - Azure Policy
+> Policy contrôle la conformité.
 - Microsoft Purview
+> Purview gouverne les données.
 = Service Health gives a personalised view of incidents, maintenance and advisories.
 ? Which tool estimates the monthly price of a solution before it is deployed?
 + Pricing Calculator
+> Le calculateur de prix estime un coût avant déploiement.
 - Cost analysis in Cost Management
+> L'analyse des coûts porte sur les dépenses réelles.
 - Azure Advisor
+> Advisor analyse des ressources existantes.
 - Service Trust Portal
+> Le Service Trust Portal contient des rapports de conformité.
 = The calculator estimates future configurations. Cost Management analyses actual spending.
 ? What is the main advantage of deploying with Bicep or ARM templates?
 + Repeatable and consistent deployments
+> Un modèle décrit l'infrastructure : le même résultat à chaque fois.
 - Lower prices for every resource
+> Le prix des ressources ne change pas.
 - No need for a subscription
+> Un abonnement reste nécessaire.
 - Automatic correction of application bugs
+> Un modèle ne corrige pas le code.
 = Infrastructure as code is declarative, versioned and repeatable.
 ? Which service extends Azure management to servers located on-premises or in other clouds?
 + Azure Arc
+> Azure Arc étend la gestion Azure aux serveurs situés ailleurs.
 - Azure Migrate
+> Azure Migrate déplace les serveurs vers Azure.
 - Azure Bastion
+> Bastion donne un accès sécurisé aux machines virtuelles.
 - Azure Batch
+> Batch lance des calculs en masse.
 = Arc projects external resources into Azure so that policy, tags and monitoring can apply.
 ? Which service gives personalised recommendations on cost, security, reliability and performance?
 + Azure Advisor
+> Advisor analyse votre usage et propose des améliorations.
 - Azure Status page
+> La page d'état montre les pannes mondiales.
 - Azure Key Vault
+> Key Vault protège des secrets.
 - Azure Repos
+> Azure Repos héberge du code.
 = Advisor analyses your configuration and usage and proposes improvements.
 ? How can costs be broken down by department when all share one subscription?
 + Apply tags and filter cost analysis by tag
+> Des étiquettes par service permettent de filtrer l'analyse des coûts.
 - Create one virtual network per department
+> Un réseau par service ne ventile pas la facture.
 - Enable availability zones
+> Les zones améliorent la disponibilité.
 - Apply read-only locks
+> Un verrou n'a pas d'effet sur les coûts.
 = Tags are name/value pairs that can be used to group costs.
+? A manager wants an e-mail when monthly spending reaches 80% of a set amount. What should be created?
++ A budget with an alert
+> Un budget prévient à un seuil ; il ne coupe pas les ressources.
+- A read-only lock
+> Il empêche les modifications.
+- An availability set
+> Il répartit des machines pour la disponibilité.
+- A policy exemption
+> Elle dispense une ressource d'une règle.
+= Budgets in Cost Management send alerts at thresholds. They do not stop resources by themselves.
 ~ pay-as-you-go :: paiement à l'usage
 ~ upfront cost :: coût initial
 ~ to scale out / up :: ajouter des instances / augmenter la taille

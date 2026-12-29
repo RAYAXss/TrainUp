@@ -5,39 +5,63 @@
 * Topologies: star, mesh, hybrid, spine and leaf, collapsed core.
 ? At which OSI layer does a router make its main forwarding decision?
 + Layer 3
+> Un routeur choisit le chemin selon l'adresse IP, donc en couche 3 (réseau).
 - Layer 1
+> La couche 1 ne transporte que des signaux, sans adresse.
 - Layer 2
+> La couche 2 utilise les adresses MAC : c'est le domaine du commutateur.
 - Layer 7
+> La couche 7 concerne les applications, comme HTTP.
 = Routers forward using IP addresses at the network layer. Switches use MAC addresses at layer 2.
 ? A workstation has the address 169.254.18.7. What does this indicate?
 + It could not obtain an address from a DHCP server
+> Une adresse 169.254.x.x (APIPA) est choisie par le poste quand aucun serveur DHCP ne répond.
 - It is using a public IP address
+> Cette plage est locale au lien et n'est jamais routée sur Internet.
 - It is connected through a VPN
+> Un VPN fournirait une adresse de son propre plan d'adressage.
 - It has a static address reserved by the ISP
+> Un fournisseur d'accès n'attribue pas d'adresses de cette plage.
 = APIPA addresses are self-assigned when no DHCP offer is received.
 ? Which port does secure web traffic use by default?
 + 443
+> HTTPS utilise le port TCP 443 par défaut.
 - 80
+> Le port 80 est celui de HTTP, non chiffré.
 - 22
+> Le port 22 est celui de SSH.
 - 3389
+> Le port 3389 est celui du bureau à distance RDP.
 = HTTPS uses 443. Port 80 is HTTP, 22 is SSH and 3389 is RDP.
 ? Which data centre topology connects every access switch to every core switch, giving predictable latency?
 + Spine and leaf
+> Chaque commutateur « leaf » est relié à chaque « spine » : la distance entre deux leafs est toujours la même.
 - Hub and spoke
+> En étoile, les sites passent tous par un point central unique.
 - Ring
+> Dans un anneau, la latence dépend du nombre d'équipements traversés.
 - Bus
+> Dans un bus, toutes les machines partagent un même support.
 = Each leaf connects to every spine, so any two leaves are always the same number of hops apart.
 ? Which DNS record type maps a hostname to an IPv6 address?
 + AAAA
+> L'enregistrement AAAA associe un nom à une adresse IPv6.
 - A
+> L'enregistrement A associe un nom à une adresse IPv4.
 - MX
+> L'enregistrement MX désigne les serveurs de messagerie.
 - CNAME
+> Un CNAME est un alias vers un autre nom.
 = A is for IPv4, MX for mail servers and CNAME for aliases.
 ? Which transmission type delivers a packet to the nearest member of a group of servers sharing one address?
 + Anycast
+> En anycast, plusieurs serveurs partagent une adresse et le routage mène au plus proche.
 - Broadcast
+> La diffusion (broadcast) touche tous les hôtes du réseau local.
 - Multicast
+> Le multicast touche tous les abonnés du groupe, pas seulement le plus proche.
 - Unicast
+> L'unicast vise une seule machine à adresse unique.
 = Anycast is widely used by DNS and content delivery networks. Multicast reaches all subscribers.
 ## 1
 * Routing: static, OSPF (link-state), EIGRP (Cisco hybrid), BGP (between autonomous systems).
@@ -46,142 +70,266 @@
 * Installation points: MDF, IDF, UPS, PDU, hot and cold aisles.
 ? Which channels do not overlap in the 2.4 GHz band in North America?
 + 1, 6 and 11
+> Les canaux 1, 6 et 11 sont espacés de cinq canaux, ce qui suffit pour des largeurs de 20 à 22 MHz.
 - 1, 5 and 9
+> Entre 1, 5 et 9, l'écart n'est que de quatre canaux : ils se chevauchent en 22 MHz.
 - 2, 4 and 8
+> 2 et 4 sont presque superposés.
 - 3, 6 and 9
+> 3, 6 et 9 ne sont séparés que de trois canaux.
 = Channels are 20–22 MHz wide with centres 5 MHz apart, so a spacing of five channels is needed.
 ? Which routing protocol exchanges routes between Internet service providers?
 + BGP
+> BGP est le protocole utilisé entre systèmes autonomes, donc entre opérateurs.
 - OSPF
+> OSPF est un protocole interne, à l'intérieur d'une organisation.
 - RIP
+> RIP est interne et limité à 15 sauts.
 - EIGRP
+> EIGRP est un protocole interne d'origine Cisco.
 = BGP is the exterior gateway protocol used between autonomous systems. The others are interior protocols.
 ? A pan-tilt-zoom camera needs 28 W at the switch port. Which is the minimum suitable PoE standard?
 + 802.3at
+> 802.3at (PoE+) fournit jusqu'à 30 W au port, ce qui couvre les 28 W demandés.
 - 802.3af
+> 802.3af s'arrête à 15,4 W : insuffisant.
 - 802.1X
+> 802.1X concerne l'authentification, pas l'alimentation.
 - 802.3ad
+> 802.3ad concerne l'agrégation de liens.
 = 802.3at (PoE+) supplies up to 30 W per port, while 802.3af stops at 15.4 W. 802.1X is authentication and 802.3ad is link aggregation.
 ? Which technology carries several VLANs over one physical link between switches?
 + 802.1Q trunking
+> 802.1Q ajoute à chaque trame une étiquette qui indique son VLAN.
 - Port mirroring
+> La recopie de port duplique du trafic pour l'analyser.
 - Spanning tree
+> Le spanning tree évite les boucles entre commutateurs.
 - NAT overload
+> Le NAT overload partage une adresse IP publique.
 = 802.1Q inserts a tag identifying the VLAN of each frame.
 ? Which cabling should be used between two buildings 800 metres apart with strong electrical interference?
 + Single-mode fibre
+> La fibre monomode couvre des kilomètres et ne craint pas les interférences électromagnétiques.
 - Cat 6 UTP
+> Le Cat 6 est limité à 100 m et sensible aux perturbations.
 - Cat 8 shielded copper
+> Même blindé, le cuivre Cat 8 est limité à environ 30 m à pleine vitesse.
 - Coaxial RG-59
+> Le RG-59 est un câble vidéo, inadapté à cette liaison.
 = Fibre is immune to electromagnetic interference. Copper Ethernet is limited to about 100 metres.
+? An office needs three separate networks, but has only one switch. What is the most suitable solution?
++ Create three VLANs
+> Un seul commutateur peut porter plusieurs réseaux logiques séparés.
+- Use three different cable colours
+> La couleur aide au repérage, sans rien séparer.
+- Set three DNS servers
+> Le DNS traduit des noms, sans isoler les hôtes.
+- Lower the MTU on each port
+> La MTU règle la taille des paquets.
+= VLANs create separate broadcast domains on the same hardware.
 ## 2
 * Documentation: physical and logical diagrams, rack diagrams, IPAM, asset inventory, wireless survey.
 * Monitoring: SNMP traps, flow data, packet capture, baselines, log aggregation.
 * Recovery metrics: RPO, RTO, MTTR, MTBF. Sites: cold, warm, hot. Modes: active-active, active-passive.
 ? An engineer wants to know which hosts consume the most bandwidth, without capturing full packets. What should be used?
 + Flow data such as NetFlow
+> NetFlow résume qui parle à qui, sur quels ports et avec quel volume, sans copier les paquets.
 - A cable tester
+> Un testeur de câble vérifie la continuité électrique, pas le trafic.
 - A toner probe
+> Une sonde tonale sert à retrouver un câble.
 - A DHCP reservation
+> Une réservation DHCP attribue toujours la même adresse ; elle ne mesure rien.
 = Flow records summarise source, destination, ports and volume. Packet capture is heavier.
 ? What is needed first to decide whether current network performance is abnormal?
 + A performance baseline
+> Il faut une référence du fonctionnement normal pour reconnaître un écart.
 - A new firewall
+> Un pare-feu filtre ; il ne dit pas ce qui est normal.
 - A longer DHCP lease
+> La durée du bail DHCP n'a aucun lien avec la mesure des performances.
 - A second Internet link
+> Une seconde liaison ajoute de la capacité, pas un point de comparaison.
 = Without a reference of normal behaviour, a deviation cannot be identified.
 ? Which process should be followed before modifying a production firewall rule?
 + Change management
+> La gestion des changements impose demande, analyse du risque, approbation, test et retour arrière.
 - Port mirroring
+> La recopie de port est une technique de capture.
 - Asset disposal
+> La mise au rebut concerne les équipements en fin de vie.
 - Site survey
+> L'étude de site prépare un déploiement sans-fil.
 = It covers request, risk, approval, schedule, test and rollback plan.
 ? A switch sends an unsolicited message to the monitoring server when a link goes down. What is it?
 + An SNMP trap
+> Une trap est envoyée par l'équipement lui-même dès que l'événement se produit.
 - An SNMP get request
+> Une requête GET vient du serveur de supervision, qui interroge l'équipement.
 - A syslog query
+> Syslog envoie des messages, mais on ne parle pas de « requête » syslog.
 - A NetFlow template
+> Un modèle NetFlow décrit le format des flux, pas une panne.
 = Traps are sent by the device on an event; get requests are polls sent by the manager.
 ? Which document shows how IP subnets and VLANs are connected, regardless of cable locations?
 + Logical network diagram
+> Le schéma logique montre l'adressage, les VLAN et les flux, indépendamment des câbles.
 - Rack diagram
+> Le schéma de baie montre la position des équipements.
 - Floor plan
+> Le plan d'étage montre les locaux.
 - Cable map
+> Le plan de câblage montre les liaisons physiques.
 = A logical diagram shows addressing and data flow. The others are physical documents.
+? A supplier announces that a router will no longer receive security updates after June. What has been announced?
++ End of support
+> Sans correctifs, l'équipement devient un risque : il faut planifier son remplacement.
+- A change freeze
+> Un gel des changements est décidé en interne, pour une période.
+- A firmware upgrade
+> C'est l'inverse : il n'y aura plus de mises à jour.
+- A maintenance window
+> C'est un créneau pour intervenir.
+= Unsupported devices accumulate unpatched flaws, so replacement must be planned.
 ## 3
 * Attacks: DoS, VLAN hopping, MAC flooding, ARP and DNS poisoning, rogue DHCP, evil twin, on-path.
 * Controls: 802.1X, NAC, MAC filtering, segmentation, screened subnet, ACLs, disabling unused ports.
 * Key concepts: least privilege, zero trust, deception (honeypot), geofencing.
 ? Users receive a wrong default gateway from an unknown device on the LAN. Which protection prevents this?
 + DHCP snooping
+> Le DHCP snooping n'accepte les réponses DHCP que sur les ports déclarés de confiance.
 - Jumbo frames
+> Les trames géantes augmentent la taille des trames, sans rapport avec la sécurité.
 - Load balancing
+> La répartition de charge distribue le trafic entre serveurs.
 - Quality of service
+> La qualité de service donne des priorités au trafic.
 = DHCP snooping accepts server messages only from trusted ports, blocking rogue DHCP servers.
 ? Which solution checks that a laptop has an updated antivirus before allowing it onto the network?
 + Network access control
+> Le NAC vérifie l'état de l'appareil et peut le mettre en quarantaine.
 - Content filtering
+> Le filtrage de contenu bloque des sites, sans contrôler le poste.
 - Port address translation
+> Le PAT traduit des adresses et des ports.
 - Link aggregation
+> L'agrégation réunit plusieurs liens en un seul.
 = NAC performs posture assessment and may quarantine non-compliant devices.
 ? What is the simplest measure to prevent someone from plugging a device into an empty meeting room socket?
 + Disable unused switch ports
+> Un port désactivé ne donne aucune connexion : c'est le plus simple et le plus direct.
 - Change the SSID
+> Le SSID concerne le Wi-Fi, pas une prise murale.
 - Increase the MTU
+> La MTU règle la taille des paquets.
 - Enable port mirroring
+> La recopie de port copie du trafic et augmenterait même l'exposition.
 = A disabled port gives no connectivity. 802.1X is a stronger complement.
 ? Guests need Internet access but must not reach internal servers. What is the best design?
 + A separate guest VLAN with restrictive ACLs
+> Un VLAN séparé avec des ACL isole les invités tout en leur laissant Internet.
 - The same VLAN with a hidden SSID
+> Un SSID masqué se découvre facilement et le VLAN commun laisse les serveurs accessibles.
 - A longer Wi-Fi password
+> Un mot de passe plus long ne sépare pas les réseaux.
 - A static IP for each guest
+> Une adresse fixe n'empêche pas de joindre les serveurs internes.
 = Segmentation isolates guests. A hidden SSID provides no real security.
+? A company wants remote staff to reach internal applications over the Internet without exposing the traffic. What is needed?
++ A VPN
+> Le VPN crée un tunnel chiffré entre le poste et l'entreprise.
+- Port forwarding to each server
+> Chaque serveur serait exposé directement sur Internet.
+- A larger DHCP scope
+> Une plage plus grande donne plus d'adresses, sans protection.
+- A second SSID
+> Un SSID ne concerne que le Wi-Fi local.
+= A VPN encrypts traffic between the device and the company network.
 ## 4
 * Method: identify the problem, establish a theory, test it, plan, implement or escalate, verify, document.
 * Commands: ping, traceroute/tracert, nslookup/dig, ipconfig/ip, netstat, arp, tcpdump, nmap.
 * Tools: toner probe, cable tester, OTDR for fibre, Wi-Fi analyser, tap, loopback plug.
 ? What is the first step of the troubleshooting methodology?
 + Identify the problem
+> On commence par identifier le problème : questions aux utilisateurs, symptômes, changements récents.
 - Establish a theory of probable cause
+> La théorie vient après, une fois les faits réunis.
 - Implement the solution
+> Mettre en œuvre une solution sans diagnostic peut aggraver la panne.
 - Document the findings
+> La documentation est la dernière étape.
 = Gather information, question users and identify changes before proposing a theory.
 ? A user can ping 8.8.8.8 but cannot open www.example.com. What should be checked first?
 + DNS configuration
+> Le ping vers une adresse IP fonctionne : le réseau est bon, c'est la traduction du nom qui échoue.
 - The network cable
+> Un câble défectueux empêcherait aussi le ping.
 - The default gateway
+> Sans passerelle correcte, 8.8.8.8 serait injoignable.
 - The switch power supply
+> Un commutateur éteint couperait toute connexion.
 = Connectivity by IP works, so routing is fine. Name resolution is the likely fault.
 ? Which tool shows each hop between a host and a remote server?
 + traceroute
+> `traceroute` augmente le TTL pas à pas pour révéler chaque routeur.
 - nslookup
+> `nslookup` interroge le DNS.
 - arp
+> `arp` affiche les correspondances IP/MAC du réseau local.
 - netstat
+> `netstat` liste les connexions de la machine.
 = traceroute uses increasing TTL values to reveal each router. On Windows the command is `tracert`.
 ? A technician must find which cable in a bundle leads to a specific office. Which tool is best?
 + Toner probe
+> Le générateur envoie un signal dans le câble et la sonde le repère à l'autre bout.
 - Spectrum analyser
+> L'analyseur de spectre examine les ondes radio.
 - OTDR
+> Un OTDR localise un défaut sur une fibre.
 - Punchdown tool
+> L'outil de frappe sert à raccorder les fils.
 = The toner sends a signal on the cable and the probe detects it at the other end.
 ? Users complain of slow Wi-Fi only when the microwave oven is running. What is the cause?
 + Interference in the 2.4 GHz band
+> Un four à micro-ondes rayonne autour de 2,4 GHz, la même bande que le Wi-Fi.
 - A DNS timeout
+> Un délai DNS ne dépendrait pas du four.
 - A duplicate IP address
+> Une adresse en double coupe la connexion par intermittence, sans lien avec le four.
 - A wrong subnet mask
+> Un mauvais masque crée une panne permanente.
 = Microwave ovens radiate around 2.4 GHz. Moving clients to 5 or 6 GHz solves the issue.
 ? After replacing a faulty switch, service is restored. What remains to be done?
 + Verify full functionality, then document the outcome
+> On vérifie que tout fonctionne, puis on documente pour les prochaines fois.
 - Establish a new theory of probable cause
+> Une nouvelle théorie n'est utile que si la panne persiste.
 - Question the users about the symptoms
+> Les symptômes ont été recueillis à la première étape.
 - Replace the other switches
+> Remplacer du matériel qui fonctionne n'apporte rien.
 = Verification and documentation close the method and help with future incidents.
 ? Two hosts intermittently lose connectivity and the system reports the same IP on another MAC address. What is the problem?
 + Duplicate IP address
+> Deux appareils portent la même adresse IP, avec des adresses MAC différentes : c'est un doublon.
 - Broadcast storm
+> Une tempête de diffusion ralentirait tout le réseau.
 - Incorrect VLAN tag
+> Un mauvais VLAN isolerait l'hôte, sans message de doublon.
 - Expired certificate
+> Un certificat expiré touche une application, pas l'adressage.
 = Two devices use the same address, often a static address inside the DHCP range.
+? After a cable was moved, a switch port shows many CRC errors. What is the most likely cause?
++ A damaged cable or connector
+> Des trames abîmées en chemin échouent au contrôle CRC : on suspecte d'abord le câble.
+- A wrong DNS server
+> Le DNS n'abîme pas les trames.
+- A full DHCP scope
+> Un poste n'aurait pas d'adresse, sans erreur CRC.
+- An expired password
+> Un mot de passe concerne l'accès, pas la liaison.
+= CRC errors mean frames are corrupted on the way. The recent move points to the cable.
 ~ lease time :: durée du bail
 ~ patch panel :: panneau de brassage
 ~ to troubleshoot :: diagnostiquer, dépanner

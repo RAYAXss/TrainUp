@@ -25,6 +25,8 @@ for (const cert of CERTS) {
       if (q.a.length !== expected) errors.push(`${where} : ${q.a.length} réponses au lieu de ${expected}`);
       if (new Set(q.a).size !== q.a.length) errors.push(`${where} : réponses identiques`);
       if (!q.why) errors.push(`${where} : explication manquante`);
+      // DELF : l'explication « = » est déjà en français
+      q.a.forEach((a, i) => { if (!q.fr?.[i] && !(i === 0 && cert.content === "fr")) errors.push(`${where} : justification manquante pour « ${a} »`); });
     }
     c.forEach((n, i) => {
       if (!n) errors.push(`${cert.id} : aucune question dans le domaine ${i}`);

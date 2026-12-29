@@ -4,22 +4,54 @@
 * Hacker classes: white hat (authorised), black hat (malicious), grey hat (without permission but not necessarily malicious).
 ? What distinguishes an ethical hacker from a malicious one, when both use the same tools?
 + Prior written authorisation and an agreed scope
+> Une autorisation écrite et un périmètre convenu font toute la différence, légale et éthique.
 - The use of open-source software only
+> Le type de licence des outils n'a pas d'effet légal.
 - A promise not to store any results
+> Une promesse orale ne donne aucun droit d'accès.
 - Working only outside business hours
+> L'horaire ne rend pas une intrusion légale.
 = Authorisation is the legal and ethical foundation. The techniques themselves may be identical.
 ? An attacker studies employees' public profiles without ever contacting the target's systems. Which phase and mode is this?
 + Passive reconnaissance
+> Consulter des sources tierces sans toucher la cible est une reconnaissance passive.
 - Active scanning
+> Un scan actif envoie du trafic à la cible.
 - Gaining access
+> L'obtention d'accès exploite une faille.
 - Maintaining access
+> Le maintien d'accès vient après l'intrusion.
 = Passive reconnaissance leaves no trace on the target, since only third-party sources are used.
 ? A tester receives no information at all about the target before the engagement. What kind of test is it?
 + Black-box testing
+> Sans aucune information de départ, on parle de boîte noire.
 - White-box testing
+> En boîte blanche, le testeur connaît tout.
 - Grey-box testing
+> En boîte grise, il a une partie des informations.
 - Regression testing
+> La non-régression concerne le logiciel, pas l'intrusion.
 = Black-box simulates an external attacker. White-box gives full knowledge and grey-box partial knowledge.
+? During an authorised test, a tester finds a server that is not in the agreed scope but looks vulnerable. What should they do?
++ Stop and ask the client before touching it
+> Hors périmètre, aucune autorisation ne couvre le test : il faut un accord écrit.
+- Exploit it to prove the risk
+> Ce serait un accès non autorisé, même avec de bonnes intentions.
+- Scan it lightly and say nothing
+> Un simple scan est déjà hors autorisation, et le silence prive le client de l'information.
+- Publish the finding online
+> Cela exposerait le client et violerait la confidentialité.
+= Authorisation covers only the agreed scope. The client can extend it in writing.
+? Which phase comes right after reconnaissance in the classic hacking methodology?
++ Scanning
+> Après avoir recueilli des informations, on cherche les hôtes, les ports et les services.
+- Clearing tracks
+> L'effacement des traces est la dernière phase.
+- Maintaining access
+> Le maintien vient après l'obtention d'un accès.
+- Gaining access
+> L'accès s'obtient après le scan, qui révèle les failles possibles.
+= The five phases are reconnaissance, scanning, gaining access, maintaining access and clearing tracks.
 ## 1
 * Footprinting sources: WHOIS, DNS records, search engine operators, certificate transparency, social networks.
 * Nmap: -sS SYN scan, -sT connect scan, -sU UDP, -sV versions, -O operating system, -sn host discovery only, -p- all ports.
@@ -27,33 +59,53 @@
 * Enumeration ports: 53 DNS, 88 Kerberos, 135 RPC, 137–139 NetBIOS, 161 SNMP, 389 LDAP, 445 SMB.
 ? During an authorised test, which Nmap option performs a half-open TCP scan?
 + `-sS`
+> `-sS` envoie un SYN et n'achève jamais la connexion.
 - `-sT`
+> `-sT` établit la connexion TCP complète.
 - `-sU`
+> `-sU` scanne les ports UDP.
 - `-sn`
+> `-sn` cherche les hôtes actifs, sans scanner de ports.
 = A SYN scan never completes the handshake. `-sT` completes it, `-sU` scans UDP and `-sn` only discovers hosts.
 ? During a SYN scan, the target answers with a RST packet. What does it mean?
 + The port is closed
+> Un RST signifie que l'hôte répond, mais que rien n'écoute : port fermé.
 - The port is open
+> Un port ouvert répondrait SYN/ACK.
 - The port is filtered by a firewall
+> Un port filtré ne répond pas, ou renvoie un message ICMP.
 - The host is offline
+> Un hôte éteint n'enverrait pas de RST.
 = Open ports answer SYN/ACK. A missing answer or an ICMP unreachable message suggests filtering.
 ? Which search engine query looks for PDF files on a specific organisation's website?
 + `site:example.com filetype:pdf`
+> `site:` limite au domaine et `filetype:` au format PDF.
 - `inurl:example.com type=pdf`
+> `type=pdf` n'est pas un opérateur de recherche.
 - `cache:example.com pdf`
+> `cache:` affichait une copie de page, sans filtrer un format.
 - `link:example.com pdf`
+> `link:` cherchait les pages qui pointent vers un site.
 = `site:` restricts results to a domain and `filetype:` restricts the document format.
 ? A misconfigured name server returns every record of a domain to any requester. Which DNS weakness is this?
 + Unrestricted zone transfer
+> Un transfert de zone (AXFR) ouvert à tous livre la liste complète des hôtes.
 - DNS cache poisoning
+> L'empoisonnement de cache insère de fausses réponses.
 - DNS tunnelling
+> Le tunnel DNS cache des données dans des requêtes.
 - Recursive query amplification
+> L'amplification sert à saturer une victime.
 = AXFR transfers should be limited to authorised secondary servers, because they reveal the internal map of hosts.
 ? Which SNMP weakness makes versions 1 and 2c easy to enumerate?
 + Community strings sent in clear text
+> Les communautés circulent en clair : une simple écoute suffit.
 - Mandatory use of TCP port 22
+> SNMP utilise UDP 161 et 162, pas TCP 22.
 - Certificates that never expire
+> Les versions 1 et 2c n'utilisent pas de certificat.
 - Lack of any read operation
+> La lecture est au contraire la fonction principale de SNMP.
 = Community strings act as passwords in clear text, often left at `public` or `private`. SNMPv3 adds authentication and encryption.
 ## 2
 * Password attacks: dictionary, brute force, rule-based, rainbow tables, pass-the-hash.
@@ -62,27 +114,43 @@
 * Analysis: static (without running) and dynamic (in a sandbox).
 ? A standard user exploits a flaw to obtain SYSTEM rights. What is this called?
 + Vertical privilege escalation
+> Passer d'utilisateur standard à SYSTEM est une élévation verticale.
 - Horizontal privilege escalation
+> L'élévation horizontale donne accès à un autre compte de même niveau.
 - Session hijacking
+> Le détournement de session vole une session ouverte.
 - Pivoting
+> Le pivot utilise une machine pour en atteindre une autre.
 = Vertical means moving to a higher privilege level. Horizontal means accessing another account of the same level.
 ? Which attack authenticates to a Windows service using a stolen NTLM hash without cracking it?
 + Pass-the-hash
+> NTLM accepte l'empreinte comme preuve : inutile de connaître le mot de passe.
 - Rainbow table lookup
+> Une table arc-en-ciel sert à retrouver le mot de passe.
 - Keylogging
+> Un enregistreur de frappe capture ce qui est tapé.
 - Kerberoasting
+> Le Kerberoasting casse hors ligne un ticket de service.
 = NTLM accepts the hash as proof, so the clear-text password is not needed. Kerberoasting involves offline cracking of service tickets.
 ? Malware spreads across the network on its own, without user action or a host file. What is it?
 + A worm
+> Un ver se propage seul, sans fichier hôte ni action de l'utilisateur.
 - A virus
+> Un virus s'attache à un fichier qu'il faut exécuter.
 - A trojan
+> Un cheval de Troie se fait passer pour un programme utile.
 - Adware
+> Un logiciel publicitaire affiche des annonces.
 = Worms self-replicate through vulnerabilities or shares. A virus attaches to a file that must be executed.
 ? An analyst runs a suspicious file in an isolated sandbox and records its network calls. What type of analysis is this?
 + Dynamic analysis
+> Observer le programme pendant son exécution est une analyse dynamique.
 - Static analysis
+> L'analyse statique examine le fichier sans le lancer.
 - Signature matching
+> La recherche de signature compare à une base connue.
 - Source code review
+> La revue de code suppose d'avoir les sources.
 = Dynamic analysis observes behaviour during execution. Static analysis examines the file without running it.
 ## 3
 * Sniffing on a switched network usually requires an active technique: ARP poisoning, MAC flooding, rogue DHCP.
@@ -91,27 +159,43 @@
 * Session hijacking counters: random tokens, HTTPS, Secure and HttpOnly cookies, regeneration at login.
 ? A switch starts behaving like a hub after its address table is saturated with fake entries. Which attack was used?
 + MAC flooding
+> Table MAC saturée : le commutateur diffuse partout, comme un concentrateur.
 - DHCP starvation
+> L'épuisement DHCP vide la réserve d'adresses IP.
 - ARP poisoning
+> L'empoisonnement ARP vise la table ARP des hôtes.
 - DNS spoofing
+> L'usurpation DNS falsifie des noms.
 = When the CAM table is full, frames are flooded to all ports and can be sniffed. Port security limits this.
 ? Which attack leaves many half-open connections to exhaust the server's connection table?
 + SYN flood
+> Le SYN flood laisse des connexions à moitié ouvertes jusqu'à saturation.
 - Ping of death
+> Le « ping de la mort » envoie un paquet ICMP mal formé.
 - Slowloris
+> Slowloris agit au niveau HTTP, avec des requêtes incomplètes.
 - DNS amplification
+> L'amplification DNS sature la bande passante.
 = The final ACK never arrives. SYN cookies are a common countermeasure. Slowloris works at the HTTP layer with partial requests.
 ? Which cookie attribute prevents client-side scripts from reading a session cookie?
 + HttpOnly
+> HttpOnly interdit la lecture du cookie par JavaScript.
 - Secure
+> Secure impose HTTPS, sans bloquer les scripts.
 - Path
+> Path limite les adresses où le cookie est envoyé.
 - Max-Age
+> Max-Age fixe sa durée de vie.
 = HttpOnly blocks access through JavaScript, which limits session theft by XSS. Secure restricts the cookie to HTTPS.
 ? A system is deliberately deployed to attract attackers and study their behaviour. What is it called?
 + A honeypot
+> Un pot de miel n'a aucun usage réel : toute visite est suspecte.
 - A bastion host
+> Un bastion est un serveur exposé et durci, avec un vrai rôle.
 - A proxy server
+> Un proxy relaie des requêtes.
 - A jump server
+> Un serveur de rebond sert à l'administration.
 = A honeypot has no production value, so any interaction with it is suspicious.
 ## 4
 * OWASP focus: broken access control, injection, misconfiguration, vulnerable components, authentication failures.
@@ -120,22 +204,44 @@
 * Defences: parameterised queries, output encoding, anti-CSRF tokens, least privilege database accounts.
 ? A script posted in a forum comment runs in the browser of every visitor. What type of attack is it?
 + Stored XSS
+> Le script est enregistré sur le site et servi à chaque visiteur : XSS stocké.
 - Reflected XSS
+> Le XSS réfléchi exige que chaque victime ouvre un lien piégé.
 - CSRF
+> Le CSRF force une action avec la session de la victime.
 - Server-side request forgery
+> Le SSRF fait émettre des requêtes par le serveur.
 = The payload is saved on the server and served to all visitors. Reflected XSS requires each victim to open a crafted link.
 ? A tester observes that a page takes five seconds longer to load only when an injected condition is true. What is this technique?
 + Time-based blind SQL injection
+> Aucune donnée ne s'affiche : c'est le délai qui donne la réponse.
 - Union-based SQL injection
+> L'injection UNION affiche des données dans la page.
 - Error-based SQL injection
+> L'injection par erreur lit les messages d'erreur.
 - Command injection
+> L'injection de commandes vise le système, pas la base.
 = No data is displayed, so information is inferred from response delays.
 ? Changing `/invoice?id=1041` to `/invoice?id=1042` displays another customer's invoice. Which weakness is this?
 + Insecure direct object reference
+> Le serveur ne vérifie pas que la facture vous appartient : c'est une IDOR.
 - Cross-site scripting
+> Un XSS exécuterait un script.
 - Clickjacking
+> Le clickjacking superpose une page invisible.
 - Open redirect
+> Une redirection ouverte envoie vers un autre site.
 = The server fails to check authorisation on the object requested. It is a form of broken access control.
+? A form lets a user type a URL, and the server fetches it. Entering an internal address returns the content of a private service. What is the flaw?
++ Server-side request forgery
+> C'est le serveur qui émet la requête, vers un service que l'attaquant ne peut pas joindre lui-même.
+- Cross-site request forgery
+> Le CSRF utilise le navigateur d'une victime connectée.
+- Stored XSS
+> Aucun script n'est enregistré ni exécuté chez un visiteur.
+- Directory traversal
+> La traversée de répertoires lit des fichiers avec `../`, pas des adresses.
+= With SSRF the server itself sends the request, so it can reach internal systems. An allow list of destinations limits it.
 ## 5
 * Wireless: WEP is broken, WPA2 uses AES-CCMP, WPA3 uses SAE, which resists offline dictionary attacks.
 * Evil twin: a rogue access point imitating a legitimate SSID.
@@ -143,37 +249,87 @@
 * Cloud: exposed storage, leaked keys and excessive permissions are common causes of incidents.
 ? An attacker sets up an access point with the same name as the company's Wi-Fi to capture credentials. What is it?
 + Evil twin
+> Un faux point d'accès qui imite un vrai SSID est un « evil twin ».
 - Bluejacking
+> Le bluejacking envoie des messages par Bluetooth.
 - Wardriving
+> Le wardriving recense les réseaux en se déplaçant.
 - Jamming
+> Le brouillage coupe le signal, sans capturer d'identifiants.
 = The evil twin imitates a trusted SSID. Wardriving is searching for networks while moving around.
 ? What does WPA3-Personal use to resist offline dictionary attacks against the passphrase?
 + Simultaneous Authentication of Equals
+> SAE empêche de tester des mots de passe hors ligne après une capture.
 - Temporal Key Integrity Protocol
+> TKIP est l'ancien chiffrement de WPA, aujourd'hui abandonné.
 - Wired Equivalent Privacy
+> WEP est obsolète et se casse en quelques minutes.
 - Pre-shared key over RC4
+> RC4 est faible et n'est pas utilisé par WPA3.
 = SAE replaces the PSK four-way handshake exchange that WPA2 exposes to offline guessing.
 ? A public code repository contains a cloud access key. What should the owner do first?
 + Revoke and rotate the key
+> Seule la révocation rend la clé inutilisable, car elle a pu être copiée.
 - Delete the line in a new commit
+> La clé reste visible dans l'historique Git.
 - Make the repository private and wait
+> Des robots l'ont peut-être déjà récupérée.
 - Rename the cloud account
+> Renommer le compte ne change pas la clé.
 = The key remains in the history and may already be copied. Only revocation makes it unusable.
+? A mobile app stores its login token in a plain text file on the phone. Which weakness is this?
++ Insecure data storage
+> Un secret en clair peut être lu par un voleur ou un logiciel malveillant.
+- Insecure communication
+> Il s'agirait d'un transfert non chiffré sur le réseau.
+- Code tampering
+> Il s'agirait d'une application modifiée.
+- Bluesnarfing
+> C'est un vol de données par Bluetooth.
+= Secrets belong in the platform's protected storage, such as Android Keystore or iOS Keychain.
 ## 6
 * Symmetric: AES, 3DES (legacy). Asymmetric: RSA, ECC, Diffie-Hellman (key agreement). Hash: SHA-256; MD5 and SHA-1 are weak.
 * PKI: CA issues certificates, RA verifies identity, CRL and OCSP handle revocation.
 ? Which algorithm is designed to agree on a shared secret over an insecure channel?
 + Diffie-Hellman
+> Diffie-Hellman permet de convenir d'un secret sans jamais le transmettre.
 - SHA-256
+> SHA-256 est une fonction de hachage.
 - AES
+> AES chiffre avec une clé déjà partagée.
 - MD5
+> MD5 est un hachage obsolète.
 = Diffie-Hellman derives a common key without transmitting it. Without authentication it is exposed to on-path attacks.
 ? Two different files produce the same MD5 value. What is this called?
 + A collision
+> Deux contenus différents, une même empreinte : c'est une collision.
 - A birthday
+> L'« anniversaire » est le nom du paradoxe utilisé pour les trouver.
 - A salt
+> Un sel est une valeur ajoutée avant hachage.
 - A key clustering
+> Le regroupement de clés concerne deux clés qui donnent le même chiffré.
 = Practical collisions exist for MD5, which is why it must not be used for signatures.
+? A website must prove its identity to visitors. What does its certificate contain for that purpose?
++ Its public key, signed by a trusted authority
+> L'autorité certifie que cette clé publique appartient bien à ce site.
+- Its private key, encrypted
+> Une clé privée ne figure jamais dans un certificat.
+- The visitors' passwords
+> Un certificat ne contient aucune donnée d'utilisateur.
+- A shared symmetric key
+> La clé de session est négociée à chaque connexion.
+= The authority's signature binds the public key to the domain name. The private key never leaves the server.
+? Which attack compares known plaintext and its ciphertext to find the key?
++ Known-plaintext attack
+> L'attaquant possède des couples texte clair et texte chiffré.
+- Ciphertext-only attack
+> Ici, il n'aurait que le texte chiffré.
+- Replay attack
+> Le rejeu renvoie un message capturé, sans chercher la clé.
+- Side-channel attack
+> Elle exploite le temps de calcul ou la consommation électrique.
+= The attacker holds matching pairs. In a chosen-plaintext attack, the attacker also picks the plaintext.
 ~ footprinting :: prise d'empreinte
 ~ eavesdropping :: écoute clandestine
 ~ payload :: charge utile

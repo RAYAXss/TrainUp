@@ -4,6 +4,7 @@ import { CERTS, LEVELS, TRACKS, type Cert, type TrackId } from "../catalog.ts";
 import { Badge } from "../components/Badge.tsx";
 import { Cat } from "../components/Cat.tsx";
 import { Blueprint, allWeights, useTitle } from "../components/ui.tsx";
+import { themeId } from "../lib/awards.ts";
 import { TOTAL, bestScore, countFor, masteredCount, masteryOf, useStore, useT } from "../lib/store.ts";
 
 export function CertRow({ cert, desc }: { cert: Cert; desc?: boolean }) {
@@ -12,6 +13,7 @@ export function CertRow({ cert, desc }: { cert: Cert; desc?: boolean }) {
   const n = countFor(cert);
   const done = masteredCount(s, cert);
   const best = bestScore(s, cert.id);
+  const won = cert.domains.filter((_, d) => themeId(cert.id, d) in s.awards).length;
   return (
     <li>
       <Link to={`/c/${cert.id}`} className="cert-row">
@@ -20,8 +22,9 @@ export function CertRow({ cert, desc }: { cert: Cert; desc?: boolean }) {
           <b>{cert.name}</b>
           {desc && <span className="cert-desc">{t(cert.desc)}</span>}
           <span className="cert-meta">
-            <span>{t(LEVELS[cert.level])}</span>
+            {!done && <span>{t(LEVELS[cert.level])}</span>}
             <span>{done ? t(`${done} sur ${n} maîtrisées`, `${done} of ${n} mastered`) : t(`${n} questions`, `${n} questions`)}</span>
+            {won > 0 && <span>{t(`${won} badge${won > 1 ? "s" : ""} sur ${cert.domains.length}`, `${won} of ${cert.domains.length} badges`)}</span>}
             {best >= 0 && <span>{t(`Meilleur score ${best} %`, `Best score ${best}%`)}</span>}
           </span>
           <Blueprint cert={cert} fill={masteryOf(s, cert)} weights={allWeights(cert)}
@@ -78,8 +81,8 @@ export function Catalog() {
         </div>
       )}
       <p className="muted legend">{t(
-        "Chaque barre représente le programme de l'examen : un segment par domaine, large comme son poids. Elle se remplit avec les questions que vous maîtrisez. Le badge se colore quand vous réussissez un examen blanc.",
-        "Each bar shows the exam outline: one segment per domain, as wide as its weight. It fills with the questions you have mastered. The badge lights up when you pass a mock exam.")}</p>
+        "Chaque barre représente le programme de l'examen : un segment par domaine, large comme son poids. Elle se remplit avec les questions que vous maîtrisez. Le sceau se colore quand vous réussissez un examen blanc, et devient doré avec le badge premium.",
+        "Each bar shows the exam outline: one segment per domain, as wide as its weight. It fills with the questions you have mastered. The seal lights up when you pass a mock exam, and turns gold with the premium badge.")}</p>
     </main>
   );
 }

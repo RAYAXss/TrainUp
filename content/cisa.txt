@@ -5,34 +5,64 @@
 * Compliance testing checks that controls operate; substantive testing checks the data itself.
 ? Which document gives the internal audit function its authority?
 + The audit charter
+> La charte définit la mission, l'autorité et la responsabilité de l'audit, et est approuvée au plus haut niveau.
 - The audit programme
+> Le programme décrit les travaux d'un audit, pas l'autorité de la fonction.
 - The engagement letter of a supplier
+> La lettre de mission d'un fournisseur ne concerne pas l'audit interne.
 - The IT strategic plan
+> Le plan stratégique informatique fixe des objectifs, pas des pouvoirs d'audit.
 = The charter defines purpose, authority and responsibility and is approved at the highest level.
 ? An IS auditor tests whether new user accounts were approved according to procedure. What type of test is this?
 + Compliance test
+> On vérifie que la procédure d'approbation a été suivie : c'est un test de conformité.
 - Substantive test
+> Un test substantif vérifierait l'exactitude de montants ou de transactions.
 - Stress test
+> Un test de charge mesure la résistance d'un système.
 - Regression test
+> Un test de non-régression concerne une modification logicielle.
 = It verifies that a control operated. A substantive test would verify the accuracy of transactions or balances.
 ? Which component of audit risk can the auditor directly reduce by doing more testing?
 + Detection risk
+> Plus de tests réduisent le risque de ne pas voir une erreur : le risque de non-détection.
 - Inherent risk
+> Le risque inhérent tient à l'activité elle-même.
 - Control risk
+> Le risque de contrôle dépend des mesures de l'organisation.
 - Business risk
+> Le risque métier appartient à la direction.
 = Inherent and control risk belong to the organisation. More or better testing lowers the chance of missing an error.
 ? Which evidence is the most reliable?
 + A confirmation obtained directly from an independent third party
+> Une source indépendante, reçue directement par l'auditeur, est la plus fiable.
 - An oral statement from the process owner
+> Une déclaration orale n'est pas vérifiable seule.
 - A screenshot supplied by the auditee
+> Une capture fournie par l'audité peut être modifiée ou choisie.
 - A procedure written last year
+> Une procédure dit ce qui devrait se faire, pas ce qui se fait.
 = Independence of the source and direct receipt by the auditor increase reliability.
 ? Management disagrees with a finding during the closing meeting. What should the auditor do?
 + Re-examine the evidence and keep the finding if it is supported
+> Un constat repose sur des preuves : on les réexamine et on le garde s'il est fondé.
 - Delete the finding to maintain good relations
+> Retirer un constat fondé viole l'objectivité.
 - Report the disagreement to the press
+> L'audit est confidentiel.
 - Lower the rating as a compromise
+> Une note ne se négocie pas : elle découle des faits.
 = Findings rest on evidence. Management's response can be included in the report.
+? An auditor helped design a system last year and is now asked to audit it. What should happen first?
++ Disclose the impairment of independence
+> On ne peut pas auditer objectivement son propre travail : il faut le signaler avant tout.
+- Start quickly, since the system is known
+> La connaissance du système ne remplace pas l'indépendance.
+- Reduce the sample size
+> L'échantillon n'a rien à voir avec l'indépendance.
+- Audit only the documentation
+> Le conflit resterait le même.
+= Auditors cannot objectively assess their own work. Management must be told so that another auditor can be assigned.
 ## 1
 * IT governance: strategic alignment, value delivery, risk and resource management, performance measurement.
 * The board is accountable; the IT steering committee oversees; management executes.
@@ -40,28 +70,54 @@
 * Outsourcing transfers the work, not the accountability.
 ? What is the best evidence that IT strategy is aligned with the business?
 + IT plans derived from and reviewed against business objectives
+> La traçabilité entre objectifs de l'entreprise et projets informatiques prouve l'alignement.
 - A larger IT budget than last year
+> Dépenser plus ne veut pas dire dépenser utilement.
 - Adoption of the latest technologies
+> La nouveauté n'est pas un objectif métier.
 - A low number of IT staff
+> L'effectif ne dit rien de l'orientation.
 = Alignment is shown by traceability between business goals and IT initiatives.
 ? In a small company, one person develops code and moves it to production. Which compensating control is most appropriate?
 + Independent review of change logs
+> Une revue indépendante des journaux détecte un changement non autorisé.
 - A longer password for the developer
+> Un mot de passe plus long n'empêche pas un développeur légitime d'agir seul.
 - More disk space for source code
+> L'espace disque est sans rapport.
 - An annual training course
+> La formation ne détecte rien.
 = When segregation is not feasible, independent monitoring helps detect unauthorised changes.
 ? A process is outsourced to a cloud provider. Who remains accountable for protecting the data?
 + The organisation that outsourced the process
+> On peut déléguer une tâche, jamais la responsabilité finale.
 - The cloud provider
+> Le fournisseur répond du contrat, mais l'entreprise répond devant ses clients.
 - The Internet service provider
+> L'opérateur transporte seulement le trafic.
 - The external auditor
+> L'auditeur donne une opinion, sans porter la responsabilité.
 = Responsibility for tasks can be delegated by contract, but accountability cannot.
 ? What should an auditor review first when evaluating an outsourced service?
 + The contract and service-level agreement
+> Le contrat fixe les obligations, le droit d'audit et les niveaux de service : c'est le point de départ.
 - The provider's advertising
+> La publicité n'engage pas le fournisseur.
 - The provider's office layout
+> L'agencement des bureaux est secondaire.
 - The list of the provider's customers
+> La liste des clients ne dit rien de vos garanties.
 = The contract defines obligations, audit rights and measurable service levels.
+? An IT department measures only server uptime. What is missing to show value to the business?
++ Indicators linked to business outcomes
+> Il faut relier l'informatique aux résultats, comme les délais de traitement ou la satisfaction.
+- A second uptime tool
+> Mesurer deux fois la même chose n'apporte rien.
+- More frequent uptime reports
+> La fréquence ne change pas la nature de l'indicateur.
+- A list of server models
+> C'est un inventaire, pas une mesure de valeur.
+= Uptime is an operational metric. A balanced scorecard adds business, user and improvement views.
 ## 2
 * Feasibility study and business case come before acquisition or development.
 * Testing order: unit, integration, system, user acceptance. Users sign off on UAT.
@@ -69,28 +125,54 @@
 * Post-implementation review checks whether expected benefits were achieved.
 ? Which changeover method is generally the least risky for a critical payroll system?
 + Parallel changeover
+> Les deux systèmes tournent ensemble : on compare les résultats et on garde un repli.
 - Abrupt changeover
+> Une bascule brutale n'offre aucun repli.
 - Direct cutover on a Friday
+> Une coupure directe un vendredi reste une bascule brutale, avec moins de monde disponible.
 - Big-bang deployment
+> Le « big bang » bascule tout d'un coup : le plus risqué.
 = Running old and new systems together allows results to be compared and a fallback to be kept.
 ? Who should approve the results of user acceptance testing?
 + The business users or process owner
+> Les utilisateurs métier confirment que le système répond à leur besoin.
 - The development team
+> Les développeurs jugeraient leur propre travail.
 - The network administrator
+> L'administrateur réseau ne connaît pas le besoin métier.
 - The IS auditor
+> L'auditeur perdrait son indépendance.
 = Users confirm the system meets their needs. Approval by the auditor would impair independence.
 ? What is the main purpose of a post-implementation review?
 + To determine whether objectives and benefits were achieved
+> Le bilan compare les résultats aux objectifs et aux bénéfices annoncés.
 - To write the source code documentation
+> La documentation du code se fait pendant le développement.
 - To choose the programming language
+> Le langage est choisi au début.
 - To train the support team
+> La formation du support précède la mise en service.
 = It compares outcome with the business case and draws lessons for later projects.
 ? Requirements keep being added to a project without formal approval. What is this risk called?
 + Scope creep
+> L'ajout incontrôlé d'exigences est la dérive du périmètre.
 - Critical path
+> Le chemin critique est la suite de tâches qui fixe la durée du projet.
 - Function point
+> Le point de fonction mesure la taille d'un logiciel.
 - Regression
+> Une régression est un défaut créé par un changement.
 = Uncontrolled additions threaten schedule and budget. Formal change control is the countermeasure.
+? Test data for a new HR system is copied from production. What should the auditor check first?
++ That personal data was masked
+> Les environnements de test sont moins protégés : les données réelles doivent être masquées.
+- That the copy was fast
+> La vitesse n'est pas un risque.
+- That the database is large enough
+> Le volume concerne la performance, pas la confidentialité.
+- That testers are employees
+> Même des employés n'ont pas à voir ces données.
+= Test environments are usually less protected, so real personal data must be anonymised or masked.
 ## 3
 * Job scheduling, capacity planning, incident, problem, change and patch management keep operations reliable.
 * An incident is an interruption; a problem is its underlying cause.
@@ -98,34 +180,64 @@
 * Backups must be tested by restoring them and stored away from the primary site.
 ? What is the best way to verify that backups are usable?
 + Perform periodic restoration tests
+> Seule une restauration prouve que les données sont récupérables.
 - Review the backup schedule
+> Un planning dit quand on sauvegarde, pas si c'est utilisable.
 - Check that backup jobs end without error
+> Une tâche sans erreur peut produire une sauvegarde inexploitable.
 - Count the number of tapes
+> Compter des bandes ne teste pas leur contenu.
 = Only a restore proves the data can be recovered within the required time.
 ? The same server crashes every week and is restarted each time. Which process should find the root cause?
 + Problem management
+> La gestion des problèmes cherche la cause profonde des incidents répétés.
 - Incident management
+> La gestion des incidents rétablit le service : c'est le redémarrage.
 - Release management
+> La gestion des mises en production déploie des versions.
 - Capacity management
+> La gestion de la capacité prévoit les ressources.
 = Incident management restores service. Problem management looks for and removes the underlying cause.
 ? A business can tolerate losing at most 15 minutes of transactions. What does this value define?
 + The recovery point objective
+> Une perte de données maximale, en temps : c'est le RPO.
 - The recovery time objective
+> Le RTO mesure le délai de reprise.
 - The maximum tolerable downtime
+> Le MTD est l'arrêt maximal tolérable.
 - The mean time between failures
+> Le MTBF mesure la fiabilité du matériel.
 = RPO concerns data loss and determines the replication or backup frequency.
 ? An auditor finds that an emergency change was made without prior approval. What matters most?
 + That it was documented and approved afterwards
+> L'urgence permet d'agir vite, à condition de documenter et d'approuver ensuite.
 - That the change was made at night
+> L'heure du changement importe peu.
 - That the developer was experienced
+> L'expérience ne remplace pas un contrôle.
 - That the system did not restart
+> L'absence de panne ne prouve pas que le changement était correct.
 = Emergency procedures allow quick action, but retrospective documentation, review and approval are required.
 ? Which recovery site option has power and space but no equipment installed?
 + Cold site
+> Un site froid n'a que l'espace et l'énergie : le moins cher, mais le plus lent.
 - Warm site
+> Un site tiède contient déjà une partie du matériel.
 - Hot site
+> Un site chaud est prêt à fonctionner.
 - Mirrored site
+> Un site miroir est identique et synchronisé en permanence.
 = A cold site is the cheapest and slowest to activate.
+? Backups are stored in the same building as the servers. What is the main risk?
++ One disaster could destroy both
+> Un incendie ou une inondation toucherait à la fois l'original et la copie.
+- Restores would be too slow
+> Une copie proche se restaure au contraire rapidement.
+- Backups could not be encrypted
+> Le lieu n'empêche pas le chiffrement.
+- The backup licence would expire
+> La licence ne dépend pas du lieu.
+= An off-site or cloud copy is needed so that a local event does not destroy original and backup together.
 ## 4
 * Data classification drives access and protection. The data owner decides on access rights.
 * Encryption: public key of the recipient for confidentiality, private key of the sender for signature.
@@ -133,33 +245,53 @@
 * Logs must be protected from alteration and reviewed.
 ? Who should decide which employees may access a set of financial data?
 + The data owner
+> Le propriétaire répond des données : il décide des accès.
 - The help desk
+> Le support exécute les demandes approuvées.
 - The database administrator
+> L'administrateur de base applique la décision.
 - The IS auditor
+> L'auditeur doit rester indépendant des décisions.
 = The owner is accountable for the data. Administrators implement the decision.
 ? Which finding about system logs should concern an auditor the most?
 + Administrators can modify logs of their own actions
+> Si un administrateur peut modifier ses propres traces, plus rien n'est imputable.
 - Logs are kept in a compressed format
+> La compression n'altère pas le contenu.
 - Logs are reviewed weekly rather than daily
+> Une revue hebdomadaire est moins grave qu'un journal falsifiable.
 - Logs are stored on a separate server
+> Un serveur séparé est une bonne pratique.
 = If privileged users can alter the logs, accountability is lost. A separate server is in fact good practice.
 ? Which control best prevents an unauthorised person from following an employee into the data centre?
 + A mantrap
+> Un sas ne laisse passer qu'une personne à la fois.
 - A visitor logbook
+> Un registre repose sur l'honnêteté du visiteur.
 - A CCTV camera
+> Une caméra constate après coup.
 - A fire door
+> Une porte coupe-feu protège du feu, pas des intrus.
 = A mantrap lets one person through at a time. CCTV is detective; a logbook relies on honesty.
 ? To send a confidential message to Bob with public key cryptography, which key does Alice use?
 + Bob's public key
+> On chiffre avec la clé publique de Bob : lui seul a la clé privée pour lire.
 - Bob's private key
+> La clé privée de Bob ne sort jamais de chez lui.
 - Alice's private key
+> Avec sa clé privée, Alice signerait le message.
 - Alice's public key
+> Chiffré avec la clé publique d'Alice, seul Alice pourrait le lire.
 = Only Bob's private key can decrypt it. Signing would use Alice's private key.
 ? What is the most effective control when an employee is dismissed?
 + Immediate revocation of all access rights
+> Retirer aussitôt tous les accès empêche tout abus.
 - A reminder of the confidentiality policy
+> Un rappel n'empêche rien techniquement.
 - An interview one month later
+> Un mois plus tard, le mal peut être fait.
 - A change of the employee's job title
+> Changer un titre ne retire aucun droit.
 = Prompt removal of logical and physical access prevents misuse by a departing employee.
 ~ auditee :: audité
 ~ finding :: constat

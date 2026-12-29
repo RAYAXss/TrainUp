@@ -10,6 +10,8 @@ export interface Question {
   why: string;
   /** Pourquoi chaque mauvaise réponse est fausse (facultatif) */
   whyNot?: string[];
+  /** Justification en français de chaque réponse, dans l'ordre de `a` */
+  fr?: (string | undefined)[];
   context?: string;
   audio?: string;
   ref?: string;
@@ -59,6 +61,7 @@ export function parseBank(src: string): Bank {
     else if (tag === "@") q.audio = text;
     else if (tag === "+") { if (q.a.length) fail("la bonne réponse doit venir en premier"); q.a.push(text); }
     else if (tag === "-") { if (!q.a.length) fail("la bonne réponse doit venir en premier"); q.a.push(text); }
+    else if (tag === ">") { if (!q.a.length) fail("justification sans réponse"); (q.fr ??= [])[q.a.length - 1] = text; }
     else if (tag === "=") q.why = text;
     else fail(`préfixe inconnu « ${tag} »`);
   });
@@ -80,7 +83,7 @@ export function parseIso(file: IsoFile, lang: "fr" | "en"): Bank {
     questions: file.questions.map((q) => {
       const sc = q.sc ? file.scenarios[q.sc] : undefined;
       return {
-        id: q.id, d: q.d, ref: q.ref, ...q[lang],
+        id: q.id, d: q.d, ref: q.ref, ...q[lang], fr: [q.fr.why, ...q.fr.whyNot],
         scenario: sc && { title: sc.title[lang], text: sc.text[lang] },
       };
     }),

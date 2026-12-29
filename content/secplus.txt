@@ -6,40 +6,74 @@
 * Hashing gives integrity, salting defeats rainbow tables, a digital signature is a hash encrypted with the sender's private key.
 ? A company posts "Premises under video surveillance" signs around its building, but the cameras are not yet installed. Which control type do the signs represent?
 + Deterrent
+> Un panneau décourage l'attaquant sans rien bloquer ni enregistrer : c'est une mesure dissuasive.
 - Detective
+> Une mesure détective repère un événement ; sans caméra installée, rien n'est détecté.
 - Corrective
+> Une mesure corrective répare après l'incident ; un panneau ne répare rien.
 - Compensating
+> Une mesure compensatoire remplace une mesure principale impossible à appliquer, ce qui n'est pas le cas ici.
 = A sign discourages an attacker without stopping or recording anything. Cameras would be detective once they are recording.
 ? Alice wants Bob to be able to verify that a message really came from her and was not altered. Which key does she use to sign it?
 + Her own private key
+> On signe avec sa clé privée. Toute personne qui a la clé publique d'Alice peut alors vérifier l'origine et l'intégrité.
 - Her own public key
+> La clé publique d'Alice sert à vérifier la signature ; tout le monde l'a, elle ne prouve donc rien.
 - Bob's public key
+> La clé publique de Bob servirait à chiffrer un message que lui seul peut lire.
 - Bob's private key
+> Seul Bob possède sa clé privée ; Alice ne doit jamais y avoir accès.
 = Signing uses the sender's private key, so anyone holding the matching public key can verify origin and integrity. Bob's public key would be used to encrypt for confidentiality.
 ? In a Zero Trust architecture, which component actually allows or blocks the connection between a subject and a resource?
 + Policy enforcement point
+> Le point d'application (PEP) est placé sur le chemin des données : c'est lui qui ouvre ou coupe la connexion.
 - Policy engine
+> Le moteur de règles décide, mais n'agit pas sur le trafic.
 - Policy administrator
+> L'administrateur de règles transmet la décision au point d'application.
 - Identity provider
+> Le fournisseur d'identité authentifie le sujet ; il ne filtre pas l'accès à la ressource.
 = The policy engine decides, the policy administrator communicates the decision, and the enforcement point applies it on the data plane.
 ? Why is a unique salt added to each password before hashing?
 + To make precomputed hash tables useless and hide identical passwords
+> Avec un sel unique, deux mots de passe identiques ont des empreintes différentes, et les tables précalculées ne servent plus.
 - To allow the original password to be recovered by an administrator
+> Un hachage est à sens unique, avec ou sans sel : personne ne retrouve le mot de passe.
 - To make the hash calculation faster on the authentication server
+> Le sel n'accélère rien ; on cherche même des fonctions lentes, comme bcrypt ou Argon2.
 - To encrypt the password database while it is stored on disk
+> Saler n'est pas chiffrer : la base reste lisible si le disque n'est pas chiffré par ailleurs.
 = A unique salt makes each hash different even for identical passwords, so rainbow tables no longer work. Hashes remain one-way.
 ? A legacy medical device cannot be patched. The team places it on an isolated VLAN with strict firewall rules. What kind of control is this?
 + Compensating
+> La correction idéale (le correctif) est impossible, donc l'isolement apporte une protection de remplacement : mesure compensatoire.
 - Directive
+> Une mesure directive est une consigne, comme une politique ou une procédure.
 - Deterrent
+> Une mesure dissuasive cherche à décourager ; un VLAN isolé bloque réellement.
 - Corrective
+> Une mesure corrective intervient après un incident pour rétablir la situation.
 = A compensating control provides alternative protection when the primary control (patching) is not feasible.
 ? Which technology lets a client check the revocation status of a single certificate in near real time, without downloading a full list?
 + OCSP
+> OCSP interroge un serveur sur un seul certificat et répond presque en temps réel.
 - CRL
+> La CRL est la liste complète des certificats révoqués, à télécharger périodiquement.
 - CSR
+> Un CSR est une demande de création de certificat, pas une vérification.
 - PKCS #12
+> PKCS #12 est un format de fichier qui regroupe un certificat et sa clé privée.
 = OCSP queries a responder about one certificate. A CRL is the full list; a CSR is a request for a new certificate.
+? A bank wants a method that proves a file has not changed, without hiding its content. Which mechanism is enough?
++ Hashing
+> Une empreinte change dès qu'un seul bit change : elle prouve l'intégrité sans cacher le contenu.
+- Symmetric encryption
+> Le chiffrement cache le contenu, ce qui n'est pas demandé.
+- Tokenization
+> La tokenisation remplace une donnée sensible par une autre valeur.
+- Key escrow
+> Le séquestre confie une copie des clés à un tiers.
+= A hash changes as soon as one bit changes, so comparing digests proves integrity. It does not hide the data.
 ## 1
 * Threat actors differ by resources, sophistication and motivation: nation-state, organized crime, hacktivist, insider, unskilled attacker, shadow IT.
 * Social engineering: phishing, vishing, smishing, pretexting, business email compromise, watering hole, typosquatting.
@@ -48,46 +82,74 @@
 * Mitigations: segmentation, least privilege, patching, allow lists, hardening, encryption, monitoring.
 ? Logs show one failed login attempt for each of 4,000 accounts, all using the same password. What is happening?
 + Password spraying
+> Un même mot de passe essayé une fois sur beaucoup de comptes : c'est la pulvérisation, qui évite le verrouillage.
 - Credential stuffing
+> Le credential stuffing rejoue des couples identifiant/mot de passe volés, donc avec des mots de passe différents.
 - Rainbow table attack
+> Une table arc-en-ciel s'utilise hors ligne sur des empreintes volées ; il n'y aurait aucune connexion dans les journaux.
 - Brute force on one account
+> Une force brute sur un compte montrerait beaucoup d'échecs pour ce seul compte.
 = Spraying tries one common password across many accounts to stay under lockout thresholds. Credential stuffing uses known username/password pairs from a breach.
 ? Employees of an energy company are infected after visiting a legitimate industry forum that had been compromised. Which attack is this?
 + Watering hole
+> L'attaquant piège un site légitime que ses cibles fréquentent déjà : c'est le « point d'eau ».
 - Typosquatting
+> Le typosquatting repose sur un nom de domaine mal orthographié ; ici le vrai forum est compromis.
 - Whaling
+> Le whaling est un hameçonnage qui vise un dirigeant précis.
 - Pretexting
+> Le pretexting consiste à inventer un scénario pour obtenir une information.
 = A watering hole attack compromises a site the targets already trust and visit. Typosquatting relies on a misspelled look-alike domain.
 ? A web server log contains the request below. Which attack is being attempted?
 | GET /view?file=../../../../etc/passwd HTTP/1.1
 + Directory traversal
+> Les séquences `../` remontent dans l'arborescence pour sortir du dossier web et lire un fichier du système.
 - Cross-site scripting
+> Un XSS contiendrait du code de script destiné au navigateur.
 - SQL injection
+> Une injection SQL contiendrait des fragments de requête, comme `' OR 1=1`.
 - Buffer overflow
+> Un débordement de tampon enverrait une donnée trop longue pour la mémoire prévue.
 = The `../` sequences try to climb out of the web root to read an operating system file.
 ? A finance clerk receives an email from the "CEO" asking for an urgent wire transfer. The message comes from the CEO's real, compromised mailbox. What is the best description?
 + Business email compromise
+> La fraude au président par messagerie (BEC) exploite une boîte professionnelle réelle ou bien imitée pour obtenir un paiement.
 - Smishing
+> Le smishing passe par SMS, pas par e-mail.
 - Watering hole attack
+> Le point d'eau compromet un site web visité par les cibles.
 - Domain hijacking
+> Le détournement de domaine vole l'enregistrement du nom de domaine, pas une boîte aux lettres.
 = BEC abuses a real or convincingly impersonated business mailbox to obtain payments or data.
 ? Malware hides by modifying the operating system kernel so that its processes no longer appear in system tools. What type of malware is it?
 + Rootkit
+> Un rootkit agit au niveau du noyau pour se cacher des outils du système.
 - Worm
+> Un ver se définit par sa propagation automatique, pas par sa dissimulation.
 - Logic bomb
+> Une bombe logique attend une date ou une condition pour se déclencher.
 - Spyware
+> Un logiciel espion collecte des informations, mais sans forcément modifier le noyau.
 = A rootkit operates with high privileges and conceals its presence. A logic bomb waits for a trigger; a worm self-replicates.
 ? A vulnerability is being exploited before the vendor knows about it or has released a fix. What is this called?
 + Zero-day
+> L'éditeur a eu « zéro jour » pour corriger : aucun correctif n'existe encore.
 - Legacy vulnerability
+> Une vulnérabilité ancienne est connue, souvent sur un produit qui n'est plus maintenu.
 - Misconfiguration
+> Une mauvaise configuration vient de l'exploitant, pas d'un défaut inconnu du produit.
 - Supply chain attack
+> Une attaque de la chaîne logistique passe par un fournisseur, ce que l'énoncé ne dit pas.
 = The vendor has had "zero days" to fix it, so patching is not yet possible and other mitigations are needed.
 ? Which mitigation best limits lateral movement after a workstation has been compromised?
 + Network segmentation
+> La segmentation limite les systèmes accessibles depuis le poste compromis.
 - Full disk encryption
+> Le chiffrement du disque protège un appareil perdu ou volé, pas un réseau en activité.
 - Longer log retention
+> Des journaux conservés plus longtemps aident l'enquête, sans bloquer l'attaquant.
 - Data masking
+> Le masquage cache des données affichées ; il n'empêche pas de passer d'une machine à l'autre.
 = Segmentation restricts which systems the attacker can reach. Disk encryption protects lost devices, not live networks.
 ## 2
 * Cloud responsibility matrix: the provider secures the cloud, the customer always keeps responsibility for its data and access.
@@ -96,34 +158,64 @@
 * Resilience: load balancing vs clustering; hot, warm and cold sites; backups, snapshots, replication, UPS and generators.
 ? A company needs a recovery site that can take over within minutes, with live data already replicated. Which one should it choose?
 + Hot site
+> Un site chaud est équipé et ses données sont déjà à jour : la reprise prend quelques minutes.
 - Warm site
+> Un site tiède a du matériel, mais il faut encore restaurer les données : comptez des heures ou des jours.
 - Cold site
+> Un site froid n'offre guère que l'espace et l'électricité.
 - Mobile site
+> Un site mobile doit être transporté et installé avant de servir.
 = A hot site is fully equipped with current data. A warm site needs data restoration; a cold site offers little more than space and power.
 ? A payment application replaces card numbers with random values that map back to the originals in a secure vault. What is this technique?
 + Tokenization
+> Un jeton est une valeur aléatoire sans lien mathématique avec la carte ; seul le coffre fait la correspondance.
 - Hashing
+> Un hachage se calcule à partir de la donnée et ne permet pas de la retrouver dans un coffre.
 - Steganography
+> La stéganographie cache un message dans un autre fichier, une image par exemple.
 - Obfuscation
+> L'obfuscation rend une donnée ou un code difficile à lire, sans table de correspondance sécurisée.
 = Tokens have no mathematical relationship with the original data; only the vault can map them back.
 ? In an SaaS model, which responsibility always stays with the customer?
 + Managing its data and user access
+> Quel que soit le modèle, le client choisit les données déposées et les personnes qui y accèdent.
 - Patching the application servers
+> En SaaS, le fournisseur met à jour les serveurs de l'application.
 - Securing the physical data centre
+> La sécurité physique du centre de données relève toujours du fournisseur cloud.
 - Updating the hypervisor
+> L'hyperviseur est géré par le fournisseur dans tous les modèles cloud.
 = Whatever the service model, the customer decides who has access and what data is stored.
 ? Where should a web server that must be reachable from the Internet be placed?
 + In a screened subnet
+> Le sous-réseau filtré (DMZ) expose le serveur sans ouvrir l'accès direct au réseau interne.
 - On the internal server VLAN
+> Dans le VLAN interne, un serveur compromis donnerait accès aux autres serveurs.
 - On the management network
+> Le réseau d'administration est le plus sensible : il ne doit jamais être exposé.
 - On an air-gapped network
+> Un réseau totalement isolé n'est, par définition, pas joignable depuis Internet.
 = A screened subnet (DMZ) isolates public services so that a compromise does not give direct access to the internal network.
 ? Which device can inspect HTTP requests and block SQL injection attempts against a web application?
 + Web application firewall
+> Un WAF travaille en couche 7 : il comprend le contenu HTTP et reconnaît une injection.
 - Stateless packet filter
+> Un filtre sans état ne voit que les adresses et les ports.
 - Layer 2 switch
+> Un commutateur de couche 2 ne connaît que les adresses MAC.
 - Jump server
+> Un serveur de rebond sert à administrer des machines, pas à inspecter le trafic web.
 = A WAF works at layer 7 and understands HTTP content. A stateless filter only looks at addresses and ports.
+? A factory runs industrial controllers that must never lose network access, even during a firewall failure. How should the firewall fail?
++ Fail open, with compensating monitoring
+> La disponibilité prime ici : le trafic continue de passer, et la surveillance compense le risque.
+- Fail closed, whatever the impact
+> Tout serait coupé, y compris les automates : c'est l'inverse du besoin.
+- Fail over to a cold site
+> Un site froid met des jours à démarrer.
+- Fail secure, with a manual restart
+> « Fail secure » bloque le trafic, comme « fail closed ».
+= Availability and safety come first for industrial systems, so traffic must continue. Fail closed favours confidentiality.
 ## 3
 * Vulnerability management: identify, analyse (CVSS, exposure), remediate, validate, report. Beware of false positives.
 * Incident response: preparation, detection, analysis, containment, eradication, recovery, lessons learned.
@@ -132,45 +224,73 @@
 * Forensics: legal hold, chain of custody, order of volatility.
 ? During an incident, an infected host has just been disconnected from the network. Which phase is this?
 + Containment
+> Couper l'hôte du réseau arrête la propagation : c'est le confinement.
 - Eradication
+> L'éradication supprime la cause, par exemple le logiciel malveillant ; elle vient après.
 - Recovery
+> La reprise remet le service en production, une fois la menace retirée.
 - Preparation
+> La préparation a lieu avant l'incident : plans, outils, exercices.
 = Containment stops the spread. Eradication then removes the cause, and recovery restores service.
 ? Which combination is true multifactor authentication?
 + A password and a fingerprint
+> Le mot de passe est ce que l'on sait, l'empreinte ce que l'on est : deux catégories différentes.
 - A password and a PIN
+> Mot de passe et code PIN sont tous deux « ce que l'on sait ».
 - A smart card and a hardware token
+> Carte à puce et jeton matériel sont tous deux « ce que l'on possède ».
 - A fingerprint and a face scan
+> Empreinte et visage sont tous deux « ce que l'on est ».
 = Factors must come from different categories: something you know and something you are. The other pairs use the same category twice.
 ? Which DNS-published policy tells receiving servers to quarantine or reject mail that fails SPF and DKIM alignment?
 + DMARC
+> DMARC s'appuie sur SPF et DKIM, puis indique quoi faire des messages en échec : rien, quarantaine ou rejet.
 - DNSSEC
+> DNSSEC signe les enregistrements DNS ; il ne donne aucune consigne sur le courrier.
 - S/MIME
+> S/MIME chiffre et signe un message, sans politique publiée dans le DNS.
 - DHCP snooping
+> Le DHCP snooping bloque les faux serveurs DHCP sur un réseau local.
 = DMARC builds on SPF and DKIM and defines the action to take, plus reporting. DNSSEC protects DNS records themselves.
 ? An investigator must collect evidence from a running compromised server. What should be captured first?
 + Contents of memory
+> On suit l'ordre de volatilité : la mémoire vive disparaît à l'extinction, on la capture en premier.
 - Files on the hard disk
+> Les fichiers du disque restent après l'arrêt ; ils viennent ensuite.
 - Archived backup tapes
+> Les bandes archivées sont très stables et peuvent attendre.
 - Printed configuration documents
+> Le papier ne disparaît pas : c'est l'élément le moins urgent.
 = Follow the order of volatility: RAM is lost at power-off, whereas disks and archives persist.
 ? A vulnerability scanner reports a missing patch, but the administrator proves it is installed. What is this result?
 + False positive
+> L'outil signale un problème qui n'existe pas : c'est un faux positif.
 - False negative
+> Un faux négatif serait une vraie faille non signalée.
 - True positive
+> Un vrai positif serait une faille réellement présente et signalée.
 - True negative
+> Un vrai négatif serait une absence d'alerte justifiée.
 = The tool reported a problem that does not exist. A false negative would be a real problem that was missed.
 ? Which tool centralises logs from many sources and correlates them to raise alerts?
 + SIEM
+> Un SIEM rassemble les journaux, les corrèle et déclenche des alertes.
 - DLP
+> Une solution DLP empêche la fuite de données sensibles.
 - NAC
+> Le NAC contrôle les appareils à l'entrée du réseau.
 - TPM
+> Un TPM est une puce qui protège des clés de chiffrement.
 = A SIEM aggregates and correlates events. DLP prevents data leakage, NAC controls network admission, and a TPM stores keys in hardware.
 ? An administrator receives elevated rights for two hours, only for the duration of an approved ticket. Which concept is this?
 + Just-in-time access
+> Les droits n'existent que pendant le temps nécessaire : c'est l'accès juste-à-temps.
 - Separation of duties
+> La séparation des tâches répartit une opération sensible entre plusieurs personnes.
 - Discretionary access control
+> Dans le contrôle discrétionnaire, le propriétaire de la ressource accorde les droits à son gré.
 - Federation
+> La fédération permet d'utiliser une identité d'une autre organisation.
 = Just-in-time access removes standing privileges and reduces the exposure window.
 ## 4
 * Governance documents: policy (what and why), standard (mandatory detail), procedure (step by step), guideline (recommendation).
@@ -179,28 +299,64 @@
 * Agreements: SLA (service level), MOU (intent), NDA (confidentiality), BPA (partnership), MSA and SOW (contract terms and work).
 ? A server worth $20,000 would lose 50% of its value in a flood expected once every 10 years. What is the annualised loss expectancy?
 + $1,000
+> SLE = 20 000 × 50 % = 10 000 $. Avec un événement tous les 10 ans (ARO 0,1), ALE = 1 000 $.
 - $10,000
+> 10 000 $ est la perte pour un seul sinistre (SLE), pas la perte annuelle.
 - $2,000
+> 2 000 $ oublie le facteur d'exposition de 50 %.
 - $100,000
+> 100 000 $ multiplie par 10 ans au lieu de diviser.
 = SLE = 20,000 × 0.5 = 10,000. ARO = 0.1. ALE = 10,000 × 0.1 = 1,000.
 ? Which document defines the uptime a provider commits to and the penalties if it is not met?
 + SLA
+> Le SLA fixe des objectifs mesurables, comme la disponibilité, et les pénalités associées.
 - NDA
+> Un NDA protège la confidentialité des échanges.
 - MOU
+> Un MOU exprime une intention commune, en général sans pénalité.
 - AUP
+> Une AUP fixe les règles d'usage pour les utilisateurs.
 = A service-level agreement sets measurable service targets. An MOU expresses intent, and an AUP governs user behaviour.
 ? Under GDPR, which role determines the purposes and means of processing personal data?
 + Data controller
+> Le responsable de traitement décide pourquoi et comment les données sont traitées.
 - Data processor
+> Le sous-traitant agit pour le compte du responsable et sur ses instructions.
 - Data custodian
+> Le dépositaire applique les mesures techniques au quotidien ; ce n'est pas un rôle du RGPD.
 - Data subject
+> La personne concernée est celle dont on traite les données.
 = The controller decides why and how; the processor acts on the controller's behalf.
 ? Which metric defines the maximum amount of data, measured in time, that an organisation accepts to lose?
 + RPO
+> Le RPO est la perte de données maximale acceptée, exprimée en temps ; il fixe la fréquence des sauvegardes.
 - RTO
+> Le RTO est le délai maximal pour rétablir le service.
 - MTTR
+> Le MTTR est le temps moyen de réparation.
 - MTBF
+> Le MTBF est le temps moyen entre deux pannes.
 = The recovery point objective drives backup frequency. RTO is about how quickly service must be restored.
+? A company cancels a planned product because the legal risk is too high. Which risk response is this?
++ Avoidance
+> L'activité est abandonnée, donc le risque disparaît : c'est l'évitement.
+- Transfer
+> Transférer, c'est confier la perte à un tiers, une assurance par exemple.
+- Mitigation
+> Atténuer, c'est continuer en réduisant le risque.
+- Acceptance
+> Accepter, c'est continuer sans mesure supplémentaire.
+= Stopping the activity removes the risk entirely. Mitigation reduces it and transfer shifts the loss.
+? Before signing with a new cloud supplier, a manager wants the right to verify its controls later. What must be added to the contract?
++ A right-to-audit clause
+> Cette clause permet de vérifier, ou de faire vérifier, les mesures du fournisseur.
+- A non-disclosure agreement
+> Un NDA protège les informations échangées, sans donner accès aux contrôles.
+- A statement of work
+> Il décrit les tâches à réaliser et les livrables.
+- A memorandum of understanding
+> Il exprime une intention, souvent sans obligation.
+= Without this clause, the supplier may refuse any verification. An NDA only covers confidentiality.
 ~ breach :: violation / fuite de données
 ~ tailgating :: talonnage (entrer derrière quelqu'un)
 ~ hardening :: durcissement

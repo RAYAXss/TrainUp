@@ -12,9 +12,9 @@ export interface Session {
   cert: string; exam: string; mode: Mode; items: Item[]; index: number;
   start: number; end: number | null; finished: number | null;
 }
-export interface HistoryEntry { date: string; cert: string; exam: string; ok: number; n: number }
+export interface HistoryEntry { date: string; cert: string; exam: string; ok: number; n: number; /** Durée en secondes */ sec?: number }
 
-interface State {
+export interface State {
   lang: Lang; theme: Theme; contentLang: Lang;
   /** Dernier résultat par question : [juste, domaine] */
   last: Record<string, Record<string, [0 | 1, number]>>;
@@ -28,6 +28,12 @@ interface State {
   days: Record<string, [number, number]>;
   /** Question du jour déjà répondue */
   daily: { date: string; cert: string; id: string; answer: number } | null;
+  /** Toutes les réponses données, par domaine : [réponses, réponses justes] */
+  stats: Record<string, Record<number, [number, number]>>;
+  /** Badges obtenus (voir awards.ts) et jour d'obtention. Un badge obtenu le reste. */
+  awards: Record<string, string>;
+  /** Badges gagnés pas encore célébrés */
+  fresh: string[];
 }
 
 export const GOALS = [5, 10, 20, 30];
@@ -35,10 +41,10 @@ export const GOALS = [5, 10, 20, 30];
 const KEY = "trainup.v1";
 const initial: State = {
   lang: "fr", theme: "system", contentLang: "en", last: {}, history: [], session: null,
-  targets: [], goal: 10, days: {}, daily: null,
+  targets: [], goal: 10, days: {}, daily: null, stats: {}, awards: {}, fresh: [],
 };
 /** Ce que « Effacer mes données » remet à zéro, en gardant les préférences */
-export const EMPTY = { last: {}, history: [], session: null, targets: [], days: {}, daily: null } satisfies Partial<State>;
+export const EMPTY = { last: {}, history: [], session: null, targets: [], days: {}, daily: null, stats: {}, awards: {}, fresh: [] } satisfies Partial<State>;
 
 function load(): State {
   try {
@@ -77,15 +83,22 @@ addEventListener("storage", (e) => {
   state = load(); applyTheme(); listeners.forEach((l) => l());
 });
 
+/** Espaces insécables du français, pour ne jamais laisser un « ? » seul en début de ligne */
+export const nbsp = (s: string) => s.replace(/ (?=[?!:;%€»])/g, "\u00a0").replace(/« /g, "«\u00a0");
+
 /** t("texte français", "English text") ou t({ fr, en }) */
 export function useT() {
   const { lang } = useStore();
-  return (fr: string | Txt, en?: string) => typeof fr === "string" ? (lang === "fr" ? fr : en ?? fr) : fr[lang];
+  return (fr: string | Txt, en?: string) => {
+    const s = typeof fr === "string" ? (lang === "fr" ? fr : en ?? fr) : fr[lang];
+    return lang === "fr" ? nbsp(s) : s;
+  };
 }
 
 const COUNTS = counts as Record<string, number[]>;
 export const countFor = (cert: Cert, domains?: number[]) =>
   (domains ?? cert.domains.map((_, i) => i)).reduce((n, d) => n + COUNTS[cert.id][d], 0);
+export const countIn = (cert: Cert, d: number) => COUNTS[cert.id][d];
 export const TOTAL = CERTS.reduce((n, c) => n + countFor(c), 0);
 
 /** Part de questions maîtrisées (dernière réponse juste), par domaine */
@@ -145,14 +158,22 @@ export function importData(text: string): boolean {
     last[cert] = Object.fromEntries(Object.entries(answers).filter((e): e is [string, [0 | 1, number]] =>
       Array.isArray(e[1]) && (e[1][0] === 0 || e[1][0] === 1) && count(e[1][1]) && e[1][1] < c.domains.length));
   }
+  const stats: State["stats"] = {};
+  for (const [cert, byDomain] of Object.entries(isObj(d.stats) ? d.stats : {})) {
+    const c = CERTS.find((x) => x.id === cert);
+    if (!c || !isObj(byDomain)) continue;
+    stats[cert] = Object.fromEntries(Object.entries(byDomain).filter((e): e is [string, [number, number]] =>
+      c.domains[Number(e[0])] !== undefined && Array.isArray(e[1]) && count(e[1][0]) && count(e[1][1])));
+  }
   const list = (v: unknown) => (Array.isArray(v) ? v : []) as unknown[];
   setState({
-    ...EMPTY, last,
+    ...EMPTY, last, stats,
     history: list(d.history).filter((h): h is HistoryEntry => isObj(h) && known(h.cert) && typeof h.exam === "string"
-      && typeof h.date === "string" && !Number.isNaN(Date.parse(h.date)) && count(h.ok) && count(h.n)).slice(0, 100),
+      && typeof h.date === "string" && !Number.isNaN(Date.parse(h.date)) && count(h.ok) && count(h.n) && (h.sec === undefined || count(h.sec))).slice(0, 100),
     targets: [...new Set(list(d.targets).filter(known))],
     days: Object.fromEntries(Object.entries(isObj(d.days) ? d.days : {}).filter((e): e is [string, [number, number]] =>
       /^\d{4}-\d\d-\d\d$/.test(e[0]) && Array.isArray(e[1]) && count(e[1][0]) && count(e[1][1]))),
+    awards: Object.fromEntries(Object.entries(isObj(d.awards) ? d.awards : {}).filter((e): e is [string, string] => typeof e[1] === "string" && /^\d{4}-\d\d-\d\d$/.test(e[1]))),
     goal: GOALS.includes(d.goal as number) ? d.goal as number : state.goal,
     theme: ["system", "light", "dark"].includes(d.theme as string) ? d.theme as Theme : state.theme,
     lang: d.lang === "fr" || d.lang === "en" ? d.lang : state.lang,

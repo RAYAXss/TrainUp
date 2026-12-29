@@ -5,34 +5,64 @@
 * Enterprise architecture and information security architecture are explicit topics in the November 2026 outline.
 ? What should a new information security manager do first when developing a security strategy?
 + Understand the organisation's business objectives
+> La stratégie sert les objectifs de l'entreprise : il faut d'abord les comprendre.
 - Purchase a security monitoring platform
+> Acheter un outil avant la stratégie, c'est commencer par la fin.
 - Copy the strategy of an industry leader
+> La stratégie d'un autre ne reflète ni vos risques ni vos objectifs.
 - Run a penetration test on all systems
+> Un test technique ne dit pas ce que l'entreprise cherche à atteindre.
 = The strategy exists to support the business, so its goals come first. Tools and tests follow from the strategy.
 ? Which is the best indicator that information security governance is effective?
 + Security activities demonstrably support business goals
+> La gouvernance vise l'alignement : c'est lui qu'il faut pouvoir démontrer.
 - No incident has been reported this year
+> Aucun incident signalé peut simplement vouloir dire qu'on ne les détecte pas.
 - The security budget increased
+> Un budget en hausse ne dit rien de son utilité.
 - All staff signed the security policy
+> Une signature prouve la lecture, pas l'efficacité.
 = Alignment with objectives is the purpose of governance. Absence of incidents may simply mean poor detection.
 ? Who should ultimately approve the information security policy?
 + Senior management
+> L'approbation de la direction donne son autorité à la politique.
 - The IT operations manager
+> Le responsable d'exploitation l'applique, sans autorité sur toute l'entreprise.
 - The internal auditor
+> L'auditeur doit rester indépendant de ce qu'il contrôle.
 - The security analyst team
+> Les analystes peuvent la rédiger, pas l'approuver.
 = Management approval gives the policy authority. Internal audit must stay independent.
 ? A security steering committee is most useful for:
 + aligning security priorities across business units
+> Le comité réunit les métiers pour arbitrer priorités et ressources.
 - configuring firewalls consistently
+> La configuration des pare-feu est une tâche opérationnelle.
 - investigating individual incidents
+> L'enquête revient à l'équipe de réponse aux incidents.
 - replacing the board's accountability
+> La direction reste responsable : cela ne se transfère pas à un comité.
 = It brings together representatives of the business to decide on priorities and resources. Accountability remains at the top.
 ? How is a business case for a security investment best justified?
 + By its value in reducing risk to business objectives
+> Les décideurs comparent un coût à une réduction de risque pour l'activité.
 - By the number of features in the product
+> Une liste de fonctions ne démontre aucun bénéfice.
 - By the fear created by recent news
+> L'actualité inquiète, mais ne mesure pas votre risque.
 - By the vendor's market share
+> La popularité d'un fournisseur ne prouve pas l'utilité pour vous.
 = Decision makers compare cost with business benefit and risk reduction.
+? The security manager reports to the head of IT, who regularly postpones security work. What is the main concern?
++ A conflict of interest
+> Le responsable informatique arbitre entre ses délais et la sécurité : les rôles se contredisent.
+- A lack of technical skills
+> Rien dans l'énoncé ne met en cause les compétences.
+- Too many reports to read
+> Le volume de rapports n'est pas le problème.
+- An outdated firewall
+> C'est un sujet technique, sans lien avec le rattachement.
+= IT delivery goals can override security. An independent reporting line reduces the conflict.
 ## 1
 * Sequence: identify assets and value, threats and vulnerabilities, analyse, evaluate, respond, monitor.
 * Risk responses: mitigate, transfer, avoid, accept. Residual risk must be within risk appetite.
@@ -40,34 +70,64 @@
 * Reassess on changes: new system, new regulation, merger, new threat.
 ? Who should accept a residual risk affecting an online sales process?
 + The business owner of the process
+> Le risque appartient à la personne qui répond de l'activité concernée.
 - The information security manager
+> Le responsable sécurité conseille et informe la décision.
 - The system administrator
+> L'administrateur gère le système, pas le risque métier.
 - The external auditor
+> L'auditeur constate, il ne prend pas de risque pour l'entreprise.
 = Risk belongs to the person accountable for the business activity. The security manager informs the decision.
 ? A control costs more than the loss it would prevent. What is the most appropriate response?
 + Consider accepting the risk, with documented approval
+> Une mesure doit être proportionnée ; accepter le risque est légitime si c'est approuvé et documenté.
 - Implement the control anyway
+> Dépenser plus que la perte évitée n'a pas de sens économique.
 - Remove the risk from the register
+> Le risque existe toujours : il doit rester dans le registre.
 - Outsource the entire department
+> Externaliser tout un service est sans proportion avec le problème.
 = Controls must be proportionate. Acceptance is legitimate if it is within risk appetite, documented and reviewed.
 ? What is the main purpose of a risk register?
 + To track risks, their owners and treatment status
+> Le registre suit les risques, leur propriétaire et l'état du traitement.
 - To store the logs of security devices
+> Les journaux vont dans un SIEM.
 - To list all employees with privileged access
+> Les comptes à privilèges se suivent dans la gestion des accès.
 - To record hardware purchase dates
+> Les achats figurent dans l'inventaire des actifs.
 = The register supports follow-up and reporting to decision makers.
 ? A regulation changes and affects customer data processing. What should the security manager do first?
 + Assess the impact and gaps against current practice
+> L'analyse d'écart donne les faits avant de choisir une action.
 - Encrypt every database immediately
+> Chiffrer partout sans analyse peut être inutile ou insuffisant.
 - Notify all customers
+> Rien n'indique encore que les clients doivent être prévenus.
 - Suspend the processing activities
+> Suspendre l'activité est disproportionné à ce stade.
 = A gap assessment gives the facts needed to choose proportionate action.
 ? Which event most clearly requires an updated risk assessment?
 + Migration of a core system to a cloud provider
+> Passer un système central dans le cloud change menaces, dépendances et responsabilités.
 - The renewal of an employee's badge
+> Un renouvellement de badge est une opération courante.
 - The monthly rotation of log files
+> La rotation des journaux est une tâche de routine.
 - A change in the cafeteria supplier
+> Ce fournisseur n'a pas d'effet sensible sur l'information.
 = A significant change in technology and responsibilities modifies threats, vulnerabilities and dependencies.
+? An insurer agrees to cover losses from a data breach. What does the company still keep?
++ Its accountability and reputational risk
+> L'assurance rembourse une perte, mais l'entreprise reste responsable et son image reste exposée.
+- Nothing, the risk is gone
+> Le transfert ne supprime jamais tout le risque.
+- Only the hardware risk
+> Le type de matériel n'a pas de rapport avec la police d'assurance.
+- Only the insurer's risk
+> L'assureur porte sa propre part, pas celle de l'entreprise.
+= Risk transfer covers financial loss. Accountability and reputation stay with the organisation.
 ## 2
 * A programme turns strategy into projects, controls, awareness, metrics and resources.
 * Baselines set minimum security; standards make policy measurable; exceptions are documented, approved and time-limited.
@@ -75,46 +135,84 @@
 * Awareness is measured by behaviour, not attendance.
 ? What is the best way to measure the effectiveness of a phishing awareness programme?
 + The trend in reporting and click rates during simulations
+> L'évolution des clics et des signalements mesure un vrai changement de comportement.
 - The number of employees who attended
+> La présence mesure la participation, pas l'effet.
 - The cost per training session
+> Le coût mesure la dépense.
 - The number of posters displayed
+> Des affiches sont un moyen, pas un résultat.
 = Behaviour shows effectiveness. Attendance only shows participation.
 ? A business unit cannot comply with a security standard for six months. What is the best approach?
 + Use a formal exception process with compensating controls
+> L'exception est évaluée, approuvée, compensée et limitée dans le temps.
 - Lower the standard for everyone
+> Baisser la norme pour tous augmente le risque partout.
 - Ignore the deviation because it is temporary
+> Six mois sans suivi suffisent à un incident.
 - Disconnect the unit immediately
+> Une coupure immédiate nuit à l'activité sans évaluer le risque.
 = Exceptions must be risk-assessed, approved by the right authority, compensated and time-limited.
 ? When should security requirements for a new supplier be defined?
 + Before the contract is signed
+> Avant la signature, on peut encore négocier les exigences et le droit d'audit.
 - At the first security incident
+> Après un incident, il est trop tard pour imposer des obligations.
 - During the annual audit
+> L'audit vérifie des exigences qui doivent déjà exister.
 - When the service is terminated
+> À la fin du contrat, elles ne servent plus.
 = After signature, leverage is lost. Requirements such as notification and audit rights belong in the contract.
 ? Which activity best integrates security into software projects?
 + Including security checkpoints in each phase of the life cycle
+> Des points de contrôle à chaque phase détectent les problèmes tôt, à moindre coût.
 - Testing security after release
+> Tester après la mise en production coûte cher et expose les utilisateurs.
 - Asking developers to be careful
+> Une recommandation vague n'est pas vérifiable.
 - Buying insurance for software errors
+> L'assurance couvre une perte, sans améliorer le logiciel.
 = Early and repeated involvement reduces cost and rework.
 ? A security programme's metrics are ignored by executives. What is the most likely cause?
 + The metrics are technical and not linked to business impact
+> Des indicateurs techniques ne parlent pas aux dirigeants : il faut les relier à l'activité.
 - The metrics are collected automatically
+> La collecte automatique améliore la fiabilité.
 - The metrics are reported quarterly
+> Un rythme trimestriel est courant pour une direction.
 - The metrics show improvement
+> Une amélioration intéresserait plutôt les dirigeants.
 = Reports must speak to the audience's decisions, for example exposure of critical services rather than blocked packets.
 ? What is the main benefit of a security baseline?
 + A consistent minimum level of protection
+> Le socle fixe un niveau minimum identique partout.
 - The elimination of all residual risk
+> Aucun socle ne supprime tout le risque résiduel.
 - An individual configuration for each server
+> C'est l'inverse : il uniformise les configurations.
 - The replacement of the security policy
+> Il applique la politique, il ne la remplace pas.
 = A baseline defines the minimum expected everywhere; higher-risk systems may need more.
 ? Which statement about information security architecture is correct?
 + It should fit within the enterprise architecture
+> L'architecture de sécurité s'inscrit dans l'architecture d'entreprise pour soutenir ses processus.
 - It is limited to network diagrams
+> Elle couvre aussi processus, données et applications.
 - It is defined by the hardware vendor
+> Elle dépend des besoins de l'entreprise, pas d'un fabricant.
 - It replaces risk assessment
+> Elle s'appuie sur l'analyse des risques.
 = Security architecture describes how controls support the enterprise's processes, data, applications and technology.
+? Two controls reduce the same risk by the same amount. What should decide between them?
++ Total cost and effect on operations
+> À effet égal, on compare le coût complet et la gêne pour l'activité.
+- The most recent technology
+> La nouveauté n'est pas un critère de valeur.
+- The vendor's reputation alone
+> La réputation compte peu face au coût et à l'usage réels.
+- The longest feature list
+> Des fonctions inutilisées n'ajoutent que de la complexité.
+= With equal risk reduction, the cheaper and less disruptive control brings more value.
 ## 3
 * Incident plan needs: definitions, severity levels, roles, escalation, communication, evidence handling, testing.
 * Sequence: detect, triage, contain, eradicate, recover, learn.
@@ -122,40 +220,74 @@
 * Only designated people speak to the media, regulators and customers.
 ? A suspected incident is reported. What should the security manager ensure first?
 + That the incident is confirmed and classified
+> On confirme et on classe d'abord : cela détermine la gravité et la réponse.
 - That the affected server is rebuilt
+> Reconstruire trop tôt détruit des preuves.
 - That the press is informed
+> La presse n'est informée qu'après analyse, par les personnes habilitées.
 - That the employee is disciplined
+> Aucune faute n'est encore établie.
 = Validation and triage determine severity and the response. Rebuilding too early could destroy evidence.
 ? What is the primary goal of a post-incident review?
 + To improve controls and the response process
+> Le retour d'expérience améliore les mesures et la réponse.
 - To identify the person to blame
+> Chercher un coupable décourage les signalements.
 - To close the ticket within the SLA
+> Clore un ticket n'apprend rien.
 - To estimate the attacker's cost
+> Le coût pour l'attaquant n'aide pas à progresser.
 = Lessons learned address root cause and weaknesses in the response. A blame culture discourages reporting.
 ? What determines how quickly a business process must be restored?
 + The business impact analysis
+> L'analyse d'impact fixe l'arrêt tolérable, dont découle le RTO.
 - The size of the IT team
+> La taille de l'équipe est un moyen, pas un besoin métier.
 - The age of the server
+> L'âge du serveur ne dit rien de la criticité du processus.
 - The backup software vendor
+> L'outil de sauvegarde doit s'adapter au besoin, pas le définir.
 = The BIA establishes tolerable downtime, from which the RTO is set.
 ? Which practice gives the best assurance that the incident response plan works?
 + Regular exercises with the people involved
+> Seul l'exercice révèle les lacunes de rôles, de contacts et de décision.
 - Annual approval by management
+> L'approbation prouve que le plan existe, pas qu'il marche.
 - Storing the plan on the intranet
+> Un plan rangé sur l'intranet n'est pas un plan testé.
 - Reviewing the plan's format
+> La mise en forme ne dit rien de l'efficacité.
 = Only testing reveals gaps in roles, contacts and decisions.
 ? Ransomware is spreading through the network. What is the most important immediate action?
 + Contain by isolating the affected segments
+> Isoler les segments touchés arrête la propagation.
 - Restore all systems from backup
+> Restaurer avant de confiner risque de tout réinfecter.
 - Conduct the lessons-learned meeting
+> Le retour d'expérience vient à la fin.
 - Update the security policy
+> Modifier la politique n'arrête pas une attaque en cours.
 = Containment limits damage. Restoring before containment may simply reinfect the systems.
 ? The incident may involve criminal activity. Which requirement becomes critical?
 + Preserving evidence with a documented chain of custody
+> La chaîne de possession prouve que les preuves n'ont pas été altérées.
 - Reinstalling machines as quickly as possible
+> Réinstaller efface les preuves.
 - Deleting logs that contain personal data
+> Supprimer des journaux détruit des preuves.
 - Informing all staff of the details
+> Diffuser les détails peut alerter le suspect.
 = Evidence must be demonstrably intact to be admissible.
+? During an incident, two teams give contradictory statements to customers. What was missing from the plan?
++ A communication process with a single spokesperson
+> Un seul porte-parole et des messages validés évitent les contradictions.
+- A faster backup system
+> La sauvegarde ne règle pas la communication.
+- A longer log retention
+> Les journaux aident l'enquête, pas les messages aux clients.
+- A new antivirus licence
+> Aucun lien avec ce qui est dit aux clients.
+= The plan must define who speaks, to whom and with which approval.
 ~ steering committee :: comité de pilotage
 ~ risk appetite :: appétence au risque
 ~ business case :: dossier d'opportunité

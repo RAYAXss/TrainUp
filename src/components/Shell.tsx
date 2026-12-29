@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router";
 import { certById } from "../catalog.ts";
 import { countFor, masteredCount, setState, streak, useStore, useT } from "../lib/store.ts";
 import { Badge } from "./Badge.tsx";
+import { Celebrate } from "./Celebrate.tsx";
 import { CatHead } from "./Cat.tsx";
 import { Icon, type IconName } from "./Icon.tsx";
 import { pct } from "./ui.tsx";
@@ -16,18 +17,19 @@ export function Shell({ children }: { children: ReactNode }) {
   const tabs: [string, IconName, string][] = [
     ["/", "home", t("Accueil", "Home")],
     ["/certifications", "certs", t("Certifications", "Certifications")],
+    ["/badges", "badge", t("Badges", "Badges")],
     ["/progress", "progress", t("Progrès", "Progress")],
     ["/settings", "settings", t("Réglages", "Settings")],
   ];
   // Une page certification appartient à l'onglet Certifications
   const isActive = (to: string) => pathname === to || (to === "/certifications" && pathname.startsWith("/c/"));
   const legal = /^\/(terms|privacy|legal)$/.test(pathname);
-  const parent = pathname.startsWith("/c/") ? tabs[1] : legal ? tabs[3] : null;
+  const parent = pathname.startsWith("/c/") ? tabs[1] : legal ? tabs[4] : null;
   const mine = s.targets.map(certById).filter((c) => c !== undefined);
 
-  const nav = (className: string) => (
+  const nav = (className: string, items = tabs) => (
     <nav className={className} aria-label={t("Navigation principale", "Main navigation")}>
-      {tabs.map(([to, icon, name]) => (
+      {items.map(([to, icon, name]) => (
         <Link key={to} to={to} aria-current={isActive(to) ? "page" : undefined} title={name}><Icon name={icon} /><span>{name}</span></Link>
       ))}
     </nav>
@@ -60,7 +62,8 @@ export function Shell({ children }: { children: ReactNode }) {
         {parent
           ? <Link to={parent[0]} className="up"><Icon name="back" />{parent[2]}</Link>
           : <><Link to="/" className="logo" aria-label={t("TrainUp, accueil", "TrainUp, home")}><CatHead /><span>TrainUp</span></Link>
-            {days > 0 && <Link to="/progress" className="streak on" aria-label={t(`Série de ${days} jours`, `${days}-day streak`)}><Icon name="flame" fill />{days}</Link>}</>}
+            <span className="appbar-end">{days > 0 && <Link to="/progress" className="streak on" aria-label={t(`Série de ${days} jours`, `${days}-day streak`)}><Icon name="flame" fill />{days}</Link>}
+              <Link to="/settings" className="icon-btn" aria-current={pathname === "/settings" ? "page" : undefined} aria-label={tabs[4][2]}><Icon name="settings" /></Link></span></>}
       </header>
 
       <div className="content" id="content" tabIndex={-1}>
@@ -76,7 +79,8 @@ export function Shell({ children }: { children: ReactNode }) {
           </ul>
         </footer>
       </div>
-      {nav("tabbar")}
+      {nav("tabbar", tabs.slice(0, 4))}
+      <Celebrate />
     </div>
   );
 }

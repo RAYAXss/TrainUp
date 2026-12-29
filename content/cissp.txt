@@ -6,33 +6,53 @@
 * BIA identifies critical processes and defines MTD, RTO and RPO. RTO must be shorter than MTD.
 ? A fire breaks out in the data centre. What is the first priority?
 + Evacuate the people inside
+> La sécurité des personnes passe toujours en premier, avant les biens et la continuité.
 - Trigger the disaster recovery plan
+> Le plan de reprise vient après la mise en sécurité des personnes.
 - Power down the critical servers
+> Protéger les serveurs ne justifie jamais d'exposer quelqu'un.
 - Rescue the backup media
+> Les sauvegardes se remplacent, pas les personnes.
 = Human safety always comes first in ISC2 reasoning, before assets, data or continuity.
 ? Senior management reviews a known risk and then funds reasonable measures to address it. What does funding and implementing those measures demonstrate?
 + Due care
+> Agir et financer des mesures raisonnables, c'est le « due care » (diligence dans l'action).
 - Due diligence
+> La « due diligence » est l'étude préalable : ici, l'examen du risque.
 - Risk avoidance
+> Éviter le risque serait arrêter l'activité.
 - Separation of duties
+> La séparation des tâches répartit des pouvoirs entre personnes.
 = Due diligence is the research and understanding; due care is doing what a prudent person would do with that knowledge.
 ? A control costs $30,000 per year and reduces the ALE from $90,000 to $50,000. What is its annual value to the organisation?
 + $10,000
+> Valeur = ALE avant − ALE après − coût = 90 000 − 50 000 − 30 000 = 10 000 $.
 - $40,000
+> 40 000 $ est la réduction du risque, sans déduire le coût.
 - $20,000
+> 20 000 $ ne correspond à aucune étape du calcul.
 - -$30,000
+> −30 000 $ est le coût seul.
 = Value = ALE before − ALE after − annual cost = 90,000 − 50,000 − 30,000 = 10,000.
 ? What is the main output of a business impact analysis?
 + Prioritised critical functions with their recovery requirements
+> L'analyse d'impact classe les fonctions critiques et fixe MTD, RTO et RPO.
 - A list of vulnerabilities found on production servers
+> Une liste de failles vient d'une analyse de vulnérabilités.
 - The detailed technical steps to restore each database
+> Les étapes techniques figurent dans le plan de reprise.
 - A signed contract with an alternate processing site
+> Le contrat de site de secours découle de la stratégie, après l'analyse.
 = The BIA identifies critical processes, impacts over time and targets such as MTD, RTO and RPO, which feed the continuity strategy.
 ? Which canon of the ISC2 Code of Ethics takes precedence when they conflict?
 + Protect society, the common good and the infrastructure
+> Les canons s'appliquent dans l'ordre, et protéger la société est le premier.
 - Provide diligent and competent service to principals
+> Servir ses mandants est le troisième canon.
 - Advance and protect the profession
+> Faire progresser la profession est le quatrième.
 - Act honourably, honestly and legally
+> Agir avec honneur est le deuxième.
 = The canons are applied in order, and protecting society comes first.
 ## 1
 * The data owner classifies data and is accountable; the custodian implements protection day to day.
@@ -41,22 +61,54 @@
 * Scoping removes controls that do not apply; tailoring adapts the baseline to the organisation.
 ? Who is responsible for determining the classification level of a data set?
 + The data owner
+> Le propriétaire des données connaît leur valeur et en répond : il fixe la classification.
 - The data custodian
+> Le dépositaire applique les protections choisies.
 - The system administrator
+> L'administrateur gère les systèmes, pas la valeur des données.
 - The security auditor
+> L'auditeur vérifie ; il ne décide pas.
 = The owner, usually a business manager, knows the value of the data and is accountable for it. The custodian applies the controls.
 ? An organisation wants to reuse magnetic drives in a less trusted environment, and data must resist laboratory recovery. What is the minimum appropriate method?
 + Purging
+> La purge résiste même aux techniques de laboratoire.
 - Formatting
+> Le formatage laisse les données récupérables.
 - Clearing
+> L'effacement simple (clearing) ne résiste qu'aux outils courants.
 - File deletion
+> Supprimer un fichier retire seulement sa référence.
 = Purging makes recovery infeasible even with laboratory techniques. Clearing only resists standard tools.
 ? What does data remanence mean?
 + Residual data left on media after erasure attempts
+> La rémanence désigne les traces qui restent sur le support après l'effacement.
 - Data kept longer than the retention policy allows
+> Garder des données trop longtemps est un défaut de conservation.
 - Copies of data stored in a second region
+> Une copie dans une autre région est de la réplication.
 - Metadata describing the classification of a file
+> Les métadonnées de classification sont des étiquettes.
 = Remanence is why deletion and formatting are insufficient, and why proper sanitisation is needed.
+? A company collects customer birth dates that no process uses. Which principle is not respected?
++ Data minimisation
+> On ne collecte que ce qui est nécessaire au but annoncé.
+- Data sovereignty
+> La souveraineté concerne le droit du pays où sont les données.
+- Data portability
+> La portabilité permet à une personne de récupérer ses données.
+- Data remanence
+> La rémanence désigne les traces restant sur un support.
+= Only data needed for a stated purpose should be collected. Unused data adds risk without value.
+? Who applies backups, encryption and access settings on a day-to-day basis for a classified data set?
++ The data custodian
+> Le dépositaire met en œuvre au quotidien les protections décidées par le propriétaire.
+- The data owner
+> Le propriétaire décide de la classification et des accès.
+- The data subject
+> La personne concernée est celle que les données décrivent.
+- The data steward
+> L'intendant veille surtout à la qualité et au sens des données.
+= The custodian implements the protections chosen by the owner, who remains accountable.
 ## 2
 * Bell-LaPadula protects confidentiality: no read up, no write down. Biba protects integrity: no read down, no write up.
 * Clark-Wilson enforces integrity through well-formed transactions and separation of duties. Brewer-Nash prevents conflicts of interest.
@@ -64,27 +116,43 @@
 * Symmetric keys needed for n users: n(n−1)/2.
 ? A subject with Secret clearance is prevented from writing to an Unclassified document. Which model applies this rule?
 + Bell-LaPadula
+> Bell-LaPadula interdit d'écrire vers un niveau inférieur, pour éviter les fuites.
 - Biba
+> Biba protège l'intégrité et interdit d'écrire vers le haut.
 - Clark-Wilson
+> Clark-Wilson protège l'intégrité par des transactions contrôlées.
 - Brewer-Nash
+> Brewer-Nash évite les conflits d'intérêts.
 = The *-property (no write down) stops leakage to lower levels. Biba forbids writing up in order to protect integrity.
 ? How many symmetric keys are needed for 10 people to communicate privately in pairs?
 + 45
+> n(n−1)/2 = 10 × 9 / 2 = 45 clés.
 - 10
+> 10 serait une clé par personne, ce qui ne couvre pas chaque paire.
 - 20
+> 20 est le nombre de clés en asymétrique (deux par personne).
 - 90
+> 90 compte chaque paire deux fois.
 = n(n−1)/2 = 10 × 9 / 2 = 45. This growth is the scalability weakness of symmetric cryptography.
 ? A consultant who has worked on bank A's files is automatically denied access to competitor bank B's files. Which model is implemented?
 + Brewer-Nash
+> Brewer-Nash (la muraille de Chine) adapte les accès selon les dossiers déjà consultés.
 - Biba
+> Biba traite de l'intégrité.
 - Graham-Denning
+> Graham-Denning décrit comment créer et attribuer des droits.
 - Bell-LaPadula
+> Bell-LaPadula repose sur des niveaux de confidentialité.
 = Brewer-Nash (Chinese Wall) changes access rights dynamically to avoid conflicts of interest.
 ? Which fire suppression system is generally most suitable for a data centre where water leaks must be avoided until a fire is confirmed?
 + Pre-action system
+> Dans un système à préaction, les tuyaux restent secs jusqu'à la détection : peu de risque de fuite.
 - Wet pipe system
+> Un système sous eau est toujours rempli et peut fuir.
 - Deluge system
+> Un système déluge libère toute l'eau d'un coup.
 - Portable class A extinguisher
+> Un extincteur de classe A contient souvent de l'eau et demande une intervention humaine.
 = Pre-action pipes stay dry until detection occurs, and heads must also open, which limits accidental discharge.
 ## 3
 * OSI layers: physical, data link, network, transport, session, presentation, application.
@@ -93,22 +161,44 @@
 * Micro-segmentation, SDN and zero trust reduce implicit trust inside the network.
 ? Which IPsec protocol and mode provide confidentiality for the entire original IP packet between two gateways?
 + ESP in tunnel mode
+> ESP chiffre, et le mode tunnel protège le paquet entier, en-tête compris.
 - AH in tunnel mode
+> AH authentifie sans chiffrer.
 - ESP in transport mode
+> En mode transport, l'en-tête IP d'origine reste visible.
 - AH in transport mode
+> AH ne chiffre pas, et le mode transport laisse l'en-tête visible.
 = ESP encrypts; tunnel mode encapsulates the full original packet, including its header. AH provides no encryption.
 ? In 802.1X, what is the role of the switch to which a laptop connects?
 + Authenticator
+> Le commutateur est l'authentificateur : il relaie l'échange et ouvre ou non le port.
 - Supplicant
+> Le « supplicant » est l'ordinateur portable.
 - Authentication server
+> Le serveur d'authentification est en général RADIUS.
 - Certificate authority
+> L'autorité de certification délivre des certificats.
 = The laptop is the supplicant, the switch relays and enforces as authenticator, and RADIUS is typically the authentication server.
 ? An attacker sends forged replies so that hosts associate the gateway's IP with the attacker's MAC address. Which attack is this?
 + ARP poisoning
+> De fausses réponses ARP associent l'adresse IP de la passerelle à l'adresse MAC de l'attaquant.
 - DNS cache poisoning
+> L'empoisonnement DNS falsifie des noms, pas des adresses MAC.
 - Smurf attack
+> L'attaque Smurf amplifie des pings pour saturer une cible.
 - VLAN hopping
+> Le saut de VLAN permet de passer dans un autre VLAN.
 = ARP has no authentication, so forged replies redirect local traffic through the attacker.
+? Two sites must exchange data so that recorded traffic stays unreadable even if a long-term private key is stolen later. What is required?
++ Perfect forward secrecy
+> Chaque session a une clé éphémère : voler la clé à long terme ne révèle pas le passé.
+- A longer certificate lifetime
+> Un certificat valable plus longtemps augmente au contraire l'exposition.
+- Key escrow
+> Le séquestre crée une copie de la clé, donc un risque de plus.
+- A self-signed certificate
+> Un certificat autosigné n'apporte aucune confiance ni protection du passé.
+= Ephemeral session keys are discarded after use, so past traffic cannot be decrypted with the long-term key.
 ## 4
 * Steps: identification, authentication, authorization, accountability.
 * Models: DAC (owner decides), MAC (labels), RBAC (roles), ABAC (attributes and policies), rule-based.
@@ -116,22 +206,44 @@
 * Kerberos: the KDC issues a TGT, then service tickets; it depends on synchronised clocks.
 ? A biometric system accepts an impostor. What type of error is this?
 + Type II error, false acceptance
+> Accepter un imposteur est une fausse acceptation, l'erreur de type II.
 - Type I error, false rejection
+> Le type I rejette une personne légitime.
 - Crossover error
+> Le point d'égalité (CER) sert à comparer des systèmes.
 - Enrolment failure
+> L'échec d'enrôlement survient à l'inscription.
 = False acceptance is Type II and is usually the more dangerous error for security.
 ? Access is granted only when the user is in Finance, on a managed laptop, during office hours. Which model fits best?
 + Attribute-based access control
+> La décision combine des attributs de l'utilisateur, de l'appareil et du moment : c'est l'ABAC.
 - Discretionary access control
+> En discrétionnaire, le propriétaire accorde les droits.
 - Mandatory access control
+> En obligatoire, ce sont des étiquettes de sécurité qui décident.
 - Role-based access control
+> Le RBAC ne regarderait que le rôle Finance.
 = ABAC evaluates attributes of the user, device and environment. RBAC would consider only the role.
 ? Kerberos authentication suddenly fails for one server while passwords are correct. What should be checked first?
 + Time synchronisation
+> Les tickets Kerberos sont horodatés : plus de cinq minutes d'écart suffisent à les faire refuser.
 - Disk encryption status
+> Le chiffrement du disque n'intervient pas dans l'authentification.
 - Web proxy settings
+> Kerberos ne passe pas par un proxy web.
 - DHCP lease duration
+> La durée du bail DHCP n'a pas d'effet sur les tickets.
 = Tickets are time-stamped to prevent replay; by default more than about five minutes of clock skew causes failure.
+? An employee changes department three times and keeps every previous permission. What is the best control?
++ Periodic access reviews
+> Revoir les droits régulièrement retire ceux qui ne servent plus.
+- Longer passwords
+> Le mot de passe n'a pas d'effet sur l'accumulation des droits.
+- Single sign-on
+> L'authentification unique simplifie la connexion, avec les mêmes droits en trop.
+- A biometric reader
+> La biométrie vérifie l'identité, pas les droits.
+= This is privilege creep. Reviews compare actual rights with the current role and remove the excess.
 ## 5
 * Vulnerability assessment finds weaknesses; a penetration test exploits them to show impact, with written authorisation.
 * SOC 1 covers financial reporting controls; SOC 2 covers trust services criteria; SOC 3 is a public summary. Type II covers a period of time.
@@ -139,22 +251,44 @@
 * KPIs measure performance; KRIs give early warning of rising risk.
 ? A client wants assurance that a cloud provider's security controls operated effectively over the last twelve months. Which report is best?
 + SOC 2 Type II
+> Le rapport SOC 2 de type II teste l'efficacité des mesures sur une période.
 - SOC 1 Type I
+> SOC 1 porte sur l'information financière, et le type I sur une seule date.
 - SOC 2 Type I
+> Le type I n'évalue que la conception à une date donnée.
 - SOC 3
+> SOC 3 est un résumé public, sans détail des tests.
 = Type II tests operating effectiveness over a period. Type I only assesses design at one point in time, and SOC 3 lacks detail.
 ? What must be obtained before a penetration test begins?
 + Written authorisation and rules of engagement
+> Sans autorisation écrite et règles d'engagement, le test peut être illégal.
 - A list of all user passwords
+> Les mots de passe ne sont pas un préalable et faussent souvent le test.
 - The results of the previous audit
+> L'audit précédent est utile, mais pas obligatoire.
 - Approval from the operating system vendor
+> L'éditeur du système n'a pas à approuver un test chez le client.
 = Without formal authorisation, testing may be illegal. Scope, timing and contacts are defined in the rules of engagement.
 ? Which technique sends large amounts of malformed or random input to a program to find crashes?
 + Fuzzing
+> Le fuzzing envoie des entrées aléatoires ou mal formées pour provoquer des plantages.
 - Code review
+> La revue de code examine le code sans l'exécuter.
 - Regression testing
+> Le test de non-régression vérifie qu'un changement n'a rien cassé.
 - Synthetic transactions
+> Les transactions synthétiques simulent un usage normal.
 = Fuzzing exposes input handling flaws. Synthetic transactions monitor normal expected behaviour.
+? Which metric is most useful to executives who want to know whether patching is improving?
++ Average time to fix critical flaws, by month
+> Une tendance liée au risque montre clairement le progrès.
+- Total number of scans run
+> C'est une mesure d'activité, pas de résultat.
+- Version of the scanning tool
+> Elle n'apprend rien sur l'exposition.
+- List of all open ports
+> Un détail technique qui ne montre aucune évolution.
+= A trend tied to exposure supports decisions. Scan counts measure activity, not outcome.
 ## 6
 * Evidence must be authentic, accurate, complete, convincing and admissible; protect it through chain of custody.
 * Backups: full; differential (since last full, archive bit not cleared); incremental (since last backup, bit cleared).
@@ -162,22 +296,44 @@
 * Separation of duties, job rotation and mandatory vacations help prevent and detect fraud.
 ? A full backup is taken on Sunday and differential backups daily. The server fails on Thursday morning. Which backups are needed?
 + Sunday's full and Wednesday's differential
+> Une différentielle contient tout depuis la dernière complète : la dernière suffit.
 - Sunday's full and all differentials since
+> Il faudrait toutes les sauvegardes s'il s'agissait d'incrémentales.
 - Wednesday's differential only
+> Sans la complète, la différentielle est inutilisable.
 - Sunday's full only
+> On perdrait toutes les modifications depuis dimanche.
 = Each differential contains all changes since the last full backup, so only the latest one is required. Incrementals would all be needed.
 ? Which recovery test processes real workloads at the alternate site while production continues at the primary site?
 + Parallel test
+> Le test parallèle fait tourner le site de secours sans arrêter la production.
 - Full-interruption test
+> L'interruption totale arrête réellement le site principal.
 - Tabletop exercise
+> L'exercice sur table reste une discussion.
 - Checklist review
+> La revue de liste vérifie seulement les documents.
 = A parallel test validates the recovery site without stopping production. Full interruption actually shuts the primary site down.
 ? Which administrative control is most likely to reveal an ongoing fraud by a single employee?
 + Mandatory vacation
+> Pendant les congés, une autre personne fait le travail, et les anomalies apparaissent.
 - Acceptable use policy
+> Une politique d'usage informe, elle ne révèle rien.
 - Password rotation
+> Changer un mot de passe n'arrête pas une fraude interne.
 - Security awareness poster
+> Une affiche sensibilise, sans détecter.
 = While the employee is away, someone else performs the work, and irregularities may surface.
+? An analyst copies a suspect disk. How can the copy be proven identical to the original in court?
++ Compare cryptographic hashes of both
+> Deux empreintes identiques prouvent que les contenus sont identiques.
+- Compare the file names
+> Deux fichiers de même nom peuvent avoir un contenu différent.
+- Ask the owner to sign a form
+> Une signature n'atteste pas techniquement du contenu.
+- Encrypt the copy
+> Le chiffrement protège la copie, sans prouver qu'elle est fidèle.
+= Matching hashes demonstrate integrity. They are recorded with the chain of custody.
 ## 7
 * Integrate security from the requirements phase; fixing defects late costs far more.
 * Maturity: CMMI levels are initial, managed, defined, quantitatively managed, optimizing. SAMM and BSIMM assess software security.
@@ -185,22 +341,44 @@
 * Prefer parameterised queries, output encoding, code signing, software composition analysis and an SBOM.
 ? When should security requirements be introduced in the software development life cycle?
 + At the requirements phase
+> Plus la sécurité arrive tôt, moins elle coûte : dès les exigences.
 - During user acceptance testing
+> À la recette, corriger la conception coûte déjà très cher.
 - After the first penetration test
+> Après le test d'intrusion, on répare au lieu de concevoir.
 - Just before deployment
+> Juste avant le déploiement, il est trop tard pour changer l'architecture.
 = Early integration is cheaper and more effective than retrofitting controls later.
 ? What is the most effective defence against SQL injection?
 + Parameterised queries
+> Les requêtes paramétrées séparent le code des données : l'entrée ne peut plus devenir du SQL.
 - Hiding database error messages
+> Cacher les erreurs ralentit seulement l'attaquant.
 - Encrypting the database files
+> Le chiffrement des fichiers ne protège pas une requête exécutée par l'application.
 - Renaming the database tables
+> Renommer les tables n'est que de l'obscurité.
 = Parameterised queries separate code from data. Hiding errors only makes the attack slower.
 ? By combining several unclassified facts, a user learns a classified troop movement. Which problem is this?
 + Aggregation
+> L'agrégation combine des faits anodins pour révéler une information sensible.
 - Polyinstantiation
+> La polyinstanciation est justement une parade.
 - Normalisation
+> La normalisation organise les tables d'une base.
 - Referential integrity failure
+> L'intégrité référentielle concerne les liens entre tables.
 = Aggregation collects low-sensitivity items whose combination is more sensitive. Polyinstantiation is a countermeasure.
+? A project uses dozens of open-source libraries. What helps most to know quickly whether a newly announced flaw affects it?
++ A software bill of materials
+> La nomenclature logicielle liste chaque composant et sa version.
+- A code style guide
+> Il uniformise l'écriture du code.
+- A load test
+> Il mesure la tenue en charge.
+- An escrow agreement
+> Il garantit l'accès au code source si l'éditeur disparaît.
+= An SBOM lists components and versions, so exposure can be checked in minutes.
 ~ due care :: diligence raisonnable (agir avec prudence)
 ~ stakeholder :: partie prenante
 ~ clearance :: habilitation

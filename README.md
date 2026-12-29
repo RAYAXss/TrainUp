@@ -31,16 +31,32 @@ Chaque certification a son fichier dans `content/`. Le premier caractère de la 
 | Contexte affiché avec la question (une ligne par paragraphe)
 @ Texte lu à voix haute (écoute, tours de parole séparés par " — ")
 + Bonne réponse (toujours en premier, l'ordre est mélangé à l'affichage)
+> Pourquoi elle est juste, en français
 - Mauvaise réponse (trois au total)
-= Explication
+> Pourquoi elle est fausse, en français
+= Explication dans la langue de l'examen
 ~ terme :: traduction
 ```
+
+Chaque réponse doit avoir sa justification `>` : `npm run check` refuse une question incomplète (sauf la bonne réponse du DELF, dont l'explication `=` est déjà en français).
 
 `|=` reprend le contexte de la question précédente. Le code se met entre accents graves.
 
 `npm run check` signale les erreurs et met à jour `src/counts.json`. ISO 27001 est bilingue et se trouve dans `content/iso27001.json`.
 
-Pour ajouter une certification, créez son fichier puis son entrée dans `src/catalog.ts`.
+Ne changez pas l'énoncé, l'audio ou la bonne réponse d'une question sans raison : ils forment son identifiant, et les progrès enregistrés dessus seraient perdus.
+
+Pour ajouter une certification, créez son fichier, puis son entrée et ses pictogrammes de thème (`THEME_ICONS`) dans `src/catalog.ts`.
+
+## Badges
+
+Les règles sont dans `src/lib/awards.ts` :
+
+- un badge par thème, avec 80 % de ses questions maîtrisées (dernière réponse juste) ;
+- un badge premium par examen, avec tous les thèmes et deux examens blancs à 80 % deux jours différents ;
+- des succès pour la régularité et le volume.
+
+Un badge gagné reste acquis. Si vous ajoutez des questions, il n'est pas retiré.
 
 ## Pages légales
 
@@ -50,7 +66,7 @@ Si vous ajoutez un outil de mesure d'audience, des comptes ou un autre service, 
 
 ## Mascotte et application
 
-Ginger est un composant SVG, `src/components/Cat.tsx`, avec cinq poses. Les icônes de `public/` en sont tirées. `scripts/sw.js` est le modèle du service worker : la construction y inscrit la liste des fichiers à garder hors connexion.
+Ginger est un composant SVG, `src/components/Cat.tsx`, avec huit poses. Les icônes de `public/` en sont tirées. `scripts/sw.js` est le modèle du service worker : la construction y inscrit la liste des fichiers à garder hors connexion.
 
 ## Données
 

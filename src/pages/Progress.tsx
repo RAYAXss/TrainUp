@@ -1,10 +1,9 @@
 import { Link } from "react-router";
 import { CERTS, certById } from "../catalog.ts";
-import { Badge } from "../components/Badge.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { Stage } from "../components/Stage.tsx";
 import { Blueprint, allWeights, pct, useTitle } from "../components/ui.tsx";
-import { PASS, bestScore, countFor, dayKey, lastDays, masteredCount, masteryOf, started, streak, useStore, useT } from "../lib/store.ts";
+import { PASS, countFor, dayKey, lastDays, masteredCount, masteryOf, started, streak, useStore, useT } from "../lib/store.ts";
 
 export function Progress() {
   const t = useT();
@@ -27,7 +26,6 @@ export function Progress() {
   const begun = CERTS.filter((c) => Object.keys(s.last[c.id] ?? {}).length);
   const total = Object.values(s.days).reduce((a, [n, ok]) => [a[0] + n, a[1] + ok], [0, 0]);
   const n = streak(s);
-  const earned = CERTS.filter((c) => bestScore(s, c.id) >= PASS).length;
 
   // Cinq semaines complètes, du lundi au dimanche, la dernière contenant aujourd'hui
   const today = lastDays(1)[0];
@@ -57,22 +55,10 @@ export function Progress() {
             <div><dt>{t("Questions répondues", "Questions answered")}</dt><dd>{total[0]}</dd></div>
             <div><dt>{t("Réponses justes", "Correct answers")}</dt><dd>{total[0] ? `${pct(total[1], total[0])} %` : "0 %"}</dd></div>
             <div><dt>{t("Examens blancs passés", "Mock exams taken")}</dt><dd>{s.history.length}</dd></div>
-            <div><dt>{t("Badges obtenus", "Badges earned")}</dt><dd>{t(`${earned} sur ${CERTS.length}`, `${earned} of ${CERTS.length}`)}</dd></div>
+            <div><dt>{t("Badges obtenus", "Badges earned")}</dt><dd><Link to="/badges">{Object.keys(s.awards).length}</Link></dd></div>
           </dl>
         </section>
       </div>
-
-      <section>
-        <h2>{t("Badges", "Badges")}</h2>
-        <p className="muted">{t(`Réussissez un examen blanc à ${PASS} % pour allumer un badge.`, `Score ${PASS}% in a mock exam to light up a badge.`)}</p>
-        <ul className="badge-wall small">
-          {CERTS.map((c) => {
-            const best = bestScore(s, c.id);
-            return <li key={c.id}><Link to={`/c/${c.id}`} aria-label={`${c.name}, ${best >= PASS ? t("badge obtenu", "badge earned") : t("badge à obtenir", "badge not earned yet")}`}>
-              <Badge cert={c} /><span>{best >= 0 ? `${best} %` : t("À passer", "To take")}</span></Link></li>;
-          })}
-        </ul>
-      </section>
 
       {begun.length > 0 && <section>
         <h2>{t("Maîtrise par certification", "Mastery by certification")}</h2>
@@ -80,7 +66,7 @@ export function Progress() {
           {begun.map((c) => {
             const all = countFor(c), done = masteredCount(s, c);
             const label = t(`${done} questions maîtrisées sur ${all}`, `${done} of ${all} questions mastered`);
-            return <li key={c.id}><Link to={`/c/${c.id}`}>{c.name}</Link><span className="muted">{label}</span>
+            return <li key={c.id}><Link to={`/c/${c.id}/progress`}>{c.name}</Link><span className="muted">{label}</span>
               <Blueprint cert={c} fill={masteryOf(s, c)} weights={allWeights(c)} label={label} /></li>;
           })}
         </ul>

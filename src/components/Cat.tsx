@@ -1,7 +1,7 @@
 /** Ginger, la mascotte : un chat roux à lunettes de soleil, entièrement en SVG. */
-export type Pose = "wave" | "cheer" | "read" | "oops" | "cool";
+export type Pose = "wave" | "cheer" | "read" | "oops" | "cool" | "grad" | "sleep" | "think";
 
-const INK = "#33190f", FUR = "#f58f35", DARK = "#d9681c", CREAM = "#ffedd6", PINK = "#f2938a", LENS = "#12262d";
+const INK = "#33190f", FUR = "#f58f35", DARK = "#d9681c", CREAM = "#ffedd6", PINK = "#f2938a", LENS = "#12262d", LIGHT = "#ffb365", TEAL = "#13838d", GOLD = "#ffd23f";
 
 /** Membre : trait épais cerné, extrémité (patte) crème */
 function Limb({ d, w = 25, className, paw }: { d: string; w?: number; className?: string; paw?: [number, number] }) {
@@ -16,9 +16,12 @@ function Limb({ d, w = 25, className, paw }: { d: string; w?: number; className?
   );
 }
 
-function Head({ pose }: { pose: Pose }) {
+export function Head({ pose }: { pose: Pose }) {
   const oops = pose === "oops";
-  const open = pose === "cheer" || pose === "wave";
+  const asleep = pose === "sleep";
+  const open = pose === "cheer" || pose === "wave" || pose === "grad";
+  // Les lunettes glissent sur le nez (oups) ou remontent sur le front (sieste)
+  const slide = oops ? "translate(0 25)" : asleep ? "translate(0 -26)" : undefined;
   return (
     <g strokeLinejoin="round" strokeLinecap="round">
       {/* Oreilles */}
@@ -28,9 +31,15 @@ function Head({ pose }: { pose: Pose }) {
       </g>
       <path d="M62 50c-3-13-3-21 0-27 8 6 15 12 22 19Z" fill={PINK} />
       <path d="M178 50c3-13 3-21 0-27-8 6-15 12-22 19Z" fill={PINK} />
+      <path d="M62 52l3-13 6 8 6-9 5 12ZM178 52l-3-13-6 8-6-9-5 12Z" fill={CREAM} />
+      {/* Mèche */}
+      <path d="M106 36c-4-11 0-20 7-25 0 6 2 10 5 12 1-7 6-13 13-15-2 9 2 17 3 28Z" fill={FUR} stroke={INK} strokeWidth={5} />
       {/* Visage, avec touffes aux joues */}
       <path d="M120 32c44 0 73 22 75 58l11 9-10 5 6 12-14 1c-11 24-37 35-68 35s-57-11-68-35l-14-1 6-12-10-5 11-9c2-36 31-58 75-58Z"
         fill={FUR} stroke={INK} strokeWidth={5} />
+      {/* Volume : lumière en haut, ombre sous les joues */}
+      <path d="M66 60c10-16 30-24 54-24s44 8 54 24c-12-10-32-16-54-16s-42 6-54 16Z" fill={LIGHT} />
+      <path d="M56 121c13 20 37 29 64 29s51-9 64-29c-14 13-38 20-64 20s-50-7-64-20Z" fill={DARK} opacity={.55} />
       {/* Rayures */}
       <g fill={DARK}>
         <path d="M113 35c4-1 10-1 14 0l-4 24c-1 4-5 4-6 0Z" />
@@ -39,6 +48,8 @@ function Head({ pose }: { pose: Pose }) {
       </g>
       {/* Museau */}
       <path d="M120 103c-22-3-38 8-38 21 0 15 17 25 38 25s38-10 38-25c0-13-16-24-38-21Z" fill={CREAM} />
+      <g fill={PINK} opacity={.55}><ellipse cx="68" cy="117" rx="9" ry="5.5" /><ellipse cx="172" cy="117" rx="9" ry="5.5" /></g>
+      {asleep && <path d="M76 88q14 11 28 0M136 88q14 11 28 0" fill="none" stroke={INK} strokeWidth={5} />}
       {oops ? (
         <>
           <g fill="#fff" stroke={INK} strokeWidth={4}><ellipse cx="91" cy="77" rx="15" ry="17" /><ellipse cx="149" cy="77" rx="15" ry="17" /></g>
@@ -55,12 +66,14 @@ function Head({ pose }: { pose: Pose }) {
         </>
       ) : oops
         ? <path d="M106 134q7-8 14 0t14 0" fill="none" stroke={INK} strokeWidth={4} />
+        : asleep ? <path d="M108 124q6 7 12 1 6 6 12-1" fill="none" stroke={INK} strokeWidth={4.5} />
         : <path d="M100 122q9 12 20 2 11 10 22-4" fill="none" stroke={INK} strokeWidth={4.5} />}
       {/* Lunettes de soleil */}
-      <g transform={oops ? "translate(0 25)" : undefined}>
+      <g className="cat-shades" transform={slide}>
         <path d="M46 72l14 2M194 72l-14 2" stroke={INK} strokeWidth={8} fill="none" />
         <path d="M56 66c18-4 38-4 56 0 5 1 11 1 16 0 18-4 38-4 56 0 3 1 4 3 4 6-2 23-12 35-30 35-17 0-27-9-31-27-1-5-13-5-14 0-4 18-14 27-31 27-18 0-28-12-30-35 0-3 1-5 4-6Z"
           fill={LENS} stroke={INK} strokeWidth={5} />
+        <path d="M64 86c5 11 12 15 22 15 9 0 16-5 21-14-7 5-14 7-22 7s-15-3-21-8ZM176 86c-5 11-12 15-22 15-9 0-16-5-21-14 7 5 14 7 22 7s15-3 21-8Z" fill="#1f5964" />
         <path d="M59 69c17-3 34-3 51 0M130 69c17-3 34-3 51 0" stroke="#3b7780" strokeWidth={3.5} fill="none" />
         <path d="M66 94l16-19M76 99l19-23M141 94l16-19M151 99l19-23" stroke="#fff" strokeOpacity={.55} strokeWidth={5} fill="none" />
       </g>
@@ -77,6 +90,7 @@ function Body() {
     <>
       <path d="M120 128c36 0 54 34 56 74 1 28-14 42-56 42s-57-14-56-42c2-40 20-74 56-74Z" fill={FUR} stroke={INK} strokeWidth={5} />
       <path d="M120 156c21 0 31 22 31 46 0 26-10 39-31 39s-31-13-31-39c0-24 10-46 31-46Z" fill={CREAM} />
+      <path d="M72 226c10 12 27 16 48 16s38-4 48-16c-12 7-28 9-48 9s-36-2-48-9Z" fill={DARK} opacity={.5} />
       <g fill={DARK}><path d="M67 189l17 3c4 1 3 6 0 6l-18 0ZM173 189l-17 3c-4 1-3 6 0 6l18 0ZM66 208l16 1c4 0 4 6 0 6l-15 1ZM174 208l-16 1c-4 0-4 6 0 6l15 1Z" /></g>
       <g fill={CREAM} stroke={INK} strokeWidth={5}><ellipse cx="90" cy="242" rx="24" ry="13" /><ellipse cx="150" cy="242" rx="24" ry="13" /></g>
       <path d="M83 236v8M95 236v8M145 236v8M157 236v8" stroke={INK} strokeWidth={3} strokeLinecap="round" />
@@ -84,9 +98,22 @@ function Body() {
   );
 }
 
+/** Bandana et médaille : la bulle noircie de TrainUp */
+function Scarf({ medal }: { medal?: boolean }) {
+  return (
+    <g stroke={INK} strokeLinejoin="round" strokeLinecap="round">
+      <path d="M80 146c20 14 60 14 80 0l7 15c-13 11-29 16-47 16s-34-5-47-16Z" fill={TEAL} strokeWidth={5} />
+      <path d="M88 163c20 9 44 9 64 0" stroke="#7fd6d8" strokeWidth={3} fill="none" />
+      {medal && <path d="M106 174l8 26h12l8-26" fill="#b3366b" strokeWidth={4.5} />}
+      <circle cx="120" cy={medal ? 208 : 183} r={medal ? 20 : 11} fill={GOLD} strokeWidth={4.5} />
+      <path d={medal ? "M111 208l6 7 12-14" : "M115 183l4 4 7-8"} fill="none" strokeWidth={medal ? 5 : 3.5} />
+    </g>
+  );
+}
+
 export function Cat({ pose = "cool", className = "", title }: { pose?: Pose; className?: string; title?: string }) {
   return (
-    <svg className={`cat cat-${pose} ${className}`} viewBox="0 0 250 262" role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
+    <svg className={`cat cat-${pose} ${className}`} viewBox={pose === "grad" ? "0 -22 250 284" : "0 0 250 262"} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
       <g className="cat-tail" fill="none" strokeLinecap="round">
         <path d="M160 232c44 8 66-10 62-38-3-20-24-20-22-40" stroke={INK} strokeWidth={29} />
         <path d="M160 232c44 8 66-10 62-38-3-20-24-20-22-40" stroke={FUR} strokeWidth={20} />
@@ -94,11 +121,24 @@ export function Cat({ pose = "cool", className = "", title }: { pose?: Pose; cla
         <path d="M211 208l20-2M205 184l15-8" stroke={DARK} strokeWidth={7} />
       </g>
       <Body />
-      {pose === "wave" && <Limb d="M78 172c-10 12-12 24-8 36" paw={[72, 214]} />}
-      {pose === "oops" && <><Limb d="M78 172c-10 12-12 24-6 34" paw={[76, 210]} /><Limb d="M162 172c10 12 12 24 6 34" paw={[164, 210]} /></>}
+      <Scarf medal={pose === "grad"} />
+      {(pose === "wave" || pose === "grad" || pose === "think") && <Limb d="M78 172c-10 12-12 24-8 36" paw={[72, 214]} />}
+      {(pose === "oops" || pose === "sleep") && <><Limb d="M78 172c-10 12-12 24-6 34" paw={[76, 210]} /><Limb d="M162 172c10 12 12 24 6 34" paw={[164, 210]} /></>}
       {pose === "cheer" && <><Limb className="cat-arm-l" d="M76 172C56 160 38 146 28 124" paw={[25, 116]} /><Limb className="cat-arm-r" d="M164 172c20-12 38-26 48-48" paw={[215, 116]} /></>}
-      <Head pose={pose} />
-      {pose === "wave" && <Limb className="cat-arm-r" d="M164 176c24-4 40-18 46-42" paw={[213, 126]} />}
+      <g className="cat-nod"><Head pose={pose} />
+        {pose === "grad" && (
+          <g stroke={INK} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round">
+            <path d="M82 24v24c22 11 54 11 76 0V24Z" fill="#0d4a53" />
+            <path d="M120-14l80 25-80 26-80-26Z" fill={TEAL} />
+            <path d="M120 11l62 14v24" fill="none" stroke={INK} strokeWidth={8} /><path d="M120 11l62 14v24" fill="none" stroke={GOLD} strokeWidth={3.5} />
+            <path d="M177 48h10l3 17h-16Z" fill={GOLD} strokeWidth={4} />
+          </g>
+        )}
+      </g>
+      {pose === "think" && <Limb d="M166 178c12 10 14-2 -12 -18" paw={[146, 153]} />}
+      {pose === "think" && <path d="M206 44c0-13 21-14 21 0 0 9-10 9-10 18M217 73v1" fill="none" stroke={GOLD} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />}
+      {pose === "sleep" && <path className="cat-zzz" d="M196 52h16l-16 18h16M220 18h20l-20 22h20" fill="none" stroke={GOLD} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />}
+      {(pose === "wave" || pose === "grad") && <Limb className="cat-arm-r" d="M164 176c24-4 40-18 46-42" paw={[213, 126]} />}
       {pose === "cool" && <><Limb d="M76 176c4 18 20 26 44 24" paw={[126, 198]} /><Limb d="M164 176c-4 22-20 34-44 34" paw={[110, 211]} /></>}
       {pose === "read" && (
         <g strokeLinejoin="round" strokeLinecap="round">
@@ -111,7 +151,7 @@ export function Cat({ pose = "cool", className = "", title }: { pose?: Pose; cla
       {pose === "cheer" && (
         <g className="cat-confetti">
           <circle cx="14" cy="70" r="6" fill="#ffd23f" /><circle cx="236" cy="62" r="7" fill="#2f9aa0" /><circle cx="30" cy="26" r="5" fill="#2f9aa0" />
-          <circle cx="216" cy="18" r="5" fill="#ffd23f" /><path d="M6 100l9 7M240 92l-8 8M120 6v11" stroke={PINK} strokeWidth={6} strokeLinecap="round" />
+          <circle cx="216" cy="18" r="5" fill="#ffd23f" /><path d="M6 100l9 7M240 92l-8 8" stroke={PINK} strokeWidth={6} strokeLinecap="round" />
         </g>
       )}
     </svg>

@@ -6,80 +6,146 @@
 ? Choose the best response.
 @ When will the new printer be delivered?
 + Not until Thursday morning.
+> « When » demande un moment : « Not until Thursday » en donne un.
 - In the copy room, I think.
+> Répond à « où ? ».
 - Yes, it was very expensive.
+> Répond à une question sur le prix, par oui ou non.
 - He printed it twice.
+> Piège sonore : « printed » reprend « printer ».
 = "When" asks for a time. The other options answer where, or repeat a similar word such as "print".
 ? Choose the best response.
 @ Who's in charge of the marketing budget this year?
 + You should ask Ms. Tanaka.
+> Une réponse indirecte est correcte : elle indique la personne qui saura.
 - It costs about ten thousand euros.
+> Parle du montant, pas du responsable.
 - At the supermarket on Main Street.
+> Piège : « market » ressemble à « marketing ».
 - Because sales went up.
+> Répond à « pourquoi ? ».
 = The indirect answer names a person who can help. "Market" and "charge" are sound or meaning traps.
 ? Choose the best response.
 @ Would you rather meet on Monday or Tuesday?
 + Either day works for me.
+> « Either day » répond à un choix entre deux jours.
 - Yes, I would.
+> On ne répond pas « oui » à un choix.
 - At the main entrance.
+> Répond à « où ? ».
 - We met last year.
+> Parle du passé, sans choisir.
 = A choice question cannot be answered with yes or no. "Either" means one or the other.
 ? Choose the best response.
 @ Hasn't the invoice been sent yet?
 + No, I'm still waiting for approval.
+> La question négative demande confirmation : non, il attend une approbation.
 - Yes, he has a nice voice.
+> Piège sonore entre « invoice » et « voice ».
 - To the accounting department.
+> Répond à « à qui ? ».
 - It's sent from my phone.
+> Reprend « sent », sans répondre.
 = The negative question asks for confirmation. "Voice" only sounds like "invoice".
 ? Choose the best response.
 @ Why don't we take a taxi to the airport?
 + That's a good idea, it'll be faster.
+> « Why don't we… » est une suggestion : on l'accepte ou on la refuse.
 - Because the flight was cancelled.
+> Donne une raison, alors que rien n'est demandé.
 - He took it yesterday.
+> Parle d'une autre personne et du passé.
 - Terminal two, gate fifteen.
+> Donne un lieu.
 = "Why don't we…" is a suggestion, not a request for a reason.
 ? What does the woman offer to do?
 @ Hi Mark, are you ready for the client presentation? — Almost. The slides are finished, but the projector in room four isn't working. — I'll call the technician right now, and if he's not available we can use the conference room on the third floor.
 + Contact a technician
+> Elle dit « I'll call the technician right now » : appeler, c'est contacter.
 - Finish the slides
+> Les diapositives sont déjà terminées.
 - Repair the projector herself
+> C'est le technicien qui réparerait.
 - Cancel the presentation
+> La salle peut changer, mais la présentation est maintenue.
 = She says "I'll call the technician right now". "Contact" paraphrases "call".
 ? What is the problem?
 @ Hello, this is Laura Benson from Greenfield Furniture. I'm calling about your order of twelve office chairs. Unfortunately, the grey model is out of stock until the end of the month. We could send you the black one instead, at the same price. Please call us back to let us know what you prefer.
 + An item is currently unavailable
+> « Out of stock » signifie épuisé, donc indisponible pour le moment.
 - A payment was refused
+> Aucun paiement n'est évoqué.
 - A delivery address is wrong
+> L'adresse n'est pas en cause.
 - A product was damaged
+> Rien n'est abîmé.
 = "Out of stock" means temporarily unavailable.
 ? What are listeners asked to do?
 @ Attention, passengers. The nine fifteen train to Manchester has been delayed by approximately forty minutes due to a signal failure. Passengers for Leeds should take the train on platform six and change at York. We apologize for the inconvenience.
 + Those going to Leeds should use platform six
+> L'annonce envoie les voyageurs pour Leeds au quai six.
 - Everyone should leave the station
+> Personne ne doit quitter la gare.
 - Those going to Manchester should take a bus
+> Pour Manchester, il faut attendre : aucun bus n'est proposé.
 - Everyone should buy a new ticket
+> Aucun nouveau billet n'est demandé.
 = The announcement gives specific instructions to passengers for Leeds only.
 ? Why was the meeting moved?
 @ Did you see the email? The budget meeting is now on Friday. — Really? I thought it was tomorrow. — It was, but the finance director is flying back from Singapore tomorrow, and she wants to be there.
 + To allow the finance director to attend
+> La directrice voyage demain et veut être présente.
 - Because the room was not available
+> Il n'est pas question de la salle.
 - Because the budget is not ready
+> Rien n'indique que le budget soit en retard.
 - To avoid a public holiday
+> Aucun jour férié n'est cité.
 = The director is travelling tomorrow and wants to be present.
 ? What is being advertised?
 @ Tired of spending your evenings on paperwork? With QuickLedger, small business owners can send invoices, track expenses and prepare their taxes from one simple app. Sign up before June thirtieth and get your first three months free.
 + Accounting software
+> Factures, dépenses et impôts dans « one simple app » : un logiciel de comptabilité.
 - A tax consultant's office
+> C'est une application, pas un cabinet.
 - A business course
+> Rien n'est enseigné.
 - A paper recycling service
+> « Paperwork » désigne la paperasse, pas le recyclage.
 = Invoices, expenses and taxes in "one simple app" describe accounting software.
 ? What does the man imply?
 @ Are you coming to the retirement party tonight? — I have a report due at eight tomorrow morning, and I haven't even started it.
 + He will probably not attend
+> Il explique qu'il a un rapport à finir : c'est un refus poli.
 - He organised the party
+> Rien ne dit qu'il organise la fête.
 - He is retiring tomorrow
+> C'est la fête de quelqu'un d'autre.
 - He has finished his work
+> Il n'a même pas commencé.
 = He does not say no directly, but the unfinished report explains why he cannot come.
+? Choose the best response.
+@ How often do you visit the regional offices?
++ About twice a month.
+> « How often » demande une fréquence.
+- By train, usually.
+> Répond à « how ? », le moyen de transport.
+- It's on the second floor.
+> Répond à « where ? ».
+- Yes, it's official.
+> Piège sonore : « official » ressemble à « offices ».
+= "How often" asks for a frequency. "Official" only sounds like "offices".
+? What will the woman probably do next?
+@ Excuse me, I bought this jacket yesterday and the zip is already broken. — I'm very sorry. Do you have the receipt? — I think I left it in the car. Let me go and get it.
++ Go to her car
+> « Let me go and get it » : elle va chercher le reçu dans la voiture.
+- Buy another jacket
+> Elle veut régler le problème de celle-ci.
+- Repair the zip
+> Personne ne parle de la réparer.
+- Call the manager
+> Aucun responsable n'est mentionné.
+= The receipt is in the car, and she says she will go and get it.
 ## 1
 * Part 5: 30 incomplete sentences; aim for about 20 seconds each. Part 6: 16 gaps in short texts.
 * First look at the position of the gap: noun, verb, adjective or adverb?
@@ -87,112 +153,204 @@
 * Word families are tested constantly: decide, decision, decisive, decisively.
 ? The board will announce its final ------- on Monday.
 + decision
+> Après l'adjectif « final », il faut un nom : « decision ».
 - decide
+> « decide » est un verbe.
 - decisive
+> « decisive » est un adjectif.
 - decisively
+> « decisively » est un adverbe.
 = After the adjective "final", a noun is needed.
 ? Ms. Ortiz has worked in the legal department ------- 2018.
 + since
+> « Since » donne le point de départ, avec le present perfect.
 - for
+> « For » donne une durée (for five years).
 - during
+> « During » s'emploie avec une période ou un événement.
 - from
+> « From » demande en général une fin (from… to).
 = "Since" introduces the starting point and is used with the present perfect. "For" introduces a duration.
 ? ------- the heavy rain, the outdoor event took place as planned.
 + Despite
+> « Despite » est suivi d'un groupe nominal.
 - Although
+> « Although » demande un sujet et un verbe.
 - Because of
+> « Because of » donnerait la cause, contraire au sens.
 - Even
+> « Even » seul ne relie pas les deux idées.
 = "Despite" is followed by a noun phrase. "Although" would need a subject and a verb.
 ? All expense reports must be submitted ------- Friday at noon.
 + by
+> « By » fixe une date limite.
 - until
+> « Until » décrit une action qui dure jusqu'à un moment.
 - in
+> « In » s'emploie avec un mois ou une durée.
 - within
+> « Within » demande une durée (within two days).
 = "By" expresses a deadline. "Until" describes an action that continues up to a point.
 ? If the supplier ------- the price, we will sign the contract.
 + lowers
+> Après « if », au premier conditionnel, on met le présent simple.
 - will lower
+> Pas de « will » juste après ce « if ».
 - lowered
+> Le prétérit irait avec « would sign ».
 - would lower
+> « would » ne s'emploie pas ici après « if ».
 = In a first conditional, the "if" clause takes the present simple and the main clause takes "will".
 ? The new software is ------- easier to use than the previous version.
 + considerably
+> Un adverbe renforce le comparatif « easier ».
 - considerable
+> « considerable » est un adjectif.
 - consideration
+> « consideration » est un nom.
 - considering
+> « considering » signifie « étant donné ».
 = An adverb is needed to modify the comparative adjective "easier".
 ? Mr. Kim asked his assistant ------- the documents before noon.
 + to print
+> La structure est « ask someone to do ».
 - printing
+> « ask » n'est pas suivi de -ing.
 - print
+> Il manque « to ».
 - printed
+> Un participe passé ne convient pas ici.
 = The structure is ask + someone + to + infinitive.
 ? Neither the manager nor her colleagues ------- aware of the change.
 + were
+> Avec « neither… nor », le verbe s'accorde avec le sujet le plus proche : « colleagues ».
 - was
+> « was » s'accorderait avec « manager ».
 - is
+> « is » est aussi au singulier.
 - has been
+> « has been » est au singulier.
 = With "neither… nor", the verb agrees with the closest subject, here the plural "colleagues".
 ? The conference room is being -------, so the training will take place upstairs.
 + renovated
+> On rénove une salle : « renovated ».
 - renewed
+> « renewed » s'emploie pour un contrat ou un abonnement.
 - reminded
+> « reminded » signifie « rappelé à quelqu'un ».
 - recovered
+> « recovered » signifie « récupéré » ou « guéri ».
 = A room is renovated. A contract or subscription is renewed.
 ? Employees ------- badges have expired should contact the security desk.
 + whose
+> « Whose » marque la possession : les badges des employés.
 - who
+> « who » serait sujet d'un verbe.
 - which
+> « which » s'emploie pour des choses.
 - whom
+> « whom » serait complément.
 = "Whose" expresses possession: the badges of the employees.
 ? The company is looking for a candidate with strong communication -------.
 + skills
+> « communication skills » est l'expression consacrée.
 - abilities to
+> « abilities to » demanderait un verbe ensuite.
 - knowledges
+> « knowledge » n'a pas de pluriel.
 - capable
+> « capable » est un adjectif.
 = "Communication skills" is the fixed expression. "Knowledge" is uncountable.
 ? The shipment ------- yesterday, but it was held at customs.
 + should have arrived
+> « should have arrived » : cela était prévu, mais ne s'est pas produit.
 - should arrive
+> « should arrive » concerne le présent ou le futur.
 - must arrive
+> « must arrive » exprime une obligation.
 - has arrived
+> Le present perfect ne va pas avec « yesterday ».
 = "Should have" + past participle describes something expected in the past that did not happen.
 ? We regret to inform you that the position has already been -------.
 + filled
+> « fill a position » signifie pourvoir un poste.
 - full
+> « full » est un adjectif : une salle pleine.
 - filling
+> « filling » serait actif.
 - fulfilled
+> « fulfilled » s'emploie pour une promesse ou une commande.
 = A position or vacancy is filled. "Fulfilled" applies to a promise, a duty or an order.
 ? The hotel offers a shuttle service free of -------.
 + charge
+> « free of charge » est l'expression figée pour « gratuit ».
 - cost
+> « free of cost » n'est pas l'expression attendue.
 - price
+> « free of price » n'existe pas.
 - pay
+> « pay » désigne le salaire.
 = "Free of charge" is a fixed expression meaning at no cost.
 ? Sales in Asia rose ------- 12 percent last quarter.
 + by
+> « rise by » donne l'ampleur de la hausse.
 - of
+> « of » suit le nom : a rise of 12 percent.
 - at
+> « at » donne un niveau, pas un écart.
 - for
+> « for » donne une durée.
 = "Rise by" gives the size of the change; "rise to" gives the final level.
 ? Please ------- the attached agenda before tomorrow's meeting.
 + review
+> « review » signifie examiner et prend un complément direct.
 - revise for
+> « revise for » signifie réviser un examen.
 - look
+> « look » demande « at ».
 - assist
+> « assist » signifie aider quelqu'un.
 = "Look" would need "at". "Review" is a transitive verb meaning to examine.
 ? The manager suggested ------- the launch until September.
 + postponing
+> « suggest » est suivi de la forme en -ing.
 - to postpone
+> « suggest to do » est une faute fréquente.
 - postpone
+> Sans « that », la base verbale ne convient pas.
 - postponed
+> Le participe passé ne convient pas.
 = "Suggest" is followed by a gerund or a "that" clause.
 ? The report was so ------- that nobody read it to the end.
 + lengthy
+> Après « was so », il faut un adjectif : « lengthy ».
 - length
+> « length » est un nom.
 - lengthen
+> « lengthen » est un verbe.
 - lengthily
+> « lengthily » est un adverbe.
 = After "was so", an adjective is needed.
+? The annual report must be ------- by an independent auditor before publication.
++ verified
+> Après « must be », il faut un participe passé : c'est une voix passive.
+- verify
+> La base verbale ne suit pas « be ».
+- verifying
+> « be verifying » serait actif : le rapport ne vérifie rien.
+- verification
+> C'est un nom.
+= "Must be" + past participle forms the passive: someone verifies the report.
+? Mr. Dupont is out of the office; -------, his assistant can answer your questions.
++ however
+> « however » relie deux idées opposées après un point-virgule.
+- because
+> « because » introduirait une cause.
+- unless
+> « unless » signifie « à moins que ».
+- in spite
+> L'expression complète est « in spite of », suivie d'un nom.
+= "However" links two contrasting sentences and is followed by a comma.
 ## 2
 * Part 7: 54 questions on single and multiple passages. Keep at least 50 minutes for it.
 * Read the question first, then scan for names, dates and numbers.
@@ -204,23 +362,35 @@
 |
 | As of 1 March, all travel must be booked through our new online portal. Bookings made directly with airlines or hotels will no longer be reimbursed. A 30-minute online training session will be held on 24 February. Please confirm your attendance by 20 February.
 + To announce a change in a procedure
+> Le message présente une nouvelle procédure, obligatoire dès le 1er mars.
 - To invite staff on a business trip
+> Aucun voyage n'est proposé.
 - To complain about travel costs
+> Il parle de réservation, pas de coût excessif.
 - To advertise a travel agency
+> C'est un message interne, pas une publicité.
 = The message introduces a new booking process that becomes mandatory on 1 March.
 ? What will happen to bookings made directly with a hotel after 1 March?
 |=
 + The company will not pay the money back
+> « no longer be reimbursed » : l'entreprise ne remboursera plus.
 - They will be cancelled automatically
+> Rien n'est annulé.
 - They will need a manager's signature
+> Aucune signature n'est mentionnée.
 - They will be more expensive
+> Le prix n'est pas évoqué.
 = "Will no longer be reimbursed" means employees will not get their money back.
 ? By when should staff confirm that they will attend the training?
 |=
 + 20 February
+> La confirmation est demandée avant le 20 février.
 - 24 February
+> Le 24 est le jour de la formation.
 - 1 March
+> Le 1er mars est l'entrée en vigueur.
 - 1 February
+> Cette date n'apparaît pas.
 = The training itself is on 24 February, and the new rule starts on 1 March.
 ? What is indicated about the apartment?
 | CITY CENTRE – FURNISHED APARTMENT TO RENT
@@ -229,53 +399,81 @@
 | Minimum lease: 12 months. Two months' deposit required. No pets.
 | Viewings by appointment only: 555-0142
 + The rent covers the cost of heating
+> « heating and water included » : le chauffage est compris.
 - The rent covers all utilities
+> L'électricité n'est pas comprise.
 - It can be rented for six months
+> Le bail minimum est de 12 mois.
 - It can be visited at any time
+> Les visites se font sur rendez-vous.
 = Heating and water are included, but electricity is not. The minimum lease is 12 months.
 ? How much must a tenant pay as a deposit?
 |=
 + €2,300
+> Deux mois à 1 150 € font 2 300 €.
 - €1,150
+> C'est un seul mois.
 - €3,450
+> C'est trois mois.
 - €13,800
+> C'est une année de loyer.
 = Two months at €1,150 equals €2,300.
 ? Why did Ms. Hall write this review?
 | ★★☆☆☆ Reviewed by J. Hall
 | I have used Swift Couriers for years without any trouble, but last week was different. My parcel, which should have arrived on Tuesday, was delivered on Friday to a neighbour's address. The customer service agent was polite and refunded the delivery fee, yet nobody could explain what had gone wrong. I will give them one more chance.
 + To describe a disappointing delivery
+> Elle raconte une livraison en retard et au mauvais endroit.
 - To recommend a new company
+> Elle parle de son transporteur habituel.
 - To ask for a refund
+> Les frais ont déjà été remboursés.
 - To thank a neighbour
+> Le voisin n'est pas remercié.
 = She describes a late and misplaced delivery. The refund has already been given.
 ? What does Ms. Hall suggest she will do?
 |=
 + Use the company again
+> « one more chance » : elle fera encore appel à eux.
 - Change to another courier
+> C'est l'inverse.
 - Contact a lawyer
+> Aucun avocat n'est évoqué.
 - Collect parcels in person
+> Elle ne parle pas d'aller chercher ses colis.
 = "I will give them one more chance" means she will use the service again.
 ? In the review, the word "yet" is closest in meaning to:
 |=
 + but
+> Ici, « yet » oppose deux idées, comme « but ».
 - already
+> « already » est un autre sens, dans une question.
 - until now
+> « until now » serait un sens temporel.
 - also
+> « also » ajouterait une idée.
 = Here "yet" links two contrasting ideas and has the same meaning as "but".
 ? What is NOT mentioned as a requirement for the job?
 | JUNIOR NETWORK TECHNICIAN – Halden Systems
 | We are seeking a technician to join our support team in Lyon. The successful candidate will hold a two-year technical degree, have a valid driver's licence and speak fluent English. Previous experience is an advantage but not essential. Some evening work is required. Apply online before 15 May; interviews will take place the following week.
 + Previous professional experience
+> « an advantage but not essential » : l'expérience n'est pas exigée.
 - A driver's licence
+> Le permis est demandé.
 - A technical qualification
+> Un diplôme en deux ans est demandé.
 - Fluency in English
+> L'anglais courant est demandé.
 = Experience is "an advantage but not essential", so it is optional.
 ? When will interviews most likely be held?
 |=
 + In the second half of May
+> « the following week » : la semaine après le 15 mai.
 - Before 15 May
+> Avant le 15, les candidatures sont encore ouvertes.
 - In early June
+> Juin est trop tard.
 - On 15 May in the evening
+> Le 15 est la date limite.
 = "The following week" refers to the week after 15 May.
 ? What does Priya want Tom to do?
 | Priya (10:02): Tom, are you at the office? I left the signed contract on my desk.
@@ -283,17 +481,37 @@
 | Priya (10:05): The client wants a copy before 11. Could you scan it and send it to me?
 | Tom (10:06): No problem. Give me five minutes.
 + Email her a copy of a document
+> Elle demande de numériser le contrat et de l'envoyer.
 - Sign a contract
+> Le contrat est déjà signé.
 - Meet a client at 11
+> 11 h est l'heure limite pour le client.
 - Bring a file to her home
+> Elle veut un envoi, pas un déplacement.
 = She asks him to scan the contract and send it.
 ? At 10:06, what does Tom mean when he writes "No problem"?
 |=
 + He agrees to do the task
+> « No problem » accepte la demande.
 - He found no mistake in the contract
+> Il ne parle pas d'une erreur.
 - He thinks the client is not worried
+> Il ne parle pas du client.
 - He has already sent the file
+> Il demande encore cinq minutes.
 = It is a polite way of accepting a request.
+? Why was the notice written?
+| NOTICE TO ALL TENANTS
+| The water supply will be turned off on Thursday 14 May from 9 a.m. to 1 p.m. while pipes are replaced on the second floor. Please store enough water for the morning. The lift will operate normally.
++ To warn of a temporary interruption
+> L'eau sera coupée quatre heures, le temps des travaux.
+- To announce a rent increase
+> Le loyer n'est pas mentionné.
+- To report that the lift is broken
+> L'ascenseur fonctionnera normalement.
+- To ask tenants to replace their pipes
+> Les tuyaux sont remplacés pour eux.
+= The supply will be off for four hours during repairs. The lift is not affected.
 ~ to be due :: être dû, être attendu pour (échéance)
 ~ out of stock :: en rupture de stock
 ~ shipment :: expédition, livraison

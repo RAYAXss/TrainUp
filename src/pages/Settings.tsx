@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { GoalPicker } from "../components/Goal.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { ContentLang, useTitle } from "../components/ui.tsx";
+import { checkAwards } from "../lib/awards.ts";
 import { installed, isIos, useInstall } from "../lib/install.ts";
 import { EMPTY, dayKey, exportData, importData, setState, useStore, useT } from "../lib/store.ts";
 
@@ -36,7 +37,9 @@ export function Settings() {
   const restore = async (f?: File) => {
     if (!f) return;
     if (!confirm(t("Remplacer vos progrès actuels par ceux de ce fichier ?", "Replace your current progress with this file?"))) return;
-    setMsg(importData(await f.text()) ? t("Progrès importés.", "Progress imported.") : t("Ce fichier n'est pas une sauvegarde TrainUp. Choisissez un fichier trainup-….json.", "This file is not a TrainUp backup. Choose a trainup-….json file."));
+    const ok = importData(await f.text());
+    if (ok) checkAwards(true);
+    setMsg(ok ? t("Progrès importés.", "Progress imported.") : t("Ce fichier n'est pas une sauvegarde TrainUp. Choisissez un fichier trainup-….json.", "This file is not a TrainUp backup. Choose a trainup-….json file."));
   };
 
   return (
@@ -79,7 +82,7 @@ export function Settings() {
             <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { void restore(e.target.files?.[0]); e.target.value = ""; }} />
           </div>
         </Row>
-        <Row title={t("Tout effacer", "Erase everything")} help={t("Progrès, scores, série et certifications suivies", "Progress, scores, streak and followed certifications")}>
+        <Row title={t("Tout effacer", "Erase everything")} help={t("Progrès, scores, badges, série et certifications suivies", "Progress, scores, badges, streak and followed certifications")}>
           <button className="btn danger" onClick={() => {
             if (!confirm(t("Effacer tous vos progrès et vos scores ? Cette action est définitive.", "Erase all your progress and scores? This cannot be undone."))) return;
             setState(EMPTY); setMsg(t("Vos données ont été effacées.", "Your data has been erased."));

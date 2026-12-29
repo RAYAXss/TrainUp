@@ -5,50 +5,108 @@
 * QoS: classify and mark near the edge (DSCP), queue on congestion, police (drops) or shape (buffers).
 ? In Cisco SD-Access, which protocol provides the fabric control plane?
 + LISP
+> LISP associe l'identité d'un terminal à sa localisation : c'est le plan de contrôle du fabric.
 - VXLAN
+> VXLAN est le plan de données : il encapsule le trafic.
 - OSPF
+> OSPF peut servir au réseau sous-jacent, pas au contrôle du fabric.
 - TrustSec
+> TrustSec porte les règles de sécurité (SGT).
 = LISP maps endpoint identities to locations. VXLAN encapsulates data, and TrustSec carries policy.
 ? In Cisco Catalyst SD-WAN, which component distributes routes and policies with OMP?
 + Controller (vSmart)
+> Le contrôleur (vSmart) diffuse routes et politiques aux routeurs avec OMP.
 - Validator (vBond)
+> Le validateur (vBond) authentifie et oriente les nouveaux équipements.
 - Manager (vManage)
+> Le manager (vManage) est l'interface d'administration.
 - WAN Edge router
+> Le routeur WAN Edge applique ce qu'il reçoit et transporte les données.
 = The controller is the control plane. The validator authenticates and orchestrates onboarding, and the manager provides the interface.
 ? What is the key difference between traffic shaping and policing?
 + Shaping buffers excess traffic, while policing drops or remarks it
+> Le shaping met l'excédent en file d'attente ; le policing le rejette ou le remarque.
 - Shaping drops packets, while policing buffers them
+> C'est exactement l'inverse.
 - Shaping works inbound only, while policing works outbound only
+> Le shaping s'applique en sortie ; le policing fonctionne dans les deux sens.
 - Shaping applies only to voice traffic
+> Les deux s'appliquent à tout type de trafic.
 = Shaping smooths bursts at the cost of delay. Policing avoids delay but may cause TCP retransmissions.
 ? Which DSCP value is recommended for voice bearer traffic?
 + EF (46)
+> EF (46) est la valeur prévue pour la voix ; elle mène à la file prioritaire.
 - AF11 (10)
+> AF11 est destiné à des données de faible priorité.
 - CS0 (0)
+> CS0 est le trafic au mieux, sans priorité.
 - AF41 (34)
+> AF41 est plutôt utilisé pour la vidéo interactive.
 = Expedited Forwarding maps to the priority queue. AF41 is typically used for interactive video.
+? Two core switches must appear as a single logical device to simplify the design. Which technology provides this?
++ StackWise Virtual
+> StackWise Virtual réunit deux commutateurs en un seul équipement logique.
+- HSRP
+> HSRP partage une passerelle, mais les deux équipements restent distincts.
+- MST
+> MST gère plusieurs arbres recouvrants.
+- LLDP
+> LLDP découvre les voisins.
+= One control plane manages both chassis, so links to them can form one EtherChannel without blocked ports.
 ## 1
 * Hypervisor type 1 runs on hardware; type 2 runs on a host operating system.
 * VRF creates several independent routing tables on one device. GRE carries multicast and routing protocols; IPsec adds encryption.
 * VXLAN uses a 24-bit VNI, giving about 16 million segments, over UDP port 4789.
 ? What allows one router to keep overlapping customer networks in separate routing tables?
 + VRF
+> Chaque VRF a sa propre table de routage : des adresses identiques peuvent coexister.
 - HSRP
+> HSRP offre une passerelle redondante.
 - VTP
+> VTP diffuse la liste des VLAN.
 - EtherChannel
+> EtherChannel regroupe plusieurs liens.
 = Each VRF instance has its own RIB, FIB and interfaces.
 ? Why is GRE often combined with IPsec?
 + GRE carries multicast and IPsec provides encryption
+> GRE transporte le multicast et les protocoles de routage ; IPsec ajoute le chiffrement.
 - GRE encrypts and IPsec provides routing
+> GRE ne chiffre rien du tout.
 - IPsec cannot work over the Internet alone
+> IPsec fonctionne très bien seul sur Internet.
 - GRE reduces packet size
+> GRE ajoute un en-tête : il agrandit les paquets.
 = GRE alone gives no confidentiality; traditional crypto map IPsec does not carry multicast routing updates.
 ? How many network segments can the VXLAN identifier field address?
 + About 16 million
+> Le VNI fait 24 bits, soit environ 16 millions de segments.
 - 4,094
+> 4 094 est la limite des VLAN classiques (12 bits).
 - 65,535
+> 65 535 correspondrait à 16 bits.
 - About 4 billion
+> 4 milliards correspondrait à 32 bits.
 = The VNI is 24 bits long. Traditional VLAN IDs use 12 bits, hence 4,094 usable VLANs.
+? Which type of hypervisor runs directly on the server hardware?
++ Type 1
+> Il s'installe sur le matériel, sans système hôte : meilleures performances.
+- Type 2
+> Il s'exécute au-dessus d'un système d'exploitation.
+- Container engine
+> Des conteneurs partagent le noyau du système hôte.
+- Guest operating system
+> C'est le système installé dans la machine virtuelle.
+= Type 1 is called bare metal. Type 2 runs on top of a host operating system.
+? A GRE tunnel is up, but large packets fail while small pings work. What should be adjusted?
++ The tunnel MTU and TCP MSS
+> L'en-tête GRE prend de la place : les gros paquets dépassent la taille permise.
+- The OSPF process ID
+> Il est local et n'a pas d'effet sur la taille des paquets.
+- The VTP domain name
+> VTP ne concerne que les VLAN.
+- The console speed
+> La console n'a pas de rapport avec le trafic.
+= GRE adds 24 bytes. An IP MTU of 1400 and `ip tcp adjust-mss 1360` are common values.
 ## 2
 * OSPF LSA: 1 router, 2 network, 3 summary, 4 ASBR summary, 5 external, 7 NSSA external.
 * BGP best path (extract): highest weight, highest local preference, locally originated, shortest AS path, lowest origin, lowest MED, eBGP over iBGP.
@@ -56,51 +114,83 @@
 * EIGRP feasibility condition: reported distance < feasible distance.
 ? Two BGP paths have equal weight. Path A has local preference 200 and an AS path of 5; path B has local preference 100 and an AS path of 2. Which is chosen?
 + Path A, because local preference is compared first
+> La préférence locale est comparée avant la longueur du chemin AS, et la plus haute gagne.
 - Path B, because its AS path is shorter
+> Le chemin AS n'est examiné qu'en cas d'égalité de préférence locale.
 - Both, because the weight is equal
+> Un poids égal fait seulement passer au critère suivant.
 - Neither, because the MED is missing
+> Le MED intervient bien plus tard et son absence n'exclut pas une route.
 = Local preference precedes AS path length in the decision process, and the highest value wins.
 ? Which OSPF LSA type describes routes from another area and is generated by an ABR?
 + Type 3
+> Le LSA de type 3, créé par un ABR, résume les routes d'une autre zone.
 - Type 1
+> Le type 1 décrit un routeur et reste dans sa zone.
 - Type 2
+> Le type 2 décrit un segment et reste dans sa zone.
 - Type 5
+> Le type 5 décrit des routes externes, créées par un ASBR.
 = Type 1 and 2 stay inside the area. Type 5 describes external routes from an ASBR.
 ? What condition must an EIGRP backup path meet to become a feasible successor?
 + Its reported distance is lower than the current feasible distance
+> La distance annoncée par le voisin doit être inférieure à notre distance faisable : cela garantit l'absence de boucle.
 - Its feasible distance is lower than the successor's
+> Si sa distance faisable était plus basse, ce serait lui le successeur.
 - Its hop count is below 15
+> La limite de 15 sauts est celle de RIP.
 - Its administrative distance is 170
+> 170 est la distance des routes EIGRP externes, sans rapport.
 = The feasibility condition guarantees a loop-free alternative that can be used immediately.
 ? An OSPF adjacency is stuck in EXSTART/EXCHANGE. What is the most likely cause?
 + MTU mismatch
+> Des MTU différentes bloquent l'échange des descriptions de base en EXSTART/EXCHANGE.
 - Different process IDs
+> Le numéro de processus OSPF est local : il peut différer.
 - Different router IDs
+> Les identifiants de routeur doivent justement être différents.
 - A missing default route
+> Une route par défaut n'est pas nécessaire à l'adjacence.
 = Database description packets larger than the neighbour's MTU are rejected. Process IDs are only locally significant.
 ? In RSTP, which port role is a blocked backup path to the root bridge received from another switch?
 + Alternate
+> Le port alternatif reçoit un meilleur BPDU d'un autre commutateur et prend le relais aussitôt.
 - Designated
+> Le port désigné transmet le trafic du segment.
 - Root
+> Le port racine est le chemin actif vers la racine.
 - Edge
+> « Edge » qualifie un port relié à un terminal.
 = An alternate port can take over immediately if the root port fails. A backup port receives BPDUs from its own switch.
 ? A neighbour is configured with `neighbor 192.0.2.2 remote-as 65010`, and the session stays in Active state. What does it indicate?
 + The TCP session is not being established
+> En « Active », le routeur cherche encore à ouvrir la session TCP 179.
 - The session is working normally
+> Une session qui fonctionne est « Established ».
 - All routes were filtered
+> Un filtrage de routes n'empêche pas la session de s'établir.
 - The peer sent too many prefixes
+> Trop de préfixes ferait tomber une session déjà établie.
 = Active means the router is still trying to open TCP port 179. Check reachability, source address, AS numbers and ACLs. A working session is Established.
 ? Which area type blocks type 5 LSAs but still allows local redistribution as type 7?
 + NSSA
+> La NSSA bloque le type 5, mais accepte des routes externes locales en type 7.
 - Stub
+> Une zone stub bloque le type 5 et interdit la redistribution.
 - Totally stubby
+> Totalement stub est encore plus restrictive.
 - Backbone
+> La zone dorsale transporte normalement le type 5.
 = A not-so-stubby area imports external routes as type 7, which the ABR translates into type 5.
 ? With PIM sparse mode, what is the role of the rendezvous point?
 + A meeting point between sources and receivers
+> Le RP est le point de rencontre : sources et récepteurs s'y retrouvent au départ.
 - An authentication server for multicast users
+> PIM n'authentifie pas les utilisateurs.
 - A backup default gateway
+> La passerelle de secours relève de HSRP ou VRRP.
 - A translator from IPv4 to IPv6
+> La traduction IPv4/IPv6 relève de NAT64.
 = Receivers join a shared tree rooted at the RP and may then switch to the shortest path tree.
 ## 3
 * SPAN mirrors locally, RSPAN across a VLAN, ERSPAN over GRE across layer 3.
@@ -108,51 +198,99 @@
 * NETCONF uses SSH port 830 and XML; RESTCONF uses HTTPS with XML or JSON; both use YANG models.
 ? An engineer must send mirrored traffic to an analyser located behind a routed network. Which feature is suitable?
 + ERSPAN
+> ERSPAN encapsule le trafic copié dans GRE : il traverse un réseau routé.
 - SPAN
+> SPAN reste sur le même commutateur.
 - RSPAN
+> RSPAN exige un VLAN de couche 2 de bout en bout.
 - NetFlow
+> NetFlow envoie des résumés de flux, pas une copie des trames.
 = ERSPAN encapsulates mirrored frames in GRE. RSPAN requires layer 2 connectivity.
 ? Which feature actively measures jitter between two sites by generating probes?
 + IP SLA
+> IP SLA génère des sondes et mesure gigue, délai et perte.
 - Syslog
+> Syslog transmet des messages d'événements.
 - SPAN
+> SPAN copie le trafic existant, sans rien mesurer.
 - CDP
+> CDP découvre les voisins Cisco.
 = IP SLA sends synthetic traffic, and its result can drive object tracking and routing decisions.
 ? Which transport and encoding does RESTCONF use?
 + HTTPS with JSON or XML
+> RESTCONF utilise HTTPS, avec JSON ou XML.
 - SSH with XML only
+> SSH avec XML décrit NETCONF.
 - UDP with ASN.1
+> UDP avec ASN.1 décrit SNMP.
 - Telnet with plain text
+> Telnet n'est pas utilisé par ces API.
 = NETCONF uses SSH and XML. Both are based on YANG data models.
+? Which command shows the interfaces and destinations of local SPAN sessions?
++ `show monitor session all`
+> Elle affiche les sources et la destination de chaque session de copie.
+- `show ip sla statistics`
+> Elle affiche les résultats des sondes IP SLA.
+- `show logging`
+> Elle affiche le journal local.
+- `show flow exporter`
+> Elle affiche l'export NetFlow.
+= SPAN sessions are configured with `monitor session`, and the same keyword displays them.
+? A default route must be removed automatically when an IP SLA probe fails. What links the two?
++ An object tracking entry
+> `track` suit la sonde, et la route statique suit `track`.
+- A route reflector
+> Il diffuse des routes en iBGP.
+- A prefix list
+> Elle filtre des préfixes, sans suivre un état.
+- A VLAN access map
+> Elle filtre du trafic à l'intérieur d'un VLAN.
+= `track 1 ip sla 1` follows the probe, and `ip route ... track 1` installs the route only while it succeeds.
 ## 4
 * AAA: TACACS+ (TCP 49, separates AAA functions, encrypts the body) suits device administration; RADIUS suits network access.
 * CoPP protects the control plane by limiting traffic to the CPU.
 * TrustSec uses security group tags; MACsec encrypts at layer 2; 802.1X authenticates ports.
 ? Which protocol allows command-by-command authorisation of network administrators?
 + TACACS+
+> TACACS+ sépare authentification, autorisation et traçabilité : chaque commande peut être autorisée.
 - RADIUS
+> RADIUS réunit authentification et autorisation, sans contrôle commande par commande.
 - LDAP
+> LDAP est un annuaire.
 - SNMPv3
+> SNMPv3 sert à la supervision.
 = TACACS+ separates authentication, authorization and accounting, so each command can be authorised.
 ? What does Control Plane Policing protect?
 + The device CPU from excessive traffic
+> CoPP limite le trafic destiné au processeur de l'équipement.
 - User data from interception
+> L'interception se combat par le chiffrement.
 - The console port from physical access
+> L'accès physique se protège par des locaux fermés.
 - The configuration file from deletion
+> La suppression de fichiers dépend des privilèges.
 = CoPP classifies and limits traffic destined for the route processor, such as routing updates and management sessions.
 ? Which technology provides hop-by-hop layer 2 encryption between switches?
 + MACsec
+> MACsec (802.1AE) chiffre les trames sur chaque lien, de commutateur à commutateur.
 - GRE
+> GRE encapsule sans chiffrer.
 - TLS
+> TLS protège une application, au-dessus de TCP.
 - WPA3
+> WPA3 protège le Wi-Fi.
 = MACsec (802.1AE) encrypts Ethernet frames on each link.
 ? In the ACL below, which traffic is permitted?
 | ip access-list extended WEB
 |  permit tcp 10.1.0.0 0.0.255.255 host 172.16.1.10 eq 443
 + HTTPS from 10.1.0.0/16 to 172.16.1.10
+> Le masque 0.0.255.255 couvre 10.1.0.0/16, et `eq 443` limite à HTTPS.
 - HTTPS from any host to 172.16.1.10
+> La source est limitée à 10.1.0.0/16, pas à tout hôte.
 - All TCP from 10.1.0.0/16 to 172.16.1.10
+> Seul le port 443 est autorisé, pas tout TCP.
 - HTTPS from 172.16.1.10 to 10.1.0.0/16
+> Le sens est inversé : la source est 10.1.0.0/16.
 = The source wildcard covers a /16 and the destination port is limited to 443. Everything else meets the implicit deny.
 ## 5
 * EEM applets react to events on the device. Ansible is agentless (SSH, YAML); Puppet and Chef traditionally use agents.
@@ -160,30 +298,46 @@
 * Python basics: lists, dictionaries, loops, `json.loads` converts a JSON string to an object.
 ? A REST call to Catalyst Center returns HTTP 401. What does it mean?
 + Authentication is missing or invalid
+> 401 signifie que l'authentification manque ou n'est pas valide : vérifiez le jeton.
 - The resource does not exist
+> Une ressource absente renvoie 404.
 - The server crashed
+> Une erreur du serveur renvoie 500.
 - The request was accepted and created
+> Une création réussie renvoie 201.
 = Check the token. A 403 would mean authenticated but not allowed, and 404 not found.
 ? What does this Python code print?
 | import json
 | data = json.loads('{"if": [{"name": "Gi1", "up": true}, {"name": "Gi2", "up": false}]}')
 | print([i["name"] for i in data["if"] if i["up"]])
 + `['Gi1']`
+> La compréhension ne garde que les interfaces dont `up` est vrai : seule Gi1 reste, dans une liste.
 - `['Gi1', 'Gi2']`
+> Gi2 est exclue, car `up` vaut faux.
 - `['Gi2']`
+> C'est le filtre inverse.
 - `Gi1 true`
+> Le résultat est une liste de noms, pas une ligne de texte.
 = The list comprehension keeps only interfaces whose `up` value is true and returns a list of names.
 ? Which tool configures network devices over SSH without installing an agent on them?
 + Ansible
+> Ansible se connecte en SSH depuis un poste de contrôle, sans agent.
 - Puppet with its agent
+> Puppet repose ici sur son agent.
 - Chef client
+> Chef a besoin de son client.
 - SNMP trap receiver
+> Un récepteur de traps écoute ; il ne configure rien.
 = Ansible connects from a control node and applies tasks described in YAML playbooks.
 ? An engineer wants the router itself to run commands automatically when a given syslog message appears. Which feature fits?
 + Embedded Event Manager
+> EEM relie un événement, comme un message syslog, à des actions exécutées par le routeur.
 - NetFlow
+> NetFlow exporte des statistiques.
 - HSRP tracking
+> Le suivi HSRP ajuste une priorité, sans lancer de commandes.
 - Cisco Discovery Protocol
+> CDP découvre les voisins.
 = EEM applets link an event detector to actions such as CLI commands or messages.
 ~ underlay / overlay :: réseau sous-jacent / réseau superposé
 ~ to be stuck in :: rester bloqué dans (un état)

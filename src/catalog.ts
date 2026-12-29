@@ -1,4 +1,6 @@
 export type Txt = { fr: string; en: string };
+import type { IconName } from "./components/icons.ts";
+
 export type TrackId = "cyber" | "net" | "cloud" | "linux" | "lang" | "math";
 
 export interface Domain { name: Txt; weight: number }
@@ -231,5 +233,26 @@ export const CERTS: Cert[] = [
     domains: D(["Arithmetic", 25], ["Algebra", 25], ["Geometry", 25], ["Data analysis", 25]),
   }),
 ];
+
+/** Pictogramme de chaque badge de thème, dans l'ordre des domaines */
+export const THEME_ICONS: Record<string, IconName[]> = {
+  iso27001: ["layers", "doc", "target", "gear", "eye", "refresh", "check", "search", "calendar", "chat", "flag", "users"],
+  secplus: ["shield", "bug", "layers", "eye", "doc"],
+  cissp: ["target", "box", "layers", "network", "key", "check", "eye", "code"],
+  cism: ["flag", "target", "gear", "alert"],
+  cisa: ["search", "flag", "code", "server", "shield"],
+  ceh: ["shield", "search", "bug", "network", "globe", "wifi", "lock"],
+  oscp: ["search", "globe", "terminal", "window", "network", "doc"],
+  ccna: ["network", "layers", "route", "gear", "shield", "code"],
+  netplus: ["network", "wifi", "eye", "shield", "wrench"],
+  ccnp: ["layers", "box", "route", "eye", "shield", "code"],
+  aws: ["shield", "refresh", "bolt", "coins"],
+  az900: ["cloud", "server", "flag"],
+  lpic1: ["server", "box", "terminal", "disk", "code", "window", "calendar", "gear", "network", "key"],
+  rhcsa: ["terminal", "box", "code", "gear", "disk", "network", "users", "lock"],
+  toeic: ["ear", "pen", "book"],
+  delf: ["ear", "book", "pen", "chat"],
+  gre: ["percent", "function", "shape", "chart"],
+};
 
 export const certById = (id?: string) => CERTS.find((c) => c.id === id);

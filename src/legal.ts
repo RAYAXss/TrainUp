@@ -4,7 +4,7 @@
  * un moyen de contact direct et le directeur de la publication.
  */
 export const LEGAL = {
-  updated: "2026-12-22",
+  updated: "2026-12-28",
   publisher: "RAYAXss",
   /** Laisser vide pour un site non professionnel (article 1-1, II de la LCEN) */
   identity: "",
